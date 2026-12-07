@@ -1,0 +1,12 @@
+# Brand source files — large (~1 GB; the .ai is 850 MB, over GitHub's 100 MB limit)
+Drona Full Brand Identity/
+*.ai
+*.pdf
+*.zip
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/
+.vercel/
+node_modules/

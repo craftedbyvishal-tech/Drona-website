@@ -1,0 +1,9 @@
+# Brand source files — large and not needed by the website (~1 GB)
+Drona Full Brand Identity
+*.ai
+*.pdf
+*.zip
+.DS_Store
+
+# Local tooling
+.claude

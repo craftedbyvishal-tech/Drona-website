@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-reticle>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRONA — Website Design System v2</title>
+<link rel="preload" href="assets/fonts/Vanexa.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/SawithMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/logo/monogram-light.png">
+<link rel="stylesheet" href="css/drona.css">
+<style>
+/* ---- style-guide-only helpers (not part of drona.css) ---- */
+.sg-num { font-family: var(--font-mark); font-size: var(--text-sm); color: var(--accent-text); }
+.sg-swatch { position: relative; display:flex; flex-direction:column; justify-content:space-between; min-height: 240px; padding: var(--space-5); border: 1px solid var(--line); text-align: left; transition: transform var(--dur-base) var(--ease-out); }
+.sg-swatch:hover { transform: translateY(-4px); }
+.sg-swatch__name { font-family: var(--font-display); font-size: var(--text-h4); text-transform: uppercase; line-height:1; }
+.sg-swatch dl { display:grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); font-size: var(--text-xs); }
+.sg-swatch dt { opacity:.65; }
+.sg-swatch__copy { position:absolute; top: var(--space-5); right: var(--space-5); font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; opacity: 0; transform: translateY(4px); transition: all var(--dur-base) var(--ease-out); }
+.sg-swatch:hover .sg-swatch__copy { opacity: .8; transform: none; }
+.sg-scale-row { display:grid; grid-template-columns: 150px 1fr; gap: var(--space-5); align-items: baseline; padding-block: var(--space-5); border-top: 1px solid var(--line); }
+.sg-scale-row:last-child { border-bottom: 1px solid var(--line); }
+@media (max-width: 700px){ .sg-scale-row { grid-template-columns: 1fr; gap: var(--space-2);} }
+.sg-pair { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: var(--space-3); }
+.sg-pair div { padding: var(--space-4); font-size: var(--text-sm); min-height: 96px; display:flex; flex-direction:column; justify-content:space-between; }
+.sg-pair b { font-family: var(--font-display); font-size: 1.5rem; text-transform:uppercase; line-height:1;}
+.sg-index { position: sticky; top: 0; z-index: 50; background: var(--bg); border-block: 1px solid var(--line); }
+.sg-index .container { display:flex; gap: var(--space-5); overflow-x: auto; scrollbar-width: none; padding-block: var(--space-4); }
+.sg-index a { flex-shrink: 0; }
+.sg-demo { padding: var(--space-6); border: 1px solid var(--line); }
+.sg-demo-label { display:block; margin-bottom: var(--space-4); font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-subtle); }
+.sg-logo-tile { display:grid; place-items:center; min-height: 220px; padding: var(--space-6); border: 1px solid var(--line); position: relative; }
+.sg-logo-tile .caption { position:absolute; left: var(--space-4); bottom: var(--space-3); }
+.sg-ease { display:grid; grid-template-columns: 150px 1fr; align-items:center; gap: var(--space-5); padding-block: var(--space-3); border-top: 1px solid var(--line); }
+.sg-ease__track { position: relative; height: 34px; }
+.sg-ease__track::before { content:""; position:absolute; left:0; right:0; top:50%; border-top: 1px dashed var(--line-strong); }
+.sg-ease__dot { position:absolute; left:0; top: 50%; width: 22px; height: 22px; margin-top: -11px; background: var(--accent); transform: skewX(var(--slant)); transition: left 900ms var(--e); }
+.sg-ease:hover .sg-ease__dot, .sg-ease:focus-within .sg-ease__dot { left: calc(100% - 22px); }
+.sg-ease code { font-size: var(--text-2xs); }
+.sg-construct { position: relative; min-height: 360px; display:grid; place-items:center; overflow:hidden; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Preloader: the eye blinks open -->
+<div class="preloader" aria-hidden="true"><span class="logo logo--mark"></span></div>
+<div class="scroll-progress" data-progress aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="#top" aria-label="DRONA home" data-cursor="Home">
+      <span class="logo logo--mark" style="--logo-w:40px" aria-hidden="true"></span>
+      <span class="logo logo--wordmark" style="--logo-w:104px" aria-hidden="true"></span>
+    </a>
+    <nav class="nav" data-nav aria-label="Primary">
+      <a class="nav__link" href="#brand" aria-current="page">About</a>
+      <a class="nav__link" href="#cards">Coaches</a>
+      <div class="nav__item">
+        <button class="nav__link" aria-expanded="false" aria-controls="camps-menu">Camps <span class="nav__count">12</span>
+          <svg class="nav__chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5l3.5 3.5 3.5-3.5"/></svg></button>
+        <div class="dropdown" id="camps-menu">
+          <a class="dropdown__link" href="#cards"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg></span><span><span class="dropdown__title">Land</span><br><span class="dropdown__desc">Trekking, climbing, MTB</span></span><svg class="dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="dropdown__link" href="#cards"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 15c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></svg></span><span><span class="dropdown__title">Water</span><br><span class="dropdown__desc">Kayaking, surfing, diving</span></span><svg class="dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="dropdown__link" href="#cards"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0116 0z"/><path d="M4 11l8 9 8-9M12 11v9"/></svg></span><span><span class="dropdown__title">Air</span><br><span class="dropdown__desc">Paragliding, skydiving</span></span><svg class="dropdown__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <a class="nav__link" href="#eye">Gallery</a>
+      <a class="nav__link" href="#content">Blog</a>
+      <span class="nav__indicator" aria-hidden="true"></span>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--sm hide-mobile" href="#forms" data-magnetic><span class="btn__roll" data-text="Enquire"><span>Enquire</span></span></a>
+      <button class="burger" data-menu-toggle="#menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true" data-lenis-prevent>
+  <ul class="menu__list" role="list">
+    <li><a class="menu__link" href="#brand"><small>01</small>About</a></li>
+    <li><a class="menu__link" href="#cards"><small>02</small>Coaches</a></li>
+    <li><a class="menu__link" href="#cards"><small>03</small>Camps</a></li>
+    <li><a class="menu__link" href="#eye"><small>04</small>Gallery</a></li>
+    <li><a class="menu__link" href="#content"><small>05</small>Blog</a></li>
+  </ul>
+  <div class="menu__foot"><span>For the crazy.</span><span>hello@drona.example</span></div>
+</div>
+
+<main id="main">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="hero__media" data-speed="0.12"><img src="assets/img/hero-goggles.jpg" alt="Snow peaks reflected in ski goggles"></div>
+  <div class="container stack" style="--stack-gap: var(--space-6)">
+    <span class="eyebrow eyebrow--accent" data-reveal style="--i:1">Website design system · v2.0</span>
+    <h1 class="display-hero" data-split style="--split-delay:900ms">Learn. Explore.<br><span class="text-yellow">Experience.</span></h1>
+    <p class="lead" data-reveal style="--i:6">Colour, type, components and motion for the DRONA website, built from the brand identity, the licensed fonts and the official logo files. Every element on this page runs on <code>css/drona.css</code> and <code>js/drona.js</code>.</p>
+    <div class="cluster" data-reveal style="--i:8">
+      <a class="btn btn--slash btn--lg" href="#brand" data-magnetic><span>Explore the system</span></a>
+      <a class="btn btn--outline btn--lg" href="#components"><span class="btn__roll" data-text="Components"><span>Components</span></span></a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<!-- Index -->
+<nav class="sg-index" aria-label="Sections" data-rail>
+  <div class="container rail" style="flex-direction:row">
+    <a href="#brand">Brand marks</a><a href="#colour">Colour</a><a href="#themes">Themes</a><a href="#type">Type</a><a href="#motion">Motion</a><a href="#components">Buttons</a><a href="#navigation">Navigation</a><a href="#cards">Cards</a><a href="#eye">Eye system</a><a href="#content">Content</a><a href="#forms">Forms</a><a href="#feedback">Feedback</a>
+  </div>
+</nav>
+
+<!-- ===================== BRAND MARKS ===================== -->
+<section id="brand" class="section has-watermark">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">01</span><h2 data-split>Brand marks</h2></div>
+      <p class="text-muted">The official logo files, used as CSS masks so they take any brand colour and animate with the page. Hover the header logo: the eye leans to the wordmark's angle. Never stretch, outline or add effects outside this set.</p>
+    </div>
+    <div class="grid">
+      <div class="sg-logo-tile lg:span-6 md:span-6"><span class="logo logo--lockup" style="--logo-w:min(80%,340px)"></span><span class="caption">.logo--lockup · primary</span></div>
+      <div class="sg-logo-tile lg:span-6 md:span-6 theme-light"><span class="logo logo--lockup" style="--logo-w:min(80%,340px)"></span><span class="caption">on Soft Ivory</span></div>
+      <div class="sg-logo-tile lg:span-3 md:span-3"><span class="logo logo--wordmark" style="--logo-w:180px"></span><span class="caption">.logo--wordmark</span></div>
+      <div class="sg-logo-tile lg:span-3 md:span-3 theme-yellow"><span class="logo logo--stacked" style="--logo-w:150px"></span><span class="caption">.logo--stacked</span></div>
+      <div class="sg-logo-tile lg:span-3 md:span-3"><span class="logo logo--mark text-yellow" style="--logo-w:110px"></span><span class="caption">.logo--mark</span></div>
+      <div class="sg-logo-tile lg:span-3 md:span-3 theme-terracotta"><span class="logo logo--monogram" style="--logo-w:80px"></span><span class="caption">.logo--monogram · favicon</span></div>
+    </div>
+    <p class="caption mt-4">Minimum sizes: wordmark 88px wide, logomark 28px. Clear space = height of the "D" on all sides.</p>
+  </div>
+</section>
+
+<!-- ===================== COLOUR ===================== -->
+<section id="colour" class="section section--ruled">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">02</span><h2 data-split>Colour</h2></div>
+      <p class="text-muted">Black Bronze is the stage, Soft Ivory the voice, Golden Yellow the energy. Plum and Terracotta come from the rock and earth textures and work as secondary grounds. Click a swatch to copy its HEX.</p>
+    </div>
+    <div class="grid" data-stagger="up">
+      <button class="sg-swatch lg:span-4 md:span-6" style="background:#151515;color:#EFEFEF" data-copy="#151515" data-cursor="Copy"><span class="label">Primary · Ground</span><span class="sg-swatch__copy">Copy</span><div><div class="sg-swatch__name">Black Bronze</div><dl class="mt-4"><dt>HEX</dt><dd>#151515</dd><dt>RGB</dt><dd>21 21 21</dd><dt>Token</dt><dd>--drona-black</dd></dl></div></button>
+      <button class="sg-swatch lg:span-4 md:span-6" style="background:#FCDF59;color:#151515" data-copy="#FCDF59" data-cursor="Copy"><span class="label">Primary · Accent</span><span class="sg-swatch__copy">Copy</span><div><div class="sg-swatch__name">Golden Yellow</div><dl class="mt-4"><dt>HEX</dt><dd>#FCDF59</dd><dt>RGB</dt><dd>252 223 89</dd><dt>Token</dt><dd>--drona-yellow</dd></dl></div></button>
+      <button class="sg-swatch lg:span-4 md:span-6" style="background:#EFEFEF;color:#151515" data-copy="#EFEFEF" data-cursor="Copy"><span class="label">Primary · Light</span><span class="sg-swatch__copy">Copy</span><div><div class="sg-swatch__name">Soft Ivory</div><dl class="mt-4"><dt>HEX</dt><dd>#EFEFEF</dd><dt>RGB</dt><dd>239 239 239</dd><dt>Token</dt><dd>--drona-ivory</dd></dl></div></button>
+      <button class="sg-swatch lg:span-6 md:span-6" style="background:#392E32;color:#EFEFEF" data-copy="#392E32" data-cursor="Copy"><span class="label">Secondary · Dark</span><span class="sg-swatch__copy">Copy</span><div><div class="sg-swatch__name">Dark Plum Charcoal</div><dl class="mt-4"><dt>HEX</dt><dd>#392E32 *</dd><dt>RGB</dt><dd>57 46 50</dd><dt>Token</dt><dd>--drona-plum</dd></dl></div></button>
+      <button class="sg-swatch lg:span-6" style="background:#CE684D;color:#151515" data-copy="#CE684D" data-cursor="Copy"><span class="label">Secondary · Earth</span><span class="sg-swatch__copy">Copy</span><div><div class="sg-swatch__name">Terracotta Orange</div><dl class="mt-4"><dt>HEX</dt><dd>#CE684D *</dd><dt>RGB</dt><dd>206 104 77</dd><dt>Token</dt><dd>--drona-terracotta</dd></dl></div></button>
+    </div>
+    <p class="caption mt-4">* The deck mislabels these two HEX values. The values above are sampled from the swatches; confirm with the brand designer.</p>
+
+    <h3 class="h4 mt-8 mb-6">Approved pairings</h3>
+    <div class="sg-pair">
+      <div style="background:#151515;color:#EFEFEF;border:1px solid var(--line)"><b>Aa</b><span>Ivory on Black · 15.9:1</span></div>
+      <div style="background:#151515;color:#FCDF59;border:1px solid var(--line)"><b>Aa</b><span>Yellow on Black · 13.8:1</span></div>
+      <div style="background:#FCDF59;color:#151515"><b>Aa</b><span>Black on Yellow · 13.8:1</span></div>
+      <div style="background:#CE684D;color:#151515"><b>Aa</b><span>Black on Terracotta · 5.0:1</span></div>
+      <div style="background:#392E32;color:#EFEFEF"><b>Aa</b><span>Ivory on Plum · 11.3:1</span></div>
+      <div style="background:#EFEFEF;color:#A84B33"><b>Aa</b><span>Deep Terracotta on Ivory · 4.9:1</span></div>
+    </div>
+    <div class="sg-pair mt-4">
+      <div style="background:#EFEFEF;color:#FCDF59"><b>Aa</b><span style="color:#151515">✗ Yellow on Ivory · 1.2:1. Never.</span></div>
+      <div style="background:#CE684D;color:#EFEFEF"><b>Aa</b><span>✗ Ivory on Terracotta · 3.2:1. Large headlines only.</span></div>
+      <div style="background:#EFEFEF;color:#CE684D"><b>Aa</b><span style="color:#151515">✗ Terracotta text on Ivory · 3.2:1. Use the deep tint.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THEMES ===================== -->
+<section id="themes" class="section theme-light">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">03</span><h2 data-split>Section themes</h2></div>
+      <p class="text-muted">One class on a section and every button, tag, border and focus ring inside it switches. Dark is the default. Ivory for long reading, Yellow and Terracotta for short punchy bands.</p>
+    </div>
+    <div class="grid">
+      <div class="theme-dark lg:span-4 md:span-6 stack pad"><span class="label text-muted">.theme-dark</span><h3 class="h3">Ready to take on the wild?</h3><p class="small text-muted">Default for most of the site.</p><div class="cluster"><a class="btn btn--sm" href="#themes">Book a camp</a><span class="tag">Trekking</span></div></div>
+      <div class="theme-plum lg:span-4 md:span-6 stack pad"><span class="label text-muted">.theme-plum</span><h3 class="h3">Find your coach</h3><p class="small text-muted">Coaches, testimonials, a change of pace from black.</p><div class="cluster"><a class="btn btn--sm" href="#themes">Meet coaches</a><span class="tag">Certified</span></div></div>
+      <div class="theme-light lg:span-4 md:span-6 stack pad bordered"><span class="label text-muted">.theme-light</span><h3 class="h3">From the journal</h3><p class="small text-muted">Blog, About, policies: long reading.</p><div class="cluster"><a class="btn btn--sm" href="#themes">Read the journal</a><span class="tag">Blog</span></div></div>
+      <div class="theme-yellow lg:span-6 md:span-6 stack pad"><span class="label text-muted">.theme-yellow</span><h3 class="h3">Ready to fly</h3><p class="small text-muted">CTA bands, announcements, camp highlights.</p><div class="cluster"><a class="btn btn--sm" href="#themes">Enquire now</a><span class="tag">Limited seats</span></div></div>
+      <div class="theme-terracotta lg:span-6 stack pad"><span class="label text-muted">.theme-terracotta</span><h3 class="h3">Ready to climb</h3><p class="small text-muted">Land and rock activities, secondary CTA bands.</p><div class="cluster"><a class="btn btn--sm" href="#themes">See climbs</a><span class="tag">Rock</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TYPE ===================== -->
+<section id="type" class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">04</span><h2 data-split>Typography</h2></div>
+      <p class="text-muted">Three licensed faces, three jobs. Vanexa shouts, always uppercase and tight. Sawith Mono does all the reading: body, labels, buttons, forms. Kiota Mono, the face behind the logomark, carries numbers: prices, stats, dates, counts.</p>
+    </div>
+    <div class="grid mb-8">
+      <div class="lg:span-4 md:span-6 stack sg-demo" data-tilt="4"><span class="label text-muted">Display · Vanexa</span><div style="font-family:var(--font-display);font-size:7rem;line-height:.9">Aa</div><p class="small">Headlines, hero, section titles, card titles</p></div>
+      <div class="lg:span-4 md:span-6 stack sg-demo" data-tilt="4"><span class="label text-muted">Body · Sawith Mono</span><div style="font-family:var(--font-body);font-size:7rem;line-height:.9;font-weight:300">Aa</div><p class="small">Light 300 · Regular 400 · Medium 500 · SemiBold 600 · Bold 700</p></div>
+      <div class="lg:span-4 md:span-12 stack sg-demo" data-tilt="4"><span class="label text-muted">Numerals · Kiota Mono</span><div class="mark-text" style="font-size:6rem">01</div><p class="small">Prices, stats, dates, step numbers, codes</p></div>
+    </div>
+
+    <div class="sg-scale-row"><span class="caption">Mega · 56→224</span><div class="display-mega text-outline">Drona</div></div>
+    <div class="sg-scale-row"><span class="caption">Hero · 44→132</span><div class="display-hero">Pick your element</div></div>
+    <div class="sg-scale-row"><span class="caption">H1 · 40→88</span><h1>Every great adventure</h1></div>
+    <div class="sg-scale-row"><span class="caption">H2 · 32→64</span><h2>Find your coach</h2></div>
+    <div class="sg-scale-row"><span class="caption">H3 · 24→40</span><h3>Through the skies</h3></div>
+    <div class="sg-scale-row"><span class="caption">H4 · 20→28</span><h4>Johnny's Gorge, Andaman Sea</h4></div>
+    <div class="sg-scale-row"><span class="caption">Stat · Kiota</span><div class="stat__num mark-text"><span data-count="4200">0</span><sup>+</sup></div></div>
+    <div class="sg-scale-row"><span class="caption">Lead · 17→20</span><p class="lead">DRONA is an adventure sports coaching and training brand driven by the spirit of exploration, freedom and <span class="highlight">discovery</span>.</p></div>
+    <div class="sg-scale-row"><span class="caption">Body · 16</span><p>We create opportunities for people to connect with nature, learn new skills and push beyond their comfort zones through guided outdoor experiences. Adventure isn't just about reaching new heights. It's about discovering new possibilities within yourself.</p></div>
+    <div class="sg-scale-row"><span class="caption">Small · 14</span><p class="small">A little preparation goes a long way. Bring your curiosity, trust your coach and get ready to explore beyond the ordinary.</p></div>
+    <div class="sg-scale-row"><span class="caption">Label · 12</span><span class="label">Learn from experience · Grow through adventure</span></div>
+    <div class="sg-scale-row"><span class="caption">Scramble</span><span class="label text-accent" data-scramble>11.6667° N, 92.7265° E</span></div>
+  </div>
+</section>
+
+<!-- ===================== MOTION ===================== -->
+<section id="motion" class="section theme-plum">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">05</span><h2 data-split>Motion</h2></div>
+      <p class="text-muted">Motion follows the idea of focus: things lock on, snap into place and open like an eye. Wipes and skews use the wordmark's −9° lean. Hover a row to feel each curve. Everything switches off under "reduce motion".</p>
+    </div>
+    <div class="grid">
+      <div class="lg:span-7">
+        <div class="sg-ease" style="--e:var(--ease-out)"><code>--ease-out</code><div class="sg-ease__track" tabindex="0"><span class="sg-ease__dot"></span></div></div>
+        <div class="sg-ease" style="--e:var(--ease-in-out)"><code>--ease-in-out</code><div class="sg-ease__track" tabindex="0"><span class="sg-ease__dot"></span></div></div>
+        <div class="sg-ease" style="--e:var(--ease-snap)"><code>--ease-snap</code><div class="sg-ease__track" tabindex="0"><span class="sg-ease__dot"></span></div></div>
+        <div class="sg-ease" style="--e:var(--ease-spring)"><code>--ease-spring</code><div class="sg-ease__track" tabindex="0"><span class="sg-ease__dot"></span></div></div>
+      </div>
+      <div class="lg:span-5">
+        <dl class="meta-list" style="grid-template-columns:1fr 1fr">
+          <div class="meta-list__item"><dt class="meta-list__label mark-text">90ms</dt><dd class="meta-list__value">--dur-instant · press</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label mark-text">160ms</dt><dd class="meta-list__value">--dur-fast · colour</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label mark-text">280ms</dt><dd class="meta-list__value">--dur-base · UI state</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label mark-text">560ms</dt><dd class="meta-list__value">--dur-slow · wipes</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label mark-text">1100ms</dt><dd class="meta-list__value">--dur-xslow · portals</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label mark-text">−9°</dt><dd class="meta-list__value">--slant · the lean</dd></div>
+        </dl>
+        <p class="small text-muted mt-6">The reticle cursor is the signature interaction: move over any link or button on this page and it locks on to the target.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUTTONS + LINKS ===================== -->
+<section id="components" class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">06</span><h2 data-split>Buttons &amp; links</h2></div>
+      <p class="text-muted">Every button fills with a wipe cut at −9°. Labels roll, arrows nudge, the main CTA pulls toward the pointer and a pulse fires where you click.</p>
+    </div>
+
+    <div class="grid mb-6">
+      <div class="lg:span-6 sg-demo">
+        <span class="sg-demo-label">On dark</span>
+        <div class="cluster" style="--cluster-gap:var(--space-4)">
+          <a class="btn" href="#components" data-magnetic><span class="btn__roll" data-text="Book a camp"><span>Book a camp</span></span><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline" href="#components"><span class="btn__roll" data-text="View details"><span>View details</span></span></a>
+          <a class="btn btn--slash" href="#components"><span>Ready to fly</span></a>
+          <a class="btn btn--ghost" href="#components">Read the story<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="cluster mt-6" style="--cluster-gap:var(--space-4)">
+          <button class="btn btn--sm" data-loading="Enquiry sent">Send enquiry</button>
+          <button class="btn btn--sm" disabled>Sold out</button>
+          <button class="btn btn--icon" aria-label="Save camp" data-cursor="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button>
+          <button class="btn btn--icon btn--sm" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+          <a class="btn btn--lg" href="#components">Large</a>
+        </div>
+      </div>
+      <div class="lg:span-6 sg-demo theme-light">
+        <span class="sg-demo-label">On ivory</span>
+        <div class="cluster" style="--cluster-gap:var(--space-4)">
+          <a class="btn" href="#components"><span class="btn__roll" data-text="Book a camp"><span>Book a camp</span></span><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline" href="#components">View details</a>
+          <a class="btn btn--ghost" href="#components">Read the story<svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <span class="sg-demo-label mt-8">On yellow</span>
+        <div class="cluster theme-yellow pad" style="--cluster-gap:var(--space-4)">
+          <a class="btn" href="#components">Enquire now</a>
+          <a class="btn btn--outline" href="#components">See dates</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-demo">
+      <span class="sg-demo-label">Links</span>
+      <div class="cluster" style="--cluster-gap:var(--space-7)">
+        <a class="link" href="#components">Underline draws in</a>
+        <a class="link link--static" href="#components">Underline redraws</a>
+        <a class="link-arrow" href="#components">View all camps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="small">Inline link in body copy: <a href="#components">cancellation policy</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NAVIGATION ===================== -->
+<section id="navigation" class="section section--ruled">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">07</span><h2 data-split>Navigation</h2></div>
+      <p class="text-muted">The header is live on this page: it condenses after the hero, hides as you scroll down and returns when you scroll up. A slanted yellow bar glides between nav links. "Camps" opens a menu. Below 960px the burger opens a full-screen yellow menu.</p>
+    </div>
+
+    <div class="grid">
+      <div class="lg:span-6 sg-demo stack" style="--stack-gap:var(--space-6)">
+        <div><span class="sg-demo-label">Breadcrumbs</span>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#navigation">Home</a><span class="breadcrumbs__sep"></span><a href="#navigation">Water camps</a><span class="breadcrumbs__sep"></span><span aria-current="page">White water kayaking</span></nav></div>
+        <div><span class="sg-demo-label">Pagination</span>
+          <nav class="pagination" aria-label="Pages"><a class="pagination__item" href="#navigation" aria-label="Previous">‹</a><a class="pagination__item" href="#navigation" aria-current="page">1</a><a class="pagination__item" href="#navigation">2</a><a class="pagination__item" href="#navigation">3</a><a class="pagination__item" href="#navigation" aria-label="Next">›</a></nav></div>
+        <div><span class="sg-demo-label">Segmented control</span>
+          <div class="segmented" data-segmented role="group" aria-label="Element"><span class="segmented__thumb" aria-hidden="true"></span><button aria-pressed="true">Land</button><button aria-pressed="false">Water</button><button aria-pressed="false">Air</button></div></div>
+        <div><span class="sg-demo-label">Filter chips</span>
+          <div class="cluster">
+            <button class="chip" data-chip aria-pressed="true"><svg class="chip__check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Beginner</button>
+            <button class="chip" data-chip aria-pressed="false"><svg class="chip__check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Weekend</button>
+            <button class="chip" data-chip aria-pressed="false"><svg class="chip__check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Himalayas</button>
+            <button class="chip" data-chip aria-pressed="false"><svg class="chip__check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>Under ₹20k</button>
+          </div></div>
+      </div>
+      <div class="lg:span-6 sg-demo">
+        <span class="sg-demo-label">Tabs</span>
+        <div data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="Camp details">
+            <button class="tabs__tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Overview</button>
+            <button class="tabs__tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Itinerary</button>
+            <button class="tabs__tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">What to pack</button>
+            <span class="tabs__indicator" aria-hidden="true"></span>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1"><p class="small text-muted">Five days on the Ganga. Learn to read the river, brace, roll and run grade III rapids with a certified coach beside you.</p></div>
+          <div class="tabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p class="small text-muted">Day 1 flat-water basics. Day 2 strokes and edging. Day 3 the roll. Day 4 grade II. Day 5 the full run.</p></div>
+          <div class="tabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><p class="small text-muted">Quick-dry layers, sandals with a heel strap, sunscreen, a refillable bottle. We provide boats, paddles, helmets and PFDs.</p></div>
+        </div>
+        <span class="sg-demo-label mt-8">Scroll progress</span>
+        <p class="small text-muted">The thin yellow bar at the very top of the window tracks how far you've read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARDS ===================== -->
+<section id="cards" class="section theme-dark section--ruled">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">08</span><h2 data-split>Cards</h2></div>
+      <p class="text-muted">Flat surfaces and hairlines. Camp cards bring the photo into focus through an eye-shaped aperture. Coach cards turn from greyscale to colour and reveal specialities. Activity cards fill with yellow at the slant.</p>
+    </div>
+
+    <div class="grid-auto mb-8" style="--min: 290px" data-stagger="up">
+      <article class="card card--camp" data-tilt="3" data-cursor="View camp">
+        <div class="card__media"><img src="assets/img/kayak.jpg" alt="Kayaker in white water"><span class="card__badge tag tag--yellow"><span class="tag__dot"></span>Booking open</span></div>
+        <div class="card__body">
+          <div class="card__meta"><span>Rishikesh</span><span>5 days</span></div>
+          <h3 class="card__title"><a class="card__link" href="#cards">White water kayaking</a></h3>
+          <div class="cluster"><span class="difficulty" data-level="3"><i></i><i></i><i></i><i></i><i></i><span class="difficulty__label">Intermediate</span></span></div>
+          <p class="card__text">Read the river, roll with confidence and run grade III rapids with a certified coach.</p>
+          <div class="card__footer"><span class="card__price">₹18,500<small>/ person</small></span><span class="link-arrow">Details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card card--camp" data-tilt="3" data-cursor="View camp">
+        <div class="card__media"><img src="assets/img/diver.jpg" alt="Scuba diver in an underwater canyon"><span class="card__badge tag tag--terracotta"><span class="tag__dot tag__dot--warn"></span>4 seats left</span></div>
+        <div class="card__body">
+          <div class="card__meta"><span>Andaman</span><span>4 days</span></div>
+          <h3 class="card__title"><a class="card__link" href="#cards">Into the swells: open water</a></h3>
+          <div class="cluster"><span class="difficulty" data-level="1"><i></i><i></i><i></i><i></i><i></i><span class="difficulty__label">Beginner</span></span></div>
+          <p class="card__text">From reef gardens to underwater canyons, every descent shows a new side of the ocean.</p>
+          <div class="card__footer"><span class="card__price">₹24,000<small>/ person</small></span><span class="link-arrow">Details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card card--coach" data-cursor="Meet">
+        <div class="card__media"><img src="assets/img/coach.jpg" alt="DRONA coach fist-bumping a trekker on a ridge" style="object-position:62% 40%"></div>
+        <div class="card__body">
+          <div class="card__meta" style="color:rgb(239 239 239 / .7)"><span>Lead coach</span><span>12 yrs</span></div>
+          <h3 class="card__title"><a class="card__link" href="#cards">Aarav Negi</a></h3>
+          <div class="card__reveal"><div class="stack" style="--stack-gap:var(--space-3)"><p class="small" style="color:rgb(239 239 239 / .75)">Led 140+ Himalayan treks. Wilderness first responder.</p><div class="cluster" style="--cluster-gap:var(--space-2)"><span class="tag">Trekking</span><span class="tag">Climbing</span></div></div></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-auto mb-8" style="--min: 200px" data-stagger="up">
+      <a class="card card--activity" href="#cards" style="text-decoration:none"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg></span><div class="stack" style="--stack-gap:var(--space-2)"><span class="card__count">05 camps</span><h3 class="card__title">From the trails</h3></div></a>
+      <a class="card card--activity" href="#cards" style="text-decoration:none"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 15c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></svg></span><div class="stack" style="--stack-gap:var(--space-2)"><span class="card__count">04 camps</span><h3 class="card__title">Into the swells</h3></div></a>
+      <a class="card card--activity" href="#cards" style="text-decoration:none"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0116 0z"/><path d="M4 11l8 9 8-9M12 11v9"/></svg></span><div class="stack" style="--stack-gap:var(--space-2)"><span class="card__count">03 camps</span><h3 class="card__title">Through the skies</h3></div></a>
+      <a class="card card--activity" href="#cards" style="text-decoration:none"><span class="eye-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h5l-2 6h5l-7 12 2-8H6z"/></svg></span><div class="stack" style="--stack-gap:var(--space-2)"><span class="card__count">02 camps</span><h3 class="card__title">On the rock</h3></div></a>
+    </div>
+
+    <div class="grid">
+      <div class="lg:span-6 grid" style="grid-template-columns:1fr 1fr;gap:0">
+        <div class="card card--stat" style="grid-column:auto"><span class="stat__num"><span data-count="4200">0</span><sup>+</sup></span><span class="stat__label">Adventurers trained</span></div>
+        <div class="card card--stat" style="grid-column:auto"><span class="stat__num"><span data-count="38">0</span></span><span class="stat__label">Certified coaches</span></div>
+        <div class="card card--stat" style="grid-column:auto"><span class="stat__num"><span data-count="4.9">0</span><sup>★</sup></span><span class="stat__label">Average rating</span></div>
+        <div class="card card--stat" style="grid-column:auto"><span class="stat__num"><span data-count="0">0</span></span><span class="stat__label">Serious incidents, 2026</span></div>
+      </div>
+      <figure class="lg:span-6 card card--quote theme-plum" data-spotlight>
+        <blockquote>I'd never been in a kayak. By day five I ran the Golf Course rapid without flipping. Our coach knew exactly when to push and when to wait.</blockquote>
+        <figcaption class="card__person"><img class="avatar" src="assets/img/coach.jpg" alt="" style="object-position:22% 20%"><span><b>Meera S.</b><span class="caption">White water kayaking · Oct 2026</span></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-auto mt-8" style="--min: 300px">
+      <article class="card card--blog"><div class="card__media"><img src="assets/img/surfer.jpg" alt="Surfer inside a barrel wave" style="object-position:center 40%"></div><div class="card__body"><div class="card__meta"><span class="mark-text">12.11.26</span><span>Guides</span></div><h3 class="card__title"><a class="card__link" href="#cards">Your first week on a surfboard</a></h3><p class="card__text">What to expect, what hurts, and why day three is the one that counts.</p></div></article>
+      <article class="card card--blog"><div class="card__media"><img src="assets/img/hero-goggles.jpg" alt="Mountains reflected in goggles"></div><div class="card__body"><div class="card__meta"><span class="mark-text">28.10.26</span><span>Stories</span></div><h3 class="card__title"><a class="card__link" href="#cards">Acclimatising above 4,000m</a></h3><p class="card__text">Our coaches' rules for altitude, and the signs that mean you turn back.</p></div></article>
+      <article class="card card--blog"><div class="card__media skeleton"></div><div class="card__body"><div class="skeleton" style="height:12px;width:40%"></div><div class="skeleton" style="height:28px;width:85%"></div><div class="skeleton" style="height:12px;width:70%"></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EYE SYSTEM ===================== -->
+<section id="eye" class="section has-watermark section--ruled">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">09</span><h2 data-split>The eye</h2></div>
+      <p class="text-muted">Drawn from Dronacharya's lesson in focus. The portals blink open as they scroll into view and the pupil follows your pointer. Use one portal per page view: it is the page's big moment.</p>
+    </div>
+    <div class="grid mb-8">
+      <div class="lg:span-6"><div class="eye-frame eye-frame--yellow" data-eye data-cursor="Explore"><img src="assets/img/kayak.jpg" alt="Kayaker in white water"><span class="eye-frame__word eye-frame__word--left">Pick your</span><span class="eye-frame__word eye-frame__word--right">Element</span></div><p class="caption mt-4">.eye-frame--yellow [data-eye]</p></div>
+      <div class="lg:span-6"><div class="eye-frame eye-frame--terracotta" data-eye data-cursor="Explore"><img src="assets/img/coach.jpg" alt="Coach on a mountain trail"><span class="eye-frame__word eye-frame__word--left">Pick your</span><span class="eye-frame__word eye-frame__word--right">Element</span></div><p class="caption mt-4">.eye-frame--terracotta</p></div>
+      <div class="lg:span-6"><img class="eye-mask" src="assets/img/hero-goggles.jpg" alt="Snow peaks reflected in ski goggles"><p class="caption mt-4">.eye-mask: full photo clipped to the eye, widens on hover</p></div>
+      <div class="lg:span-6 stack" style="justify-content:center">
+        <div class="cluster" style="--cluster-gap:var(--space-4)">
+          <span class="eye-icon" role="img" aria-label="Trekking"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg></span>
+          <span class="eye-icon" role="img" aria-label="Water"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 15c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></svg></span>
+          <span class="eye-icon" role="img" aria-label="Location"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="eye-icon eye-icon--sm" role="img" aria-label="Climbing"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h5l-2 6h5l-7 12 2-8H6z"/></svg></span>
+          <span class="eye-icon eye-icon--sm text-yellow" role="img" aria-label="Direction"><svg class="aperture" data-aim viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+        </div>
+        <p class="caption">.eye-icon: swap in the brand's activity icons (deck page "Brand Icons"). The yellow one uses [data-aim] and points at your cursor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTENT BLOCKS ===================== -->
+<section id="content" class="section theme-dark section--ruled">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">10</span><h2 data-split>Content blocks</h2></div>
+      <p class="text-muted">Long-form pieces: a manifesto that lights up as you read it, a trail that draws itself, a day-by-day itinerary, FAQs, a ticker and a gallery.</p>
+    </div>
+
+    <p class="manifesto mb-8" data-scrub style="max-width:18ch">Every great adventure begins when you learn to trust yourself out there.</p>
+
+    <div class="relative mb-8" style="aspect-ratio: 1200/260">
+      <svg class="trail" viewBox="0 0 1200 260" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+        <path class="trail__dash" data-draw d="M10 210 C 180 210, 220 80, 400 110 S 640 230, 800 150 S 1050 30, 1190 60"/>
+        <circle cx="10" cy="210" r="6"/><circle cx="400" cy="110" r="6"/><circle cx="800" cy="150" r="6"/><circle cx="1190" cy="60" r="6"/>
+      </svg>
+      <span class="label" style="position:absolute;left:0;bottom:0">From the trails</span>
+      <span class="label" style="position:absolute;left:30%;top:18%">Through the skies</span>
+      <span class="label" style="position:absolute;right:0;top:0">Into the swells</span>
+    </div>
+
+    <div class="grid mb-8">
+      <div class="lg:span-5">
+        <span class="sg-demo-label">Itinerary · fills as you scroll</span>
+        <div class="itinerary" data-itinerary>
+          <span class="itinerary__fill" aria-hidden="true"></span>
+          <div class="itinerary__step"><span class="itinerary__day">Day 01</span><span class="itinerary__title">Arrive at base camp</span><p class="small text-muted">Kit check, safety briefing, river walk.</p></div>
+          <div class="itinerary__step"><span class="itinerary__day">Day 02</span><span class="itinerary__title">Flat-water strokes</span><p class="small text-muted">Forward, sweep, draw, brace.</p></div>
+          <div class="itinerary__step"><span class="itinerary__day">Day 03</span><span class="itinerary__title">The roll</span><p class="small text-muted">Pool session, then moving water.</p></div>
+          <div class="itinerary__step"><span class="itinerary__day">Day 04</span><span class="itinerary__title">Grade II run</span><p class="small text-muted">Eddy turns and ferry glides.</p></div>
+          <div class="itinerary__step"><span class="itinerary__day">Day 05</span><span class="itinerary__title">The full run</span><p class="small text-muted">Shivpuri to Rishikesh, 16km.</p></div>
+        </div>
+      </div>
+      <div class="lg:span-7">
+        <span class="sg-demo-label">Accordion · FAQ</span>
+        <div class="accordion" data-accordion data-single>
+          <details class="accordion__item" open><summary class="accordion__summary">Do I need any experience?<span class="accordion__icon" aria-hidden="true"></span></summary><div class="accordion__content"><div>No. Camps marked Beginner start from zero. Your coach assesses you on day one and adjusts the plan.</div></div></details>
+          <details class="accordion__item"><summary class="accordion__summary">What's included in the price?<span class="accordion__icon" aria-hidden="true"></span></summary><div class="accordion__content"><div>Coaching, all technical gear, stays, meals on camp days and transfers from the meeting point.</div></div></details>
+          <details class="accordion__item"><summary class="accordion__summary">Can I cancel or reschedule?<span class="accordion__icon" aria-hidden="true"></span></summary><div class="accordion__content"><div>Free rescheduling up to 14 days before your start date. Cancel up to 21 days before for a full refund.</div></div></details>
+        </div>
+        <span class="sg-demo-label mt-8">Meta list</span>
+        <dl class="meta-list">
+          <div class="meta-list__item"><dt class="meta-list__label">Location</dt><dd class="meta-list__value">Swaraj Dweep, Andaman</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label">Terrain</dt><dd class="meta-list__value">Reef canyon</dd></div>
+          <div class="meta-list__item"><dt class="meta-list__label">Duration</dt><dd class="meta-list__value">4 days, 3 nights</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee theme-yellow band-slant" data-marquee aria-label="Activities">
+    <div class="marquee__track">
+      <span class="marquee__item">Trekking <span class="logo logo--mark"></span></span>
+      <span class="marquee__item">Kayaking <span class="logo logo--mark"></span></span>
+      <span class="marquee__item">Paragliding <span class="logo logo--mark"></span></span>
+      <span class="marquee__item">Scuba <span class="logo logo--mark"></span></span>
+      <span class="marquee__item">Climbing <span class="logo logo--mark"></span></span>
+      <span class="marquee__item">Surfing <span class="logo logo--mark"></span></span>
+    </div>
+  </div>
+
+  <div class="container mt-8">
+    <span class="sg-demo-label">Gallery</span>
+    <div class="gallery">
+      <figure class="gallery__item" data-cursor="Open"><img src="assets/img/kayak.jpg" alt="Kayaker in white water"><figcaption>Ganga · Rishikesh</figcaption></figure>
+      <figure class="gallery__item" data-cursor="Open"><img src="assets/img/surfer.jpg" alt="Surfer in a barrel"><figcaption>Varkala · Kerala</figcaption></figure>
+      <figure class="gallery__item" data-cursor="Open"><img src="assets/img/diver.jpg" alt="Diver in a canyon"><figcaption>Johnny's Gorge · Andaman</figcaption></figure>
+      <figure class="gallery__item" data-cursor="Open"><img src="assets/img/coach.jpg" alt="Coach on a trail"><figcaption>Hampta Pass · Himachal</figcaption></figure>
+      <figure class="gallery__item" data-cursor="Open"><img src="assets/img/hero-goggles.jpg" alt="Peaks in goggles"><figcaption>Gulmarg · Kashmir</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORMS ===================== -->
+<section id="forms" class="section section--ruled">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">11</span><h2 data-split>Forms</h2></div>
+      <p class="text-muted">Labels float out of the way, focus lines draw from the left, errors shake once and say how to fix them. Checks and radios spring in.</p>
+    </div>
+
+    <form class="grid" onsubmit="event.preventDefault(); Drona.toast('We’ll reply within 24 hours.', {type:'success', title:'Enquiry sent'})">
+      <div class="lg:span-7 grid sg-demo" style="align-content:start">
+        <div class="field field--float md:span-6"><input class="input" id="f-name" placeholder=" " autocomplete="name"><label class="field__label" for="f-name">Full name</label></div>
+        <div class="field field--float md:span-6"><input class="input" id="f-email" type="email" placeholder=" " autocomplete="email"><label class="field__label" for="f-email">Email</label></div>
+        <div class="field field--float field--error md:span-6"><input class="input" id="f-phone" placeholder=" " value="98765" aria-describedby="f-phone-err"><label class="field__label" for="f-phone">Phone</label><span class="field__error" id="f-phone-err">Enter a 10-digit mobile number</span></div>
+        <div class="field field--float field--valid md:span-6"><input class="input" id="f-city" placeholder=" " value="Bengaluru"><label class="field__label" for="f-city">City</label></div>
+        <div class="field md:span-6"><label class="field__label" for="f-camp">Camp</label><select class="select" id="f-camp"><option>White water kayaking</option><option>Open water diving</option><option>Himalayan trek</option></select></div>
+        <div class="field field--line md:span-6"><label class="field__label" for="f-ref">How did you hear about us?</label><input class="input" id="f-ref" placeholder="Instagram, a friend…"></div>
+        <div class="field field--float"><textarea class="textarea" id="f-msg" placeholder=" "></textarea><label class="field__label" for="f-msg">Tell us about your experience level</label></div>
+        <div class="split"><label class="check"><input type="checkbox" checked> Send me new camp dates</label><button class="btn" data-magnetic><span class="btn__roll" data-text="Send enquiry"><span>Send enquiry</span></span><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+
+      <div class="lg:span-5 stack sg-demo" style="--stack-gap:var(--space-6)">
+        <fieldset class="stack" style="border:0;padding:0;--stack-gap:var(--space-3)">
+          <legend class="field__label mb-4">Pick a batch</legend>
+          <label class="option"><input type="radio" name="batch" checked><span class="option__title">12–16 Jan</span><span class="option__meta">8 of 12 seats left</span></label>
+          <label class="option"><input type="radio" name="batch"><span class="option__title">9–13 Feb</span><span class="option__meta">Booking open</span></label>
+        </fieldset>
+        <div class="cluster" style="--cluster-gap:var(--space-5)">
+          <label class="radio"><input type="radio" name="lvl" checked> Beginner</label>
+          <label class="radio"><input type="radio" name="lvl"> Some experience</label>
+        </div>
+        <label class="switch"><input type="checkbox" role="switch" checked> Add gear rental</label>
+        <div class="field">
+          <div class="split"><label class="field__label" for="f-budget">Budget per person</label><output class="range-output" id="f-budget-out">₹20,000</output></div>
+          <input class="range" type="range" id="f-budget" min="5000" max="60000" step="500" value="20000" data-range="#f-budget-out" data-format="₹{v}">
+        </div>
+        <div class="split"><span class="field__label">Participants</span>
+          <div class="stepper" data-stepper data-min="1" data-max="12"><button type="button" data-step="-1" aria-label="Fewer">−</button><output>2</output><button type="button" data-step="1" aria-label="More">+</button></div></div>
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Search camps, places, coaches" aria-label="Search"></label>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FEEDBACK ===================== -->
+<section id="feedback" class="section theme-plum">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div class="stack"><span class="sg-num">12</span><h2 data-split>Feedback</h2></div>
+      <p class="text-muted">Toasts slide in at the lean and time out (hover to pause). Dialogs open with a wipe. Tooltips tilt. Loaders shimmer at the slant.</p>
+    </div>
+    <div class="grid">
+      <div class="lg:span-6 sg-demo stack" style="--stack-gap:var(--space-6)">
+        <div><span class="sg-demo-label">Toast &amp; modal</span>
+          <div class="cluster">
+            <button class="btn btn--sm" data-toast="Your seat is held for 15 minutes." data-toast-type="success" data-toast-title="Seat held">Success toast</button>
+            <button class="btn btn--sm btn--outline" data-toast="That batch just sold out. Pick another date." data-toast-type="error" data-toast-title="Sold out">Error toast</button>
+            <button class="btn btn--sm btn--outline" data-modal-open="#demo-modal">Open dialog</button>
+          </div></div>
+        <div><span class="sg-demo-label">Tooltip, badge, tags</span>
+          <div class="cluster" style="--cluster-gap:var(--space-4)">
+            <span class="small">Runs <span class="tip" tabindex="0" data-tip="Moderate rapids, clear routes">grade III</span> water</span>
+            <span class="cluster" style="--cluster-gap:var(--space-2)"><span class="label">Saved</span><span class="badge">3</span></span>
+            <span class="tag tag--slash"><span>New</span></span>
+            <span class="tag tag--pill">5 days</span>
+            <span class="tag tag--solid">Beginner</span>
+            <span class="title-tab">About us</span>
+          </div></div>
+        <div><span class="sg-demo-label">Avatar stack</span>
+          <div class="cluster"><span class="avatar-stack"><img class="avatar" style="--i:0" src="assets/img/coach.jpg" alt=""><img class="avatar" style="--i:1" src="assets/img/kayak.jpg" alt=""><img class="avatar" style="--i:2" src="assets/img/diver.jpg" alt=""><img class="avatar" style="--i:3" src="assets/img/surfer.jpg" alt=""></span><span class="small text-muted">142 people joined this month</span></div></div>
+      </div>
+      <div class="lg:span-6 sg-demo stack" style="--stack-gap:var(--space-6)">
+        <div><span class="sg-demo-label">Booking steps</span>
+          <div class="steps"><span class="steps__item is-done">Camp</span><span class="steps__item is-current">Details</span><span class="steps__item">Payment</span><span class="steps__item">Done</span></div></div>
+        <div><div class="progress-label"><span>Seats filled</span><span class="mark-text">8 / 12</span></div><div class="progress" data-reveal><div class="progress__bar" style="--value:67"></div></div></div>
+        <div class="empty"><span class="eye-icon eye-icon--sm"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3 class="h4">No camps match</h3><p class="small">Try removing a filter or picking different dates.</p><button class="btn btn--sm btn--outline">Clear filters</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="modal" id="demo-modal" aria-labelledby="modal-title">
+  <div class="modal__head"><h2 class="h4" id="modal-title">Hold your seat</h2><button class="btn btn--icon btn--sm" data-modal-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal__body"><p class="small text-muted">We'll hold one seat on White water kayaking, 12–16 Jan, for 15 minutes while you finish booking.</p>
+    <dl class="meta-list"><div class="meta-list__item"><dt class="meta-list__label">Batch</dt><dd class="meta-list__value">12–16 Jan</dd></div><div class="meta-list__item"><dt class="meta-list__label">Price</dt><dd class="meta-list__value">₹18,500</dd></div></dl></div>
+  <div class="modal__foot"><button class="btn btn--outline btn--sm" data-modal-close>Cancel</button><button class="btn btn--sm" data-modal-close data-toast="Seat held for 15 minutes." data-toast-type="success" data-toast-title="Seat held">Hold seat</button></div>
+</dialog>
+
+<!-- ===================== CTA BAND ===================== -->
+<section class="section--sm theme-yellow cta-band">
+  <span class="cta-band__word" aria-hidden="true">Wild</span>
+  <div class="container split">
+    <h2 class="h2 slant" data-split>Ready to take on the wild?</h2>
+    <a class="btn btn--lg" href="#cards" data-magnetic><span class="btn__roll" data-text="Find your camp"><span>Find your camp</span></span><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="lg:span-4 md:span-6 stack"><span class="logo logo--lockup" style="--logo-w:200px"></span><p class="small text-muted">For the crazy. Learn. Explore. Experience.</p>
+      <div class="social">
+        <a href="#top" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="#top" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
+        <a href="#top" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/></svg></a>
+      </div></div>
+    <div class="lg:span-2 md:span-3"><p class="site-footer__heading">Explore</p><ul role="list" class="stack" style="--stack-gap:var(--space-2)"><li><a class="link" href="#cards">DRONA Camps</a></li><li><a class="link" href="#cards">Other Camps</a></li><li><a class="link" href="#cards">Coaches</a></li></ul></div>
+    <div class="lg:span-2 md:span-3"><p class="site-footer__heading">Company</p><ul role="list" class="stack" style="--stack-gap:var(--space-2)"><li><a class="link" href="#brand">About</a></li><li><a class="link" href="#eye">Gallery</a></li><li><a class="link" href="#content">Blog</a></li></ul></div>
+    <div class="lg:span-4 md:span-6 stack"><p class="site-footer__heading">New camp dates, once a month</p>
+      <form class="cluster" onsubmit="event.preventDefault(); Drona.toast('Check your inbox to confirm.', {type:'success', title:'Subscribed'})"><input class="input" type="email" placeholder="Email address" aria-label="Email address" style="flex:1;min-width:180px"><button class="btn">Subscribe</button></form></div>
+  </div>
+  <div class="container site-footer__giant" aria-hidden="true"><span class="logo logo--wordmark"></span></div>
+  <div class="container"><div class="site-footer__bottom"><span>© 2026 DRONA</span><span>Design system v2.0</span></div></div>
+</footer>
+
+<button class="btn btn--icon back-to-top" data-back-to-top aria-label="Back to top" data-cursor="Top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script src="vendor/lenis/lenis.min.js"></script>
+<script src="js/drona.js"></script>
+<script>
+  // style-guide only: click a swatch to copy its HEX
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+    const hex = b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(hex) : Promise.reject()).then(
+      () => Drona.toast(hex + " is on your clipboard.", { type: "success", title: "Copied" }),
+      () => Drona.toast(hex, { title: "Copy this value" })
+    );
+  }));
+</script>
+</body>
+</html>
