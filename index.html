@@ -121,7 +121,8 @@
 
 <!-- PART: home/coaches  (one sport per card is the goal; qualifications stay on the profile)
      Portraits are stand-ins — swap for the real coaches. -->
-<section class="section theme-dark" id="coaches">
+<section class="section theme-light coach-select" id="coaches">
+  <div class="construction" aria-hidden="true"></div>
   <div class="container">
     <div class="home-head">
       <div class="stack home-head__text">
@@ -131,39 +132,47 @@
       </div>
       <div class="home-head__actions" data-reveal style="--i:3">
         <div class="rail-nav" data-rail-nav="#coach-rail">
-          <button class="btn btn--icon" type="button" data-dir="-1" aria-label="Previous coaches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="btn btn--icon" type="button" data-dir="1" aria-label="Next coaches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn--icon" type="button" data-dir="-1" aria-label="Previous coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="btn btn--icon" type="button" data-dir="1" aria-label="Next coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <a class="btn btn--outline" href="/coaches/">Meet the coaches</a>
       </div>
     </div>
+    <p class="coach-select__hint" aria-hidden="true"><span>Choose your coach</span><kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></kbd><kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></kbd></p>
   </div>
 
-  <div class="coach-rail" id="coach-rail" data-stagger data-lenis-prevent-horizontal>
-    <a class="coach" href="/coaches/appu/" data-cursor="Profile">
-      <img src="assets/img/home/coach-appu.jpg" alt="Appu, surf coach, holding his board on the beach" loading="lazy">
-      <div class="coach__top"><span class="tag tag--yellow">Surf</span><span class="coach__num">01/05</span></div>
-      <div class="coach__info"><h3 class="coach__name">Appu</h3><span class="coach__line">14 national titles. Yes, fourteen.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  <!-- Character-select roster: everyone idles in place; the selected coach steps
+       forward onto the yellow pad, in colour. Hover, focus or arrow keys select. -->
+  <div class="coach-rail" id="coach-rail" data-coach-select data-lenis-prevent-horizontal>
+    <a class="coach is-selected" href="/coaches/appu/" data-cursor="Select" style="--i:0">
+      <span class="coach__stage" aria-hidden="true"></span>
+      <span class="coach__figure"><img src="assets/img/home/coach-appu.jpg" alt="Appu, surf coach, holding his board on the beach" loading="lazy"></span>
+      <div class="coach__top"><img class="coach__class" src="assets/icons/eye-surf-light.png" alt="" width="44" height="29"><span class="coach__num">P1</span></div>
+      <div class="coach__info"><span class="coach__sport">Surf</span><h3 class="coach__name">Appu</h3><span class="coach__line">14 national titles. Yes, fourteen.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
-    <a class="coach" href="/coaches/appu/" data-cursor="Profile">
-      <img src="assets/img/home/coach-levan.jpg" alt="Levan Eristavi, ski coach, on the slope with his poles" loading="lazy">
-      <div class="coach__top"><span class="tag tag--yellow">Ski</span><span class="coach__num">02/05</span></div>
-      <div class="coach__info"><h3 class="coach__name">Levan Eristavi</h3><span class="coach__line">BASI Level 4, the top of the ladder. Coached a national championship team.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <a class="coach" href="/coaches/appu/" data-cursor="Select" style="--i:1">
+      <span class="coach__stage" aria-hidden="true"></span>
+      <span class="coach__figure"><img src="assets/img/home/coach-levan.jpg" alt="Levan Eristavi, ski coach, on the slope with his poles" loading="lazy"></span>
+      <div class="coach__top"><img class="coach__class" src="assets/icons/eye-ski-light.png" alt="" width="44" height="29"><span class="coach__num">P2</span></div>
+      <div class="coach__info"><span class="coach__sport">Ski</span><h3 class="coach__name">Levan Eristavi</h3><span class="coach__line">BASI Level 4, the top of the ladder. Coached a national championship team.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
-    <a class="coach" href="/coaches/appu/" data-cursor="Profile">
-      <img src="assets/img/home/coach-toma.jpg" alt="Toma Imedashvili, ski coach, standing on a ridge" loading="lazy">
-      <div class="coach__top"><span class="tag tag--yellow">Ski</span><span class="coach__num">03/05</span></div>
-      <div class="coach__info"><h3 class="coach__name">Toma Imedashvili</h3><span class="coach__line">Raced the Georgian nationals. Now chasing the Freeride World Tour.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <a class="coach" href="/coaches/appu/" data-cursor="Select" style="--i:2">
+      <span class="coach__stage" aria-hidden="true"></span>
+      <span class="coach__figure"><img src="assets/img/home/coach-toma.jpg" alt="Toma Imedashvili, ski coach, standing on a ridge" loading="lazy"></span>
+      <div class="coach__top"><img class="coach__class" src="assets/icons/eye-ski-light.png" alt="" width="44" height="29"><span class="coach__num">P3</span></div>
+      <div class="coach__info"><span class="coach__sport">Ski</span><h3 class="coach__name">Toma Imedashvili</h3><span class="coach__line">Raced the Georgian nationals. Now chasing the Freeride World Tour.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
-    <a class="coach" href="/coaches/appu/" data-cursor="Profile">
-      <img src="assets/img/home/coach-mariam.jpg" alt="Mariam Tatrishvili, ski coach, on a snowy ski slope" loading="lazy">
-      <div class="coach__top"><span class="tag tag--yellow">Ski</span><span class="coach__num">04/05</span></div>
-      <div class="coach__info"><h3 class="coach__name">Mariam Tatrishvili</h3><span class="coach__line">Full seasons in Japan and South Korea. Teaches every level.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <a class="coach" href="/coaches/appu/" data-cursor="Select" style="--i:3">
+      <span class="coach__stage" aria-hidden="true"></span>
+      <span class="coach__figure"><img src="assets/img/home/coach-mariam.jpg" alt="Mariam Tatrishvili, ski coach, on a snowy ski slope" loading="lazy"></span>
+      <div class="coach__top"><img class="coach__class" src="assets/icons/eye-ski-light.png" alt="" width="44" height="29"><span class="coach__num">P4</span></div>
+      <div class="coach__info"><span class="coach__sport">Ski</span><h3 class="coach__name">Mariam Tatrishvili</h3><span class="coach__line">Full seasons in Japan and South Korea. Teaches every level.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
-    <a class="coach" href="/coaches/appu/" data-cursor="Profile">
-      <img src="assets/img/home/coach-luka.jpg" alt="Luka Dulati, ski coach, skiing past the lift station" loading="lazy">
-      <div class="coach__top"><span class="tag tag--yellow">Ski</span><span class="coach__num">05/05</span></div>
-      <div class="coach__info"><h3 class="coach__name">Luka Dulati</h3><span class="coach__line">U16 national team. Won the Georgian Cup. Twice.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <a class="coach" href="/coaches/appu/" data-cursor="Select" style="--i:4">
+      <span class="coach__stage" aria-hidden="true"></span>
+      <span class="coach__figure"><img src="assets/img/home/coach-luka.jpg" alt="Luka Dulati, ski coach, skiing past the lift station" loading="lazy"></span>
+      <div class="coach__top"><img class="coach__class" src="assets/icons/eye-ski-light.png" alt="" width="44" height="29"><span class="coach__num">P5</span></div>
+      <div class="coach__info"><span class="coach__sport">Ski</span><h3 class="coach__name">Luka Dulati</h3><span class="coach__line">U16 national team. Won the Georgian Cup. Twice.</span><span class="coach__go">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>
   </div>
   <div class="container"><div class="rail-progress" data-rail-progress="#coach-rail" aria-hidden="true"><i></i></div></div>
@@ -188,6 +197,7 @@
           <img src="assets/img/home/camp-surf.jpg" alt="Coach briefing a group of students sitting on their boards in the take-off zone" loading="lazy">
           <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
           <span class="camp__date" aria-hidden="true"><b>12–21</b><span>Feb 2027</span></span>
+          <img class="camp__icon" src="assets/icons/eye-surf-light.png" alt="" width="58" height="39">
         </div>
         <div class="camp__body">
           <span class="camp__kicker">Surf + apnea · DRONA × peakst8</span>
@@ -201,16 +211,17 @@
           <p class="camp__req">You'll need to swim. 18+.</p>
           <div class="camp__foot">
             <span class="camp__price"><small>From</small>₹ [TBC]</span>
-            <a class="btn" href="/camps/surf-camp-goa/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--sm" href="/camps/surf-camp-goa/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
 
-      <article class="camp camp--flip theme-light" data-reveal>
+      <article class="camp theme-light" data-reveal style="--i:1">
         <div class="camp__media">
           <img src="assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy">
           <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
           <span class="camp__date" aria-hidden="true"><b>Feb</b><span>2027</span></span>
+          <img class="camp__icon" src="assets/icons/eye-ski-light.png" alt="" width="58" height="39">
         </div>
         <div class="camp__body">
           <span class="camp__kicker">Ski · With Project Caucasus</span>
@@ -224,10 +235,18 @@
           <p class="camp__req">Never skied? Perfect. 18+.</p>
           <div class="camp__foot">
             <span class="camp__price"><small>From</small>₹ [TBC]</span>
-            <a class="btn" href="/camps/ski-camp-gudauri-georgia/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--sm" href="/camps/ski-camp-gudauri-georgia/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
+      <!-- shown while fewer than three camps are live; drop it once the grid fills -->
+      <a class="camp camp--next" href="#signup-email" data-reveal style="--i:2">
+        <img class="camp__icon" src="assets/icons/eye-location-light.png" alt="" width="72" height="48">
+        <span class="camp__kicker">Next drop</span>
+        <span class="camp__title">More camps on the way.</span>
+        <span class="camp__req">New camps go to the list first.</span>
+        <span class="link-arrow">Get on the list <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
@@ -248,41 +267,49 @@
     <div class="sport-grid" data-stagger>
       <article class="sport sport--wide">
         <img src="assets/img/home/sport-surf.jpg" alt="Surfer's feet on the board as the wave breaks" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-surf-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">01</span>
         <div class="sport__body"><h3 class="sport__name">Surf</h3><p class="sport__line">Read the ocean before you ride it.</p><a class="sport__chip sport__chip--live" href="/camps/surf-camp-goa/"><span class="tag__dot" aria-hidden="true"></span>DRONA Camp · Feb 2027</a></div>
       </article>
       <article class="sport sport--wide">
         <img src="assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-ski-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">02</span>
         <div class="sport__body"><h3 class="sport__name">Ski</h3><p class="sport__line">From pizza to parallel.</p><a class="sport__chip sport__chip--live" href="/camps/ski-camp-gudauri-georgia/"><span class="tag__dot" aria-hidden="true"></span>DRONA Camp · Feb 2027</a></div>
       </article>
       <article class="sport">
         <img src="assets/img/home/sport-snowboard.jpg" alt="Snowboarder grabbing mid-air against a blue sky" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-mountain-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">03</span>
         <div class="sport__body"><h3 class="sport__name">Snowboard</h3><p class="sport__line">Fewer falls. Eventually.</p><a class="sport__chip" href="#" data-whatsapp="Snowboard">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
       <article class="sport">
         <img src="assets/img/home/sport-kitesurf.jpg" alt="Kitesurfer riding across turquoise water" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-surf-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">04</span>
         <div class="sport__body"><h3 class="sport__name">Kitesurf</h3><p class="sport__line">Let the wind do the heavy lifting.</p><a class="sport__chip" href="#" data-whatsapp="Kitesurf">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
       <article class="sport">
         <img src="assets/img/home/sport-paragliding.jpg" alt="Paraglider flying above snow-capped peaks" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-paragliding-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">05</span>
         <div class="sport__body"><h3 class="sport__name">Paragliding</h3><p class="sport__line">Yes, you'll actually fly.</p><a class="sport__chip" href="#" data-whatsapp="Paragliding">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
       <article class="sport">
         <img src="assets/img/home/sport-bouldering.jpg" alt="Climber working a problem on an indoor bouldering wall" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-climbing-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">06</span>
         <div class="sport__body"><h3 class="sport__name">Bouldering</h3><p class="sport__line">Finally, problems you'll enjoy solving.</p><a class="sport__chip" href="#" data-whatsapp="Bouldering">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
       <article class="sport">
         <img src="assets/img/home/sport-sailing.jpg" alt="Sailors hiking out on a dinghy through spray" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-kayak-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">07</span>
         <div class="sport__body"><h3 class="sport__name">Sailing</h3><p class="sport__line">Learn the wind, then use it.</p><span class="sport__chip sport__chip--soon">Camps in the works</span></div>
       </article>
       <article class="sport">
         <img src="assets/img/home/sport-equestrian.jpg" alt="Rider and horse clearing a show-jumping fence" loading="lazy">
+        <img class="sport__icon" src="assets/icons/eye-helmet-light.png" alt="" width="64" height="43">
         <span class="sport__num" aria-hidden="true">08</span>
         <div class="sport__body"><h3 class="sport__name">Equestrian</h3><p class="sport__line">Two athletes. One of them is a horse.</p><span class="sport__chip sport__chip--soon">Camps in the works</span></div>
       </article>
@@ -308,7 +335,7 @@
       <a class="crc" href="/coach-run-camps/example/">
         <span class="crc__avatar"><img src="assets/img/home/coach-appu.jpg" alt="" loading="lazy"></span>
         <span class="crc__body">
-          <span class="crc__by">Run by Appu · Appu Surf Academy</span>
+          <span class="crc__by"><img class="crc__icon" src="assets/icons/eye-surf-dark.png" alt="" width="40" height="27">Run by Appu · Appu Surf Academy</span>
           <span class="crc__name">Point Break Week</span>
           <span class="crc__meta">Mulki, Karnataka · 8–14 Mar 2027 · 7 days</span>
           <span class="crc__go">See the camp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -317,7 +344,7 @@
       <a class="crc" href="/coach-run-camps/example/">
         <span class="crc__avatar"><img src="assets/img/home/coach-toma.jpg" alt="" loading="lazy"></span>
         <span class="crc__body">
-          <span class="crc__by">Run by Toma Imedashvili</span>
+          <span class="crc__by"><img class="crc__icon" src="assets/icons/eye-ski-dark.png" alt="" width="40" height="27">Run by Toma Imedashvili</span>
           <span class="crc__name">Kazbegi Freeride Days</span>
           <span class="crc__meta">Gudauri, Georgia · 1–6 Mar 2027 · 6 days</span>
           <span class="crc__go">See the camp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
