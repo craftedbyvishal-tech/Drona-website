@@ -99,6 +99,7 @@
   --font-display: "Vanexa", "Saira Condensed", "Arial Narrow", sans-serif;      /* headlines */
   --font-body:    "Sawith Mono", "JetBrains Mono", ui-monospace, monospace;     /* reading, UI */
   --font-mark:    "Kiota Mono", "Sawith Mono", ui-monospace, monospace;         /* wordmark voice: numbers, stats, codes */
+  --font-text:    "Barlow", "Helvetica Neue", Arial, sans-serif;               /* running text: paragraphs, lists, form input */
 
   /* ---- Fluid type scale (360 → 1440px) ---- */
   --text-mega: clamp(3.5rem, 0.9rem + 13vw, 14rem);       /* 56 → 224 */
@@ -347,6 +348,18 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 
 /* 04 — TYPOGRAPHY ========================================================== */
+/* Running text reads in Barlow (loaded from Google Fonts in each page's head).
+   Sawith Mono stays the UI voice: buttons, labels, tags, nav, small caps. */
+p, li, dd, td, blockquote, figcaption, input, textarea, select, .lead, .prose,
+.coach__line, .crc__meta, .camp__coach, .topic span, .session span, .field__hint,
+.summary__meta, .book-card__meta, .price__note, .option__meta, .check, .radio {
+  font-family: var(--font-text);
+  letter-spacing: 0;
+}
+/* uppercase micro-labels that happen to be <p>/<li> keep the mono voice */
+.post__meta, .site-footer__heading, .legal-updated, .article__by, .filter-chips__label {
+  font-family: var(--font-body);
+}
 .display-mega,
 .display-hero {
   font-family: var(--font-display);
@@ -901,7 +914,6 @@ body.menu-open .site-header .btn { visibility: hidden; }
   font-size: var(--text-xs); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase;
   color: var(--fg-muted);
 }
-.eyebrow::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
 .eyebrow--accent { color: var(--accent-text); }
 
 .tag {

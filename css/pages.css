@@ -320,3 +320,16 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
    so those grounds get a black chevron */
 .theme-terracotta .select,
 .theme-yellow .select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23151515' stroke-width='1.8'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); }
+
+/* filter chips: rectangular everywhere, matching the Camps page sport filter */
+.filter-chips .chip,
+.faq-page__topics .chip {
+  border-radius: 0;
+  min-height: 44px;
+  padding: calc(0.45rem + var(--optical-y)) 1rem calc(0.45rem - var(--optical-y));
+  font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label);
+}
+
+/* forms: a field with a hint must not stretch its neighbour's input */
+.form-grid { align-items: start; }
+.form-grid > .field { align-content: start; }
