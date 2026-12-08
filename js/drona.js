@@ -12,7 +12,6 @@
    data-draw                                        SVG path draws with scroll
    data-scrub                                       manifesto words light up with scroll
    data-speed="0.15"                                parallax
-   data-magnetic                                    element pulls toward pointer
    data-ripple                                      aim pulse at click point
    data-tilt                                        3D tilt
    data-spotlight                                   light follows pointer
@@ -467,18 +466,6 @@
       b.append(p);
       p.addEventListener("animationend", () => p.remove());
     }));
-
-    // Magnetic
-    $$("[data-magnetic]").forEach((el) => {
-      const strength = parseFloat(el.dataset.magnetic) || 0.3;
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.classList.add("is-magnet");
-        el.style.setProperty("--mgx", (e.clientX - r.left - r.width / 2) * strength + "px");
-        el.style.setProperty("--mgy", (e.clientY - r.top - r.height / 2) * strength + "px");
-      });
-      el.addEventListener("pointerleave", () => { el.classList.remove("is-magnet"); el.style.setProperty("--mgx", "0px"); el.style.setProperty("--mgy", "0px"); });
-    });
 
     // Tilt
     $$("[data-tilt]").forEach((el) => {

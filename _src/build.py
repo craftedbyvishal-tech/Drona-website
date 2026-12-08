@@ -77,7 +77,7 @@ def bar(meta):
 def page(route, meta, body):
     robots = '<meta name="robots" content="noindex, nofollow">\n' if meta.get("noindex") else ""
     html = f'''<!doctype html>
-<html lang="en-IN" data-reticle>
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

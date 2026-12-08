@@ -47,7 +47,7 @@
   text-transform: uppercase;
   line-height: 1;
 }
-.topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.topbar__inner { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-4); }
 .topbar__inner > * { padding-top: var(--optical-y); }
 .topbar__links { display: flex; align-items: center; gap: var(--space-2); }
 .topbar a { color: inherit; text-decoration: none; padding-block: var(--space-2); }
@@ -182,34 +182,7 @@ body.menu-open .site-header { top: 0; }
 .home-hero h1 { max-width: 11ch; }
 .home-hero .lead { color: rgb(239 239 239 / 0.86); }
 
-/* Focus frame — four brackets "aim" at the content (Arjuna's focus) */
-.home-hero__aim {
-  position: absolute;
-  inset: calc(var(--topbar-h) + var(--header-h) + var(--space-5)) var(--gutter) var(--space-6);
-  z-index: -1;
-  pointer-events: none;
-}
-.home-hero__aim i { position: absolute; width: 28px; height: 28px; border: 1.5px solid rgb(239 239 239 / 0.5); transition: inset var(--dur-xslow) var(--ease-snap) 600ms, opacity var(--dur-slow) 600ms; }
-.home-hero__aim i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.home-hero__aim i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-.home-hero__aim i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-.home-hero__aim i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-.js .home-hero__aim:not(.is-in) i { opacity: 0; }
-.js .home-hero__aim:not(.is-in) i:nth-child(1) { top: 12%; left: 12%; }
-.js .home-hero__aim:not(.is-in) i:nth-child(2) { top: 12%; right: 12%; }
-.js .home-hero__aim:not(.is-in) i:nth-child(3) { bottom: 12%; left: 12%; }
-.js .home-hero__aim:not(.is-in) i:nth-child(4) { bottom: 12%; right: 12%; }
-
-/* Film controls — pause / mute, bottom-left of the frame */
-.hero-film { position: absolute; left: var(--gutter); bottom: var(--space-7); display: flex; align-items: center; gap: var(--space-2); }
-.hero-film .btn--icon { --btn-fg: var(--drona-ivory); --btn-border: rgb(239 239 239 / 0.4); background: rgb(21 21 21 / 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); width: 44px; min-height: 44px; }
-.hero-film .btn--icon:hover { --btn-fg: var(--drona-black); }
-.hero-film .btn--icon svg { width: 18px; height: 18px; }
-.hero-film [data-state] .when-on { display: none; }
-.hero-film [data-state="on"] .when-on { display: block; }
-.hero-film [data-state="on"] .when-off { display: none; }
 @media (max-width: 700px) {
-  .hero-film { bottom: var(--space-5); }
   .home-hero .hero__scroll { display: none; }
 }
 
@@ -236,8 +209,9 @@ body.menu-open .site-header { top: 0; }
    white stage with the construction lines. One quiet interaction: the photo
    comes into colour and the yellow bar wipes in at the brand lean. */
 .coach-section { --bg: var(--drona-white); position: relative; isolation: isolate; overflow: hidden; }
-.coach-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gap); }
-@media (max-width: 1024px) { .coach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.coach-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gap); }
+@media (max-width: 1024px) { .coach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .coach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .coach { display: grid; align-content: start; gap: var(--space-2); color: var(--fg); text-decoration: none; }
 .coach__photo { position: relative; display: block; aspect-ratio: 4 / 5; margin-bottom: var(--space-4); overflow: hidden; background: var(--drona-ivory-200); }
 .coach__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter var(--dur-slow) var(--ease-out), transform var(--dur-xslow) var(--ease-out); }
@@ -313,60 +287,20 @@ body.menu-open .site-header { top: 0; }
 .camp--next .link-arrow { color: var(--drona-yellow); }
 
 
-/* 06 — SPORTS (bento of image tiles) ====================================== */
-.sport-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
-.sport { grid-column: span 4; position: relative; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; color: var(--drona-ivory); background: var(--drona-black-700); }
-.sport--wide { grid-column: span 6; aspect-ratio: 16 / 11; }
-@media (max-width: 1024px) { .sport { grid-column: span 6; } .sport--wide { grid-column: span 12; aspect-ratio: 16 / 9; } }
-@media (max-width: 560px)  { .sport { aspect-ratio: 4 / 5; } .sport--wide { aspect-ratio: 4 / 3; } }
-.sport > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-xslow) var(--ease-out); }
-.sport::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(21 21 21 / 0.92) 0%, rgb(21 21 21 / 0.35) 40%, rgb(21 21 21 / 0) 65%); transition: opacity var(--dur-slow); }
-.sport:hover > img { transform: scale(1.06); }
-/* hover: the frame narrows to the brand eye — "bring it into focus" */
-.sport::after {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  background: rgb(21 21 21 / 0.55);
-  -webkit-mask: var(--eye-mask) 50% 38% / 0% 0% no-repeat, linear-gradient(#000 0 0);
-          mask: var(--eye-mask) 50% 38% / 0% 0% no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out), -webkit-mask-size var(--dur-slow) var(--ease-in-out), mask-size var(--dur-slow) var(--ease-in-out);
-  pointer-events: none;
-}
-.sport:hover::after { opacity: 1; -webkit-mask-size: 96% 58%, auto; mask-size: 96% 58%, auto; }
-.sport__num { position: absolute; z-index: 1; top: var(--space-4); right: var(--space-4); font-family: var(--font-mark); font-size: var(--text-sm); line-height: 1; color: rgb(239 239 239 / 0.8); }
-.sport__body { position: absolute; z-index: 1; inset: auto 0 0; display: grid; justify-items: start; gap: var(--space-2); padding: var(--space-5); }
-.sport__name { font-size: var(--text-h3); line-height: 0.95; }
-.sport--wide .sport__name { font-size: var(--text-h2); }
-.sport__line { font-size: var(--text-sm); line-height: 1.45; color: rgb(239 239 239 / 0.85); max-width: 30ch; }
-.sport__chip {
-  margin-top: var(--space-2);
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: 44px;
-  padding: calc(0.5rem + var(--optical-y)) calc(0.95rem - 0.08em) calc(0.5rem - var(--optical-y)) 0.95rem;
-  border: var(--border-thin) solid rgb(239 239 239 / 0.6);
-  font-size: var(--text-2xs); font-weight: 700; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--drona-ivory); text-decoration: none; white-space: nowrap;
-  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base), border-color var(--dur-base);
-}
-/* same right-edge slant as the buttons; the outline is redrawn along the cut */
-.sport__chip { --cut: 6px; clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); padding-right: calc(0.95rem - 0.08em + var(--cut)); }
-.sport__chip:not(.sport__chip--live)::after {
-  content: ""; position: absolute; inset: 0 0 0 auto; width: calc(var(--cut) + 1px); pointer-events: none;
-  background: linear-gradient(to bottom right, transparent calc(50% - 1px), rgb(239 239 239 / 0.6) calc(50% - 0.5px), rgb(239 239 239 / 0.6) calc(50% + 0.5px), transparent calc(50% + 1px));
-}
-.sport__chip svg { width: 14px; height: 14px; margin-top: calc(var(--optical-y) * -2); transition: transform var(--dur-base) var(--ease-spring); }
-a.sport__chip:hover { background: var(--drona-ivory); border-color: var(--drona-ivory); color: var(--drona-black); }
-a.sport__chip:hover svg { transform: translateX(3px); }
-.sport__chip--live { background: var(--drona-yellow); border-color: var(--drona-yellow); color: var(--drona-black); }
-a.sport__chip--live:hover { background: var(--drona-ivory); border-color: var(--drona-ivory); }
-.sport__chip--live .tag__dot { background: var(--drona-black); box-shadow: none; animation: none; }
-.sport__chip--soon { border-style: dashed; color: rgb(239 239 239 / 0.8); }
-@media (max-width: 420px) { .sport__chip { white-space: normal; } .sport__body { padding: var(--space-4); } }
-/* a full-width "stretched link" on each tile, under the chip */
-.sport__link { position: absolute; inset: 0; z-index: 1; }
-.sport__chip { position: relative; z-index: 2; }
+/* 06 — SPORTS (square photo, name, one line) ============================== */
+.sport-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gap); }
+@media (max-width: 1024px) { .sport-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px)  { .sport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); } }
+.sport { display: grid; align-content: start; gap: var(--space-2); color: var(--fg); text-decoration: none; }
+.sport__media { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--drona-black-700); margin-bottom: var(--space-2); }
+.sport__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-xslow) var(--ease-out); }
+.sport:hover .sport__media img { transform: scale(1.05); }
+.sport__tag { position: absolute; left: var(--space-3); top: var(--space-3); max-width: calc(100% - 2 * var(--space-3)); white-space: normal; line-height: 1.3; }
+.sport__tag .tag__dot { background: var(--drona-black); box-shadow: none; animation: none; }
+.sport__name { font-size: var(--text-h4); line-height: 0.95; }
+.sport__line { font-size: var(--text-sm); line-height: 1.45; color: var(--fg-muted, rgb(21 21 21 / 0.72)); max-width: 30ch; }
+.sport:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 480px) { .sport__name { font-size: var(--text-h5); } .sport__line { font-size: var(--text-xs); } .sport__tag { left: var(--space-2); top: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); } }
 
 
 /* 07 — COACH-RUN CAMPS (outlined cards) =================================== */

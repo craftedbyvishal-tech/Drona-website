@@ -32,50 +32,13 @@
     }
   });
 
-  /* ---------- Hero film ---------- */
+  /* ---------- Hero film ----------
+     No controls: plays muted on wide screens when motion is allowed;
+     otherwise the poster stays. The film is never the mobile LCP. */
   const film = $("[data-hero-film]");
-  const playBtn = $("[data-film-toggle='play']");
-  const soundBtn = $("[data-film-toggle='sound']");
-  const hasSource = film && film.querySelector("source");
-  const wide = matchMedia("(min-width: 768px)").matches;   // the film is never the mobile LCP
-
-  const setPlayUI = (paused) => {
-    playBtn.dataset.state = paused ? "on" : "off";
-    playBtn.setAttribute("aria-pressed", String(paused));
-    playBtn.setAttribute("aria-label", paused ? "Play film" : "Pause film");
-  };
-  const setSoundUI = (on) => {
-    soundBtn.dataset.state = on ? "on" : "off";
-    soundBtn.setAttribute("aria-pressed", String(on));
-    soundBtn.setAttribute("aria-label", on ? "Mute film" : "Turn sound on");
-  };
-
-  if (film && playBtn && soundBtn) {
-    // Reduced motion: the still poster only; start paused.
-    let paused = reduce || !hasSource || !wide;
-    setPlayUI(paused);
-    if (hasSource && !paused) {
-      film.preload = "auto";
-      film.play().then(() => film.classList.add("is-playing")).catch(() => { paused = true; setPlayUI(true); });
-    }
-    playBtn.addEventListener("click", () => {
-      paused = !paused;
-      setPlayUI(paused);
-      if (!hasSource) return;
-      if (paused) film.pause();
-      else film.play().then(() => film.classList.add("is-playing"));
-    });
-    soundBtn.addEventListener("click", () => {
-      film.muted = !film.muted;
-      setSoundUI(!film.muted);
-    });
-  }
-
-  /* ---------- Hero focus frame ---------- */
-  const aim = $("[data-reveal-aim]");
-  if (aim) {
-    const lock = () => setTimeout(() => aim.classList.add("is-in"), reduce ? 0 : 700);
-    document.readyState === "complete" ? lock() : addEventListener("load", lock);
+  if (film && film.querySelector("source") && !reduce && matchMedia("(min-width: 768px)").matches) {
+    film.preload = "auto";
+    film.play().then(() => film.classList.add("is-playing")).catch(() => {});
   }
 
   /* ---------- Mobile sticky CTA bar ---------- */

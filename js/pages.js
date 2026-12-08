@@ -92,6 +92,12 @@
     cards.forEach((c) => c.addEventListener("click", () => setTopic(c.dataset.topic)));
     select.addEventListener("change", () => setTopic(select.value));
     setTopic(params.get("topic"));
+    // ?sport=Kitesurf (from the homepage sport tiles) pre-fills the sport
+    const sportSel = $("#c-sport", contact), sport = params.get("sport");
+    if (sportSel && sport) {
+      const opt = [...sportSel.options].find((o) => o.value.toLowerCase() === sport.toLowerCase());
+      if (opt) sportSel.value = opt.value;
+    }
     contact.addEventListener("submit", (e) => {
       e.preventDefault();
       let ok = true;

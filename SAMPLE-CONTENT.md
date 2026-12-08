@@ -19,7 +19,7 @@ fragments in `_src/pages/`, or `_src/partials/footer.html`). Rebuild with
 ## Camps
 | Item | Sample used |
 |---|---|
-| Goa prices | Shared ₹ 64,900 · Ensuite ₹ 79,900 (incl. GST) |
+| Goa prices | Shared ₹ 90,000 (from client, Home doc) · Ensuite ₹ 1,05,000 (sample) (incl. GST) |
 | Gudauri dates | Mon 8 – Fri 19 Feb 2027 |
 | Gudauri prices | SKIO shared ₹ 1,24,000 / solo ₹ 1,48,000 · Marco Polo shared ₹ 1,59,000 / solo ₹ 1,89,000 |
 | Places left | Goa 8 of 12, Gudauri 11 of 16 (the handover says never show this unless live) |

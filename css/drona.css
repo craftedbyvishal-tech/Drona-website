@@ -495,7 +495,7 @@ p, li, dd, td, blockquote, figcaption, input, textarea, select, .lead, .prose,
    Micro-interactions (pure CSS, add to any .btn):
      <span class="btn__roll" data-text="Book a camp">Book a camp</span>  text rolls up
      <svg class="btn__icon">…</svg>                                        arrow nudges
-   JS add-ons: [data-magnetic] pulls toward the pointer · [data-ripple] aim pulse
+   JS add-ons: [data-ripple] aim pulse
    ------------------------------------------------------------------------ */
 .btn {
   --btn-bg: var(--accent);
@@ -1277,6 +1277,7 @@ body.menu-open .site-header .btn { visibility: hidden; }
 .accordion__item[open] .accordion__icon::after { transform: rotate(0deg); }
 .accordion__content { overflow: hidden; }
 .accordion__content > div { padding-bottom: var(--space-5); color: var(--fg-muted); max-width: var(--measure); }
+.accordion__content p + p { margin-top: var(--space-3); }
 
 /* --- Tabs — sliding slanted indicator ------------------------------------- */
 .tabs__list { position: relative; display: flex; gap: var(--space-1); border-bottom: var(--border-thin) solid var(--line); overflow-x: auto; scrollbar-width: none; }
@@ -1616,8 +1617,6 @@ html.lenis { scroll-behavior: auto; }
 [data-speed] { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
 
 /* Magnetic — JS sets --mx/--my in px */
-[data-magnetic] { translate: var(--mgx, 0px) var(--mgy, 0px); transition: translate var(--dur-slow) var(--ease-spring); }
-[data-magnetic].is-magnet { transition: translate 120ms linear; }
 
 /* --- Reticle cursor ---------------------------------------------------------
    Arjuna's aim. A small crosshair follows the pointer; over interactive

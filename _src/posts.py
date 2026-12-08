@@ -86,7 +86,7 @@ BODIES["apnea-training-for-beginners"] = """
 <p>Every breath-hold on a DRONA camp is done in a pool, in pairs, with a coach. No exceptions.</p>
 """
 
-BODIES["hyrox-to-the-mountains-pre-season-plan"] = """
+BODIES["strength-work-first-ski-season"] = """
 <p>Fit for the gym isn't the same as fit for the mountain. Skiing loads your legs for long, low, bent-knee minutes, again and again. Here's a six-week plan to get you there, three sessions a week.</p>
 <h2>Weeks 1–2: build the base</h2>
 <ul><li>Goblet squats, 3 × 12</li><li>Walking lunges, 3 × 10 each leg</li><li>Wall sits, 3 × 45 seconds</li><li>Side planks, 3 × 30 seconds each side</li></ul>
