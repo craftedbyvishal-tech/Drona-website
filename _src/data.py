@@ -1,0 +1,221 @@
+"""
+Site content that several templates share.
+
+SAMPLE CONTENT: anything the wireframe marked [TBC] is filled here with
+believable sample values so the site can be tested end to end. Every
+sample is listed in SAMPLE-CONTENT.md at the repo root. Replace before launch.
+"""
+
+# ---------------------------------------------------------------------------
+# Camps (DRONA Camps)
+# ---------------------------------------------------------------------------
+CAMPS = {
+    "surf-camp-goa": {
+        "name": "Surf camp, Goa",
+        "title": "Whitewater to judged heats.",
+        "sport": "Surf", "icon": "surf",
+        "img": "/assets/img/home/camp-surf.jpg",
+        "img_alt": "Coach briefing a group of students sitting on their boards in the take-off zone",
+        "where": "North Goa", "dates": "12–21 Feb 2027", "length": "10 days, 9 nights",
+        "coach": "Coached by Appu", "group": "Group of 12",
+        "from": "₹ 64,900",
+        "rooms": [("shared", "Shared room", "₹ 64,900", 64900), ("ensuite", "Ensuite room", "₹ 79,900", 79900)],
+        "requirement": "I can swim (basic swimming, needed for surf and apnea)",
+        "lead_coach": "appu",
+        "included": ["Head coach plus 2 assistant coaches, and a lifeguard every surf session",
+                     "8 surf sessions of 3 hours, plus surf theory every day",
+                     "4 apnea afternoons with a certificate",
+                     "Video analysis and debrief every evening",
+                     "9 nights in a private surf house with a pool",
+                     "Brunch daily, snacks, and an open kitchen 7–9 PM",
+                     "Airport or station pickup and drop, plus every transfer",
+                     "Welcome kit, opening dinner, a massage, awards and a closing dinner"],
+    },
+    "ski-camp-gudauri-georgia": {
+        "name": "Ski camp, Gudauri",
+        "title": "First turns to parallel.",
+        "sport": "Ski", "icon": "ski",
+        "img": "/assets/img/home/camp-ski.jpg",
+        "img_alt": "Coach leading two skiers down a groomed green run",
+        "where": "Gudauri, Georgia", "dates": "8–19 Feb 2027", "length": "12 days, 11 nights",
+        "coach": "BASI coaches from Project Caucasus", "group": "1 coach to 4 skiers",
+        "from": "₹ 1,24,000",
+        "rooms": [("standard-shared", "Standard · SKIO Hotel · shared room", "₹ 1,24,000", 124000),
+                  ("standard-solo", "Standard · SKIO Hotel · solo room", "₹ 1,48,000", 148000),
+                  ("premium-shared", "Premium · Marco Polo Hotel · shared room", "₹ 1,59,000", 159000),
+                  ("premium-solo", "Premium · Marco Polo Hotel · solo room", "₹ 1,89,000", 189000)],
+        "requirement": "I can handle two sessions a day on my legs",
+        "lead_coach": "levan",
+        "included": ["A BASI Level 2 coach for all 8 training days, 1 coach to 4 skiers",
+                     "Video analysis every day",
+                     "10-day lift pass and 10-day ski hire",
+                     "Private return transfer, Tbilisi to Gudauri",
+                     "11 nights with breakfast",
+                     "Farewell dinner",
+                     "Spa access every day (Premium only)"],
+    },
+}
+
+# ---------------------------------------------------------------------------
+# Coaches
+# ---------------------------------------------------------------------------
+COACHES = [
+    {
+        "slug": "appu", "name": "Appu", "first": "Appu", "sport": "Surf", "icon": "surf",
+        "img": "/assets/img/home/coach-appu.jpg", "img_alt": "Appu, surf coach, holding his board on the beach",
+        "line": "14 national titles. Yes, fourteen.",
+        "hero": "14 national titles. Yes, fourteen. Now he teaches people to read the ocean the way he does.",
+        "badge": "Founder, Appu Surf Academy",
+        "bullets": ["14-time national champion", "Founder, Appu Surf Academy", "Coaching for 9 years", "ISA Level 2 surf coach"],
+        "quote": "Anyone can get pushed onto a wave. I want you to leave knowing why that wave was the right one, and how to find the next one on your own.",
+        "story_h": "Fourteen titles is a lot of time in the water.",
+        "story": ["Appu has won the Indian National Surfing Championships 14 times, starting as a teenager on the reef breaks of coastal Karnataka. Then he started passing it on: he founded Appu Surf Academy in Mulki in 2017, and now coaches surfers from their very first paddle.",
+                  "He coaches from the water, not the beach. Expect him next to you in the line-up, calling waves, and then on the sofa after dinner, pausing your video at the exact frame where your back foot went wrong."],
+        "work_h": "Surfing, properly.",
+        "work": ["Paddling that actually gets you somewhere", "Sitting in the lineup, and knowing where to sit", "Reading the ocean", "Seeing a wave before it arrives", "Understanding sets, then picking your wave"],
+        "work_note": "Yes, on day one you'll get a push. Everyone does. It's where it starts, not where it ends.",
+        "record": [("Titles", "14-time national champion"), ("Founded", "Appu Surf Academy, 2017"), ("Qualifications", "ISA Level 2 surf coach"), ("Coaching since", "2016")],
+        "camps": ["surf-camp-goa"], "crc": ["point-break-week"],
+    },
+    {
+        "slug": "levan", "name": "Levan Eristavi", "first": "Levan", "sport": "Ski", "icon": "ski",
+        "img": "/assets/img/home/coach-levan.jpg", "img_alt": "Levan Eristavi, ski coach, on the slope with his poles",
+        "line": "BASI Level 4, the top of the ladder. Coached a national championship team.",
+        "hero": "BASI Level 4, the top of the ladder. He coached a national championship team, and now teaches first-timers with the same patience.",
+        "badge": "BASI Level 4",
+        "bullets": ["BASI Level 4 (ISTD)", "Co-founder, Project Caucasus", "Coached the Georgian national championship team", "Seasons in the Alps and Japan"],
+        "quote": "Good skiing is built in layers. If the first layer is right, everything you add later just works. So we take our time on day one.",
+        "story_h": "From race coach to first-timer whisperer.",
+        "story": ["Levan grew up on Gudauri's slopes and spent a decade racing and coaching across the Alps and Japan. He holds BASI Level 4, the highest level in the British system, and coached a Georgian team to the national championship title.",
+                  "In 2019 he co-founded Project Caucasus in Tbilisi to bring that level of teaching home. He still coaches beginners every season, because, in his words, that's where the habits are made."],
+        "work_h": "Skiing, the BASI way.",
+        "work": ["A stance that feels balanced, not braced", "Turning with your legs, not your shoulders", "Speed control you can trust", "Linking turns down a whole run", "Reading the slope ahead of you"],
+        "work_note": "Plough first. Parallel when you're ready. Nobody skips a step.",
+        "record": [("Qualification", "BASI Level 4 (ISTD)"), ("Founded", "Project Caucasus, 2019"), ("Highlight", "National championship team coach"), ("Coaching since", "2011")],
+        "camps": ["ski-camp-gudauri-georgia"], "crc": [],
+    },
+    {
+        "slug": "toma", "name": "Toma Imedashvili", "first": "Toma", "sport": "Ski", "icon": "ski",
+        "img": "/assets/img/home/coach-toma.jpg", "img_alt": "Toma Imedashvili, ski coach, standing on a ridge",
+        "line": "Raced the Georgian nationals. Now chasing the Freeride World Tour.",
+        "hero": "Raced the Georgian nationals. Now chasing the Freeride World Tour, and teaching you to love the whole mountain.",
+        "badge": "BASI Level 2",
+        "bullets": ["BASI Level 2", "Georgian national championships racer", "Freeride World Qualifier competitor", "Project Caucasus coach"],
+        "quote": "Groomers are where you learn. The rest of the mountain is why you learn. I'll get you ready for both.",
+        "story_h": "Gates first. Then the whole mountain.",
+        "story": ["Toma raced slalom and giant slalom at the Georgian national championships before swapping gates for big lines. He now competes on the Freeride World Qualifier circuit.",
+                  "As a coach he is all energy and clear instructions. He loves the moment a nervous skier realises they can stop whenever they want."],
+        "work_h": "Confidence on any slope.",
+        "work": ["Controlling your speed on steeper runs", "Short turns that keep you in charge", "Skiing variable snow", "Looking ahead, not at your skis", "Your first off-piste steps, when you're ready"],
+        "work_note": "You won't be sent anywhere you're not ready for. You'll just be ready sooner than you think.",
+        "record": [("Qualification", "BASI Level 2"), ("Racing", "Georgian national championships"), ("Freeride", "Freeride World Qualifier"), ("Coaching since", "2018")],
+        "camps": ["ski-camp-gudauri-georgia"], "crc": ["kazbegi-freeride-days"],
+    },
+    {
+        "slug": "mariam", "name": "Mariam Tatrishvili", "first": "Mariam", "sport": "Ski", "icon": "ski",
+        "img": "/assets/img/home/coach-mariam.jpg", "img_alt": "Mariam Tatrishvili, ski coach, on a snowy ski slope",
+        "line": "Full seasons in Japan and South Korea. Teaches every level.",
+        "hero": "Full seasons in Japan and South Korea. She teaches every level, from first boots to fast carving.",
+        "badge": "BASI Level 2",
+        "bullets": ["BASI Level 2", "Full seasons in Niseko and Yongpyong", "Teaches every level", "Project Caucasus coach"],
+        "quote": "Fear is normal. My job is to make it smaller every day, until one afternoon you forget it was there.",
+        "story_h": "Six seasons, three countries, every level.",
+        "story": ["Mariam has coached full seasons in Niseko, Japan and Yongpyong, South Korea, teaching kids, adults, first-timers and racers, often in the same week.",
+                  "She is known for calm, precise feedback: one thing to fix, one run to fix it, then the next thing."],
+        "work_h": "From first boots to fast carving.",
+        "work": ["Getting comfortable in ski boots and on skis", "The snowplough and controlled stops", "Your first linked turns", "Carving on blue runs", "Skiing with rhythm instead of effort"],
+        "work_note": "Every level is welcome. Really.",
+        "record": [("Qualification", "BASI Level 2"), ("Seasons", "Japan and South Korea"), ("Speciality", "Beginners and nervous skiers"), ("Coaching since", "2019")],
+        "camps": ["ski-camp-gudauri-georgia"], "crc": [],
+    },
+    {
+        "slug": "luka", "name": "Luka Dulati", "first": "Luka", "sport": "Ski", "icon": "ski",
+        "img": "/assets/img/home/coach-luka.jpg", "img_alt": "Luka Dulati, ski coach, skiing past the lift station",
+        "line": "U16 national team. Won the Georgian Cup. Twice.",
+        "hero": "U16 national team. Won the Georgian Cup. Twice. Now bringing race-sharp technique to everyday skiers.",
+        "badge": "BASI Level 1",
+        "bullets": ["BASI Level 1", "Former Georgian U16 national team", "Two-time Georgian Cup winner", "Project Caucasus coach"],
+        "quote": "Racing taught me that small fixes make big differences. Move your hands six inches forward and watch what happens.",
+        "story_h": "Race-trained, beginner-friendly.",
+        "story": ["Luka skied for the Georgian U16 national team and won the Georgian Cup twice before moving into coaching with Project Caucasus.",
+                  "Luka is the youngest coach on the roster, and the one most likely to turn a drill into a game."],
+        "work_h": "Sharper technique, faster.",
+        "work": ["Balance over the middle of your skis", "Hands and poles that help, not hinder", "Edge control on hard snow", "Rhythm through short turns", "Simple race drills for everyday skiing"],
+        "work_note": "Not racing? Doesn't matter. The fundamentals are the same.",
+        "record": [("Qualification", "BASI Level 1"), ("Racing", "Georgian U16 national team"), ("Titles", "Georgian Cup, twice"), ("Coaching since", "2022")],
+        "camps": [], "crc": [],
+    },
+]
+COACH = {c["slug"]: c for c in COACHES}
+
+# ---------------------------------------------------------------------------
+# Coach-run camps (SAMPLE camps for testing)
+# ---------------------------------------------------------------------------
+CRC = [
+    {
+        "slug": "point-break-week", "name": "Point Break Week", "coach": "appu", "by": "Appu · Appu Surf Academy",
+        "sport": "Surf", "icon": "surf", "level": "Know the basics", "level_key": "basics",
+        "where": "Mulki, Karnataka", "dates": "8–14 Mar 2027", "month": "2027-03", "length": "7 days", "group": "Group of 8",
+        "price": "₹ 38,500", "img": "/assets/img/home/sport-surf.jpg",
+        "why": "Appu is on the DRONA roster, and we've trained with him ourselves. He explains the ocean better than anyone we know, and this week is where he takes improvers out of the whitewater for good.",
+        "overview": "A week for surfers who can already catch whitewater waves and want to start surfing green waves on their own. Small group, long sessions, and Appu in the water with you.",
+        "skills": ["Paddling out and duck-diving through the impact zone", "Positioning and timing on green waves", "Angling your take-off down the line"],
+        "days": [("Day 1", "Arrive and assess", "Check-in, a two-hour assessment session, then video so Appu knows exactly where you're starting."),
+                 ("Day 2", "Getting out the back", "Paddling technique, duck-diving and reading the channel."),
+                 ("Days 3–6", "Green waves", "Two sessions a day at the point break, with video review every evening."),
+                 ("Day 7", "Last session and home", "A final dawn session, breakfast and check-out by noon.")],
+        "inc": ["7 nights in a shared surf hostel", "12 coached surf sessions", "Boards and leashes", "Daily video review", "Breakfast and lunch"],
+        "exc": ["Travel to Mangaluru", "Dinners"],
+    },
+    {
+        "slug": "kazbegi-freeride-days", "name": "Kazbegi Freeride Days", "coach": "toma", "by": "Toma Imedashvili",
+        "sport": "Ski", "icon": "ski", "level": "Getting serious", "level_key": "serious",
+        "where": "Gudauri, Georgia", "dates": "1–6 Mar 2027", "month": "2027-03", "length": "6 days", "group": "Group of 6",
+        "price": "₹ 92,000", "img": "/assets/img/home/sport-ski.jpg",
+        "why": "Toma is on the DRONA roster and coaches on our Gudauri camp. Freeride is his world, and this is how he introduces confident piste skiers to it, safely.",
+        "overview": "For strong intermediate skiers who are comfortable on red runs and ready for their first steps off the groomers, with avalanche awareness built into every day.",
+        "skills": ["Skiing powder and variable snow", "Avalanche awareness and transceiver basics", "Choosing safe lines"],
+        "days": [("Day 1", "Arrive and safety day", "Transfer from Tbilisi, kit check and an avalanche-safety afternoon."),
+                 ("Day 2", "Off-piste fundamentals", "Technique for soft snow just off the groomers."),
+                 ("Days 3–5", "Lines and terrain", "Freeride days across Gudauri and Kobi, conditions allowing."),
+                 ("Day 6", "Home", "Transfer to Tbilisi.")],
+        "inc": ["5 nights with breakfast", "4 coached freeride days", "Avalanche safety kit hire", "Lift pass", "Transfers from Tbilisi"],
+        "exc": ["Flights", "Ski hire", "Lunch and dinner"],
+    },
+]
+CRC_BY = {c["slug"]: c for c in CRC}
+
+# ---------------------------------------------------------------------------
+# Journal (SAMPLE authors, dates and all posts except the wireframe's one)
+# ---------------------------------------------------------------------------
+POSTS = [
+    {"slug": "gulmarg-or-gudauri-where-to-learn-to-ski", "cat": "Ski", "title": "Gulmarg or Gudauri: where should you learn to ski?",
+     "dek": "Two mountains, one honest comparison. Snow, slopes, coaching and getting there from India.",
+     "img": "/assets/img/home/journal-gulmarg.jpg", "img_alt": "Gondola cabins above a snowy ski area", "author": "DRONA", "date": "28 Nov 2026", "mins": 6, "featured": True,
+     "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Ski · Gudauri, Georgia · 12 days · BASI coaches")},
+    {"slug": "why-a-one-hour-lesson-wont-teach-you-to-surf", "cat": "Surf", "title": "Why a one-hour lesson won't teach you to surf",
+     "dek": "You've been pushed onto a wave. You stood up. There's a photo. So why can't you surf?",
+     "img": "/assets/img/home/journal-surf.jpg", "img_alt": "A coach beside a student in the whitewater", "author": "Appu", "date": "2 Dec 2026", "mins": 5,
+     "link": ("/camps/surf-camp-goa/", "See the Goa camp", "Surf + apnea training, North Goa · 10 days · Coached by Appu")},
+    {"slug": "your-first-week-of-surfing", "cat": "Surf", "title": "What your first week of surfing actually looks like",
+     "dek": "Day by day, from sore shoulders to your first green wave. No filters.",
+     "img": "/assets/img/home/sport-surf.jpg", "img_alt": "Surfer's feet on the board as the wave breaks", "author": "Appu", "date": "18 Nov 2026", "mins": 5,
+     "link": ("/camps/surf-camp-goa/", "See the Goa camp", "Surf + apnea training, North Goa · 10 days · Coached by Appu")},
+    {"slug": "what-basi-certification-means", "cat": "Ski", "title": "What BASI certification means, and why your coach should have it",
+     "dek": "Four levels, hundreds of hours, and one teaching system. Here's what the letters after a ski coach's name tell you.",
+     "img": "/assets/img/home/sport-ski.jpg", "img_alt": "Skier in the air over a snowy slope", "author": "Levan Eristavi", "date": "10 Nov 2026", "mins": 5,
+     "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Ski · Gudauri, Georgia · 12 days · BASI coaches")},
+    {"slug": "apnea-training-for-beginners", "cat": "Breath and apnea", "title": "Apnea training for beginners: your first four days",
+     "dek": "Calm under water, calmer on a wave. What happens in the pool, and why surfers bother.",
+     "img": "/assets/img/diver.jpg", "img_alt": "Freediver under water", "author": "DRONA", "date": "3 Nov 2026", "mins": 5,
+     "link": ("/camps/surf-camp-goa/", "See the Goa camp", "Four apnea afternoons, built into ten days of surf")},
+    {"slug": "hyrox-to-the-mountains-pre-season-plan", "cat": "Training", "title": "From HYROX to the mountains: a 6-week pre-season plan",
+     "dek": "Six weeks, three sessions a week, no fancy gym. Your quads will thank you on day two.",
+     "img": "/assets/img/home/journal-strength.jpg", "img_alt": "Athlete doing a kettlebell get-up in a gym", "author": "Mariam Tatrishvili", "date": "27 Oct 2026", "mins": 6,
+     "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Put the plan to work: 8 training days in Gudauri")},
+    {"slug": "first-ski-camp-kit-list", "cat": "Ski", "title": "The only kit list you need for your first ski camp",
+     "dek": "What to buy, what to borrow, and what to leave at home.",
+     "img": "/assets/img/home/camp-ski.jpg", "img_alt": "Coach leading two skiers down a groomed run", "author": "Toma Imedashvili", "date": "20 Oct 2026", "mins": 4,
+     "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Skis, boots, poles and lift pass are included")},
+]
+POST = {p["slug"]: p for p in POSTS}

@@ -1,0 +1,212 @@
+/* ==========================================================================
+   DRONA — Inner page behaviours  v0.1
+   Runs after drona.js, home.js, camps.js. Everything is null-safe, so the
+   one script can load on every page.
+     • chip filters (coaches, journal, gallery)  [data-filter-group]
+     • coach-run camp filters + empty state      [data-crc-filters]
+     • FAQ search                                [data-faq-search]
+     • contact: topic cards, ?topic=, form       [data-contact-form]
+     • gallery lightbox                          [data-lightbox]
+     • article share                             [data-share]
+     • checkout (prototype) + confirmation       [data-book-form] [data-confirmed]
+   ========================================================================== */
+(() => {
+  "use strict";
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const toast = (msg, opts) => window.Drona?.toast ? window.Drona.toast(msg, opts) : alert(msg);
+  const params = new URLSearchParams(location.search);
+  const inr = (n) => "₹ " + Math.round(n).toLocaleString("en-IN");
+
+  /* ---------- Chip filters ---------- */
+  $$("[data-filter-group]").forEach((group) => {
+    const target = $(group.dataset.filterTarget);
+    if (!target) return;
+    const key = group.dataset.filterKey || "sport";
+    const items = [...target.children];
+    const btns = $$("[data-filter]", group);
+    const apply = (val) => {
+      btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === val)));
+      items.forEach((it) => {
+        const show = val === "all" || it.dataset[key] === val;
+        show ? it.removeAttribute("data-filter-hidden") : it.setAttribute("data-filter-hidden", "");
+      });
+      // keep a feature card (journal) in step with the filter
+      $$(".journal-feature [data-cat]").forEach((f) => (val === "all" || f.dataset.cat === val) ? f.removeAttribute("data-filter-hidden") : f.setAttribute("data-filter-hidden", ""));
+    };
+    btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
+  });
+
+  /* ---------- Coach-run camp filters ---------- */
+  const crcForm = $("[data-crc-filters]");
+  if (crcForm) {
+    const cards = $$("[data-crc-grid] .crc");
+    const empty = $("[data-crc-empty]");
+    const run = () => {
+      const f = Object.fromEntries(new FormData(crcForm));
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = (f.sport === "all" || c.dataset.sport === f.sport) && (f.level === "all" || c.dataset.level === f.level) && (f.month === "all" || c.dataset.month === f.month);
+        ok ? c.removeAttribute("data-filter-hidden") : c.setAttribute("data-filter-hidden", "");
+        if (ok) shown++;
+      });
+      empty.hidden = shown > 0;
+    };
+    crcForm.addEventListener("change", run);
+    run();
+  }
+
+  /* ---------- FAQ search ---------- */
+  const faqSearch = $("[data-faq-search]");
+  if (faqSearch) {
+    const groups = $$("[data-faq-group]");
+    const empty = $("[data-faq-empty]");
+    faqSearch.addEventListener("input", () => {
+      const q = faqSearch.value.trim().toLowerCase();
+      let any = 0;
+      groups.forEach((g) => {
+        let n = 0;
+        $$(".accordion__item", g).forEach((it) => {
+          const hit = !q || it.textContent.toLowerCase().includes(q);
+          it.hidden = !hit;
+          if (hit) n++;
+          if (q && hit) it.open = true;
+        });
+        g.hidden = n === 0;
+        any += n;
+      });
+      empty.hidden = any > 0;
+    });
+  }
+
+  /* ---------- Contact: topics, ?topic=, form ---------- */
+  const contact = $("[data-contact-form]");
+  if (contact) {
+    const select = $("#c-topic", contact);
+    const cards = $$("[data-topic]");
+    const setTopic = (t) => {
+      if (!t || ![...select.options].some((o) => o.value === t)) return;
+      select.value = t;
+      cards.forEach((c) => c.classList.toggle("is-active", c.dataset.topic === t));
+    };
+    cards.forEach((c) => c.addEventListener("click", () => setTopic(c.dataset.topic)));
+    select.addEventListener("change", () => setTopic(select.value));
+    setTopic(params.get("topic"));
+    contact.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let ok = true;
+      $$("input, select, textarea", contact).forEach((el) => {
+        const field = el.closest(".field");
+        const bad = !el.checkValidity();
+        if (field) field.classList.toggle("field--error", bad);
+        if (bad && ok) { el.focus(); ok = false; }
+      });
+      if (!ok) { toast("A few things need fixing. They're marked in red.", { type: "error", title: "Almost" }); return; }
+      $("[data-contact-name]", contact).textContent = $("#c-name", contact).value.trim().split(" ")[0] || "friend";
+      contact.classList.add("is-sent");
+      $("[data-contact-done]", contact).hidden = false;
+    });
+    $("[data-contact-again]", contact)?.addEventListener("click", () => {
+      contact.reset(); contact.classList.remove("is-sent"); $("[data-contact-done]", contact).hidden = true;
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  const lb = $("[data-lightbox-dialog]");
+  if (lb) {
+    const img = $("img", lb), cap = $("p", lb);
+    $$("[data-lightbox]").forEach((b) => b.addEventListener("click", () => {
+      img.src = b.dataset.lightbox; img.alt = b.dataset.caption; cap.textContent = b.dataset.caption;
+      lb.showModal();
+    }));
+    $("[data-lightbox-close]", lb).addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  }
+
+  /* ---------- Share ---------- */
+  $$("[data-share]").forEach((b) => b.addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (b.dataset.share === "whatsapp") { window.open(`https://wa.me/?text=${encodeURIComponent(document.title + " " + location.href)}`, "_blank", "noopener"); return; }
+    try { await navigator.clipboard.writeText(location.href); toast("Link copied.", { type: "success" }); }
+    catch { toast("Couldn't copy. The link is in your address bar."); }
+  }));
+
+  /* ---------- Checkout (prototype) ---------- */
+  const book = $("[data-book-form]");
+  if (book) {
+    const steps = $$("[data-book-steps] .steps__item");
+    const s1 = $("[data-step='1']", book), s2 = $("[data-step='2']", book);
+    const fee = $("[data-fee]"), gst = $("[data-gst]"), total = $("[data-total]"), totalLabel = $("[data-total-label]");
+    let discount = 0;
+    const roomInput = () => $("input[name=room]:checked", book);
+    const totals = () => {
+      const base = +(roomInput()?.dataset.price || 0);
+      const net = base * (1 - discount);
+      // prices are GST-inclusive: show the GST share of the total (5%)
+      const tax = net - net / 1.05;
+      fee.textContent = inr(net - tax);
+      gst.textContent = inr(tax);
+      total.textContent = inr(net);
+      if (totalLabel) totalLabel.textContent = inr(net);
+      return net;
+    };
+    const pre = params.get("room");
+    if (pre) { const r = $(`input[name=room][value="${pre}"]`, book); if (r) r.checked = true; }
+    $$("input[name=room]", book).forEach((r) => r.addEventListener("change", totals));
+    totals();
+
+    const setStep = (n) => {
+      s1.hidden = n !== 1; s2.hidden = n !== 2;
+      steps.forEach((s, i) => { s.classList.toggle("is-done", i < n - 1); s.classList.toggle("is-current", i === n - 1); });
+      window.Drona?.scrollTo ? window.Drona.scrollTo(book) : book.scrollIntoView();
+    };
+    book.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let first = null;
+      $$("input, select", s1).forEach((el) => {
+        const bad = !el.checkValidity();
+        const field = el.closest(".field");
+        if (field) field.classList.toggle("field--error", bad);
+        if (el.type === "checkbox") el.closest(".check").style.color = bad ? "var(--drona-error)" : "";
+        if (bad && !first) first = el;
+      });
+      $("[data-book-error]", book).hidden = !first;
+      if (first) { first.focus(); return; }
+      setStep(2);
+    });
+    $("[data-book-back]", book).addEventListener("click", () => setStep(1));
+    $("[data-book-pay]", book).addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true; btn.textContent = "Processing…";
+      setTimeout(() => {
+        const q = new URLSearchParams({
+          name: $("#b-name", book).value.trim().split(" ")[0],
+          id: "DR-" + Math.floor(10000 + Math.random() * 89999),
+          room: roomInput().closest(".option").querySelector(".option__title").textContent,
+          paid: inr(totals()),
+        });
+        location.href = `confirmed/?${q}`;
+      }, 900);
+    });
+
+    const promo = $("[data-promo]");
+    promo?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = $("input", promo).value.trim().toUpperCase();
+      const msg = $("[data-promo-msg]", promo);
+      if (code === "FIRSTWAVE") { discount = 0.1; msg.textContent = "FIRSTWAVE applied: 10% off (test code)."; }
+      else { discount = 0; msg.textContent = code ? "That code doesn't work. Check the spelling?" : "Enter a code first."; }
+      totals();
+    });
+  }
+
+  /* ---------- Confirmation ---------- */
+  const conf = $("[data-confirmed]");
+  if (conf) {
+    const set = (sel, v) => { const el = $(sel); if (el && v) el.textContent = v; };
+    set("[data-first-name]", params.get("name"));
+    set("[data-booking-id]", params.get("id"));
+    set("[data-room]", params.get("room"));
+    set("[data-paid]", params.get("paid"));
+  }
+})();

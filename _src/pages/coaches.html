@@ -1,0 +1,97 @@
+<!--@ {"title": "Coaches | DRONA", "desc": "Hand-picked coaches in surf, snow, mountain and air sports. Most of them coached us first.", "bar": "default"} -->
+<!-- PART: coaches/hero -->
+<section class="page-hero page-hero--short theme-dark" data-sticky-trigger>
+  <div class="page-hero__media" data-speed="0.1"><img src="/assets/img/coach.jpg" alt="" fetchpriority="high"></div>
+  <div class="container stack page-hero__content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Coaches</span></nav>
+    <span class="eyebrow eyebrow--accent" data-reveal>Coaches, not instructors</span>
+    <h1 data-split>Hand-picked. <span class="text-yellow">Most of them coached us first.</span></h1>
+    <p class="lead" data-reveal style="--i:4">That's the whole vetting process. We got on the board, clipped into the skis and got properly schooled. If they couldn't make us better, they wouldn't be on this page.</p>
+  </div>
+</section>
+
+<!-- PART: coaches/roster  (filters show only sports with a coach on the roster. Varghese (apnea) is held until his record is confirmed.) -->
+<section class="section theme-light coach-section" id="roster">
+  <div class="construction" aria-hidden="true"></div>
+  <div class="container">
+    <div class="filter-chips" data-filter-group data-filter-target="#coach-grid" role="group" aria-label="Filter coaches by sport">
+      <span class="filter-chips__label">Filter by sport</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="surf" aria-pressed="false">Surf</button>
+      <button class="chip" type="button" data-filter="ski" aria-pressed="false">Ski</button>
+    </div>
+    <div class="coach-grid" id="coach-grid">
+      <a class="coach" href="/coaches/appu/" data-sport="surf">
+        <span class="coach__photo"><img src="/assets/img/home/coach-appu.jpg" alt="Appu, surf coach, holding his board on the beach" loading="lazy"></span>
+        <span class="coach__sport">Surf</span>
+        <h2 class="coach__name">Appu</h2>
+        <span class="coach__line">14 national titles. Yes, fourteen.</span>
+      </a>
+      <a class="coach" href="/coaches/levan/" data-sport="ski">
+        <span class="coach__photo"><img src="/assets/img/home/coach-levan.jpg" alt="Levan Eristavi, ski coach, on the slope with his poles" loading="lazy"></span>
+        <span class="coach__sport">Ski</span>
+        <h2 class="coach__name">Levan Eristavi</h2>
+        <span class="coach__line">BASI Level 4, the top of the ladder. Coached a national championship team.</span>
+      </a>
+      <a class="coach" href="/coaches/toma/" data-sport="ski">
+        <span class="coach__photo"><img src="/assets/img/home/coach-toma.jpg" alt="Toma Imedashvili, ski coach, standing on a ridge" loading="lazy"></span>
+        <span class="coach__sport">Ski</span>
+        <h2 class="coach__name">Toma Imedashvili</h2>
+        <span class="coach__line">Raced the Georgian nationals. Now chasing the Freeride World Tour.</span>
+      </a>
+      <a class="coach" href="/coaches/mariam/" data-sport="ski">
+        <span class="coach__photo"><img src="/assets/img/home/coach-mariam.jpg" alt="Mariam Tatrishvili, ski coach, on a snowy ski slope" loading="lazy"></span>
+        <span class="coach__sport">Ski</span>
+        <h2 class="coach__name">Mariam Tatrishvili</h2>
+        <span class="coach__line">Full seasons in Japan and South Korea. Teaches every level.</span>
+      </a>
+      <a class="coach" href="/coaches/luka/" data-sport="ski">
+        <span class="coach__photo"><img src="/assets/img/home/coach-luka.jpg" alt="Luka Dulati, ski coach, skiing past the lift station" loading="lazy"></span>
+        <span class="coach__sport">Ski</span>
+        <h2 class="coach__name">Luka Dulati</h2>
+        <span class="coach__line">U16 national team. Won the Georgian Cup. Twice.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PART: coaches/how -->
+<section class="section theme-dark home-deal">
+  <div class="construction" aria-hidden="true"></div>
+  <div class="container">
+    <div class="home-head"><div class="stack home-head__text"><span class="eyebrow eyebrow--accent" data-reveal>How coaches get here</span><h2 data-split>Getting on this page is the hard part.</h2></div></div>
+    <div class="deal-grid deal-grid--three" data-stagger>
+      <div class="deal"><span class="deal__num" aria-hidden="true">01</span><h3 class="deal__title">We train with them.</h3><p>As students, not as clients. That's how we find out who can really coach.</p></div>
+      <div class="deal"><span class="deal__num" aria-hidden="true">02</span><h3 class="deal__title">Their record goes up, in full.</h3><p>Titles, races, seasons, qualifications. Coach by coach, on every profile, so you can read up before you train.</p></div>
+      <div class="deal"><span class="deal__num" aria-hidden="true">03</span><h3 class="deal__title">They coach with a plan.</h3><p>Every day has a job and every drill has a reason. No plan, no place on DRONA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART: coaches/not-here + for-coaches -->
+<section class="duo-panels">
+  <div class="theme-terracotta"><div class="stack">
+    <span class="eyebrow" data-reveal>Your sport not here yet?</span>
+    <h2 data-split>Tell us what you want to learn.</h2>
+    <p data-reveal style="--i:2">Snowboard, kitesurf, paragliding, bouldering. Tell us what you want to learn and we'll find you the coach.</p>
+    <a class="btn" href="#" data-whatsapp data-reveal style="--i:3">WhatsApp us</a>
+  </div></div>
+  <div class="theme-yellow"><div class="stack">
+    <span class="eyebrow" data-reveal>For coaches</span>
+    <h2 data-split>Think you can keep up with this lot?</h2>
+    <p data-reveal style="--i:2">If you're seriously good and you coach with a plan, say hi. Already running your own camps? Even better.</p>
+    <a class="btn" href="/contact/?topic=coach#message" data-reveal style="--i:3">Apply to coach</a>
+  </div></div>
+</section>
+
+<!-- PART: coaches/final-cta -->
+<section class="section theme-dark has-watermark final-cta">
+  <div class="container stack" style="--stack-gap: var(--space-6)">
+    <h2 data-split>Picked your person?</h2>
+    <p class="lead" data-reveal style="--i:4">Train with them on a DRONA camp, or ask us about private coaching. We'll set it up.</p>
+    <div class="cta-duo cta-duo--lg" data-reveal style="--i:5">
+      <a class="btn btn--lg" href="/camps/">Explore camps</a>
+      <a class="btn btn--lg btn--outline" href="#" data-whatsapp="private coaching">WhatsApp us</a>
+    </div>
+  </div>
+</section>

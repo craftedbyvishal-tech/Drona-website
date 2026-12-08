@@ -5,7 +5,6 @@
      • hero focus frame: brackets lock on after the intro
      • mobile 50/50 sticky CTA bar once the hero has scrolled away
      • WhatsApp links (number TBC; sport chips pre-fill the message)
-     • coach roster: character-select behaviour
      • footer sign-up (not connected yet)
    ========================================================================== */
 (() => {
@@ -80,7 +79,7 @@
   }
 
   /* ---------- Mobile sticky CTA bar ---------- */
-  const hero = $(".home-hero");
+  const hero = $(".home-hero, [data-sticky-trigger]");   // bar appears once this has scrolled away
   const bar = $("[data-sticky-cta]");
   if (hero && bar) {
     const links = $$("a", bar);
@@ -96,7 +95,7 @@
   /* ---------- Horizontal rails: prev/next buttons + progress bar ---------- */
   $$("[data-rail-nav]").forEach((nav) => {
     const rail = $(nav.dataset.railNav);
-    if (!rail || rail.hasAttribute("data-coach-select")) return;   // coach roster drives its own buttons
+    if (!rail) return;
     const [prev, next] = $$("button", nav);
     const step = () => (rail.firstElementChild?.getBoundingClientRect().width || 300) + parseFloat(getComputedStyle(rail).columnGap || 0);
     const sync = () => {
@@ -110,61 +109,6 @@
     addEventListener("resize", sync);
     sync();
   });
-  /* ---------- Coach roster: character select ----------
-     One coach is always "selected" (steps forward, in colour, on the pad).
-     Hover / focus / ←→ keys / prev-next buttons pick; on touch the card
-     snapped to the left edge is picked as you swipe. */
-  const roster = $("[data-coach-select]");
-  if (roster) {
-    const cards = $$(".coach", roster);
-    const nav = $(`[data-rail-nav="#${roster.id}"]`);
-    const [prev, next] = nav ? $$("button", nav) : [];
-    const touch = matchMedia("(hover: none)").matches;
-    let current = Math.max(0, cards.findIndex((c) => c.classList.contains("is-selected")));
-    const reveal = (card) => {
-      const r = card.getBoundingClientRect(), rr = roster.getBoundingClientRect();
-      const pad = parseFloat(getComputedStyle(roster).paddingLeft) || 0;
-      if (r.left < rr.left + pad || r.right > rr.right - pad / 2) {
-        roster.scrollTo({ left: card.offsetLeft - pad, behavior: reduce ? "auto" : "smooth" });
-      }
-    };
-    const select = (i, { scroll = false, focus = false } = {}) => {
-      i = Math.max(0, Math.min(cards.length - 1, i));
-      if (i !== current) cards[current].classList.remove("is-selected");
-      current = i;
-      const card = cards[i];
-      card.classList.add("is-selected");
-      if (prev) { prev.disabled = i === 0; next.disabled = i === cards.length - 1; }
-      if (focus) card.focus({ preventScroll: true });
-      if (scroll) reveal(card);
-    };
-    cards.forEach((card, i) => {
-      card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") select(i); });
-      card.addEventListener("focus", () => select(i, { scroll: true }));
-    });
-    roster.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      select(current + (e.key === "ArrowRight" ? 1 : -1), { scroll: true, focus: true });
-    });
-    prev?.addEventListener("click", () => select(current - 1, { scroll: true }));
-    next?.addEventListener("click", () => select(current + 1, { scroll: true }));
-    if (touch) {
-      let t;
-      roster.addEventListener("scroll", () => {
-        clearTimeout(t);
-        t = setTimeout(() => {
-          const pad = parseFloat(getComputedStyle(roster).paddingLeft) || 0;
-          const x = roster.scrollLeft + pad;
-          let best = 0;
-          cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - x) < Math.abs(cards[best].offsetLeft - x)) best = i; });
-          select(best);
-        }, 90);
-      }, { passive: true });
-    }
-    select(current);
-  }
-
   $$("[data-rail-progress]").forEach((bar) => {
     const rail = $(bar.dataset.railProgress);
     if (!rail) return;

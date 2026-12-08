@@ -1,0 +1,212 @@
+<!--@ {"title": "DRONA Camps | Surf and ski coaching camps", "desc": "Surf and ski coaching camps, built from scratch. We pick the coach, write the plan day by day, and team up with the best people on the ground.", "bar": "listing"} -->
+<!-- PART: camps/hero -->
+<section class="page-hero theme-dark" data-sticky-trigger>
+  <div class="page-hero__media" data-speed="0.1"><img src="/assets/img/home/camp-surf.jpg" alt="" fetchpriority="high"></div>
+  <div class="container stack page-hero__content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">DRONA Camps</span></nav>
+    <span class="eyebrow eyebrow--accent" data-reveal>DRONA Camps</span>
+    <h1 data-split>Surf and ski coaching camps, <span class="text-yellow">built from scratch.</span></h1>
+    <p class="lead" data-reveal style="--i:4">We pick the coach, write the plan day by day, and team up with the best people on the ground. You just bring the hunger.</p>
+    <div class="cta-duo cta-duo--lg" data-reveal style="--i:5">
+      <a class="btn btn--lg" href="#on-the-calendar">See what's on</a>
+      <a class="btn btn--lg btn--outline" href="#" data-whatsapp>WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<!-- PART: camps/calendar  (DYNAMIC: cards from the CMS, sorted by start date, hidden on their end date.
+     Between seasons the heading becomes "The next camps open here first." + Get first access. Never "coming soon".) -->
+<section class="section theme-plum has-watermark" id="on-the-calendar">
+  <div class="container">
+    <div class="home-head">
+      <div class="stack home-head__text">
+        <span class="eyebrow eyebrow--accent" data-reveal>On the calendar</span>
+        <h2 data-split>Two camps open now. Plenty more coming.</h2>
+        <p class="lead" data-reveal style="--i:2">Surf in Goa, ski in Georgia. Each one has a day-by-day plan you can read before you book.</p>
+      </div>
+    </div>
+
+    <!-- sport filter: one chip per sport that has a live camp (built from the cards' data-sport) -->
+    <div class="camp-filter" data-camp-filter role="group" aria-label="Filter camps by sport">
+      <span class="camp-filter__label">Sport</span>
+      <button class="camp-filter__btn" type="button" data-filter="all" aria-pressed="true">All <span class="camp-filter__count" data-count-for="all"></span></button>
+      <button class="camp-filter__btn" type="button" data-filter="surf" aria-pressed="false">Surf <span class="camp-filter__count" data-count-for="surf"></span></button>
+      <button class="camp-filter__btn" type="button" data-filter="ski" aria-pressed="false">Ski <span class="camp-filter__count" data-count-for="ski"></span></button>
+    </div>
+
+    <div class="camp-list" data-camp-list>
+      <article class="camp theme-light" data-sport="surf" data-reveal>
+        <div class="camp__media">
+          <img src="/assets/img/home/camp-surf.jpg" alt="Coach briefing a group of students sitting on their boards in the take-off zone" loading="lazy">
+          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
+          <span class="camp__date" aria-hidden="true"><b>12–21</b><span>Feb 2027</span></span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__kicker">Surf + apnea training · DRONA × peakst8</span>
+          <h3 class="camp__title"><a href="/camps/surf-camp-goa/" data-cursor-free>Surf camp, Goa: whitewater to judged heats.</a></h3>
+          <p class="camp__pitch">Eight days of surf coaching, four days of apnea training, video every evening.</p>
+          <dl class="camp__facts">
+            <div><dt>Where</dt><dd>North Goa</dd></div>
+            <div><dt>When</dt><dd>12–21 Feb 2027</dd></div>
+            <div><dt>Length</dt><dd>10 days, 9 nights</dd></div>
+            <div><dt>Group</dt><dd>12 people</dd></div>
+          </dl>
+          <span class="camp__coach">Coached by Appu, 14-time national champion</span>
+          <p class="camp__req">Built for beginners. You'll need to swim. 18+.</p>
+          <div class="camp__foot">
+            <span class="camp__price"><small>From, per person</small>₹ 64,900</span>
+            <div class="cta-duo camp__btns">
+              <a class="btn btn--sm" href="/book/surf-camp-goa/">Book</a>
+              <a class="btn btn--sm btn--outline" href="/camps/surf-camp-goa/">See the camp</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="camp theme-light" data-sport="ski" data-reveal style="--i:1">
+        <div class="camp__media">
+          <img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed green run" loading="lazy">
+          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
+          <span class="camp__date" aria-hidden="true"><b>8–19</b><span>Feb 2027</span></span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__kicker">Ski · In partnership with Project Caucasus</span>
+          <h3 class="camp__title"><a href="/camps/ski-camp-gudauri-georgia/" data-cursor-free>Ski camp, Gudauri: first turns to parallel.</a></h3>
+          <p class="camp__pitch">Plough to parallel, the BASI way. Video every day.</p>
+          <dl class="camp__facts">
+            <div><dt>Where</dt><dd>Gudauri, Georgia</dd></div>
+            <div><dt>When</dt><dd>8–19 Feb 2027</dd></div>
+            <div><dt>Length</dt><dd>12 days, 8 on skis</dd></div>
+            <div><dt>Group</dt><dd>1 coach to 4 skiers</dd></div>
+          </dl>
+          <span class="camp__coach">BASI coaches Levan, Mariam and Toma</span>
+          <p class="camp__req">Never skied? Perfect. 18+.</p>
+          <div class="camp__foot">
+            <span class="camp__price"><small>From, per person</small>₹ 1,24,000</span>
+            <div class="cta-duo camp__btns">
+              <a class="btn btn--sm" href="/book/ski-camp-gudauri-georgia/">Book</a>
+              <a class="btn btn--sm btn--outline" href="/camps/ski-camp-gudauri-georgia/">See the camp</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- shown while fewer than three camps are live -->
+      <a class="camp camp--next" href="#signup-email" data-sport="all" data-reveal style="--i:2">
+        <span class="camp__kicker">Next drop</span>
+        <span class="camp__title">More camps on the way.</span>
+        <span class="camp__req">New camps go to the list first. One email when a camp opens. Nothing else.</span>
+        <span class="link-arrow">Get first access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PART: camps/four-things -->
+<section class="section theme-dark home-deal">
+  <div class="construction" aria-hidden="true"></div>
+  <div class="container">
+    <div class="home-head">
+      <div class="stack home-head__text">
+        <span class="eyebrow eyebrow--accent" data-reveal>Every DRONA camp</span>
+        <h2 data-split>Four things. No exceptions.</h2>
+      </div>
+    </div>
+    <div class="deal-grid" data-stagger>
+      <div class="deal"><span class="deal__num" aria-hidden="true">01</span><h3 class="deal__title">Train.</h3><p>Proper sessions with coaches who know their stuff. You'll feel it the next morning.</p></div>
+      <div class="deal"><span class="deal__num" aria-hidden="true">02</span><h3 class="deal__title">Curriculum.</h3><p>Every day has a job and every drill has a reason. You'll know what Tuesday is for.</p></div>
+      <div class="deal"><span class="deal__num" aria-hidden="true">03</span><h3 class="deal__title">Video analysis.</h3><p>Your coach films you, then you break it down together. Humbling. Then hugely useful.</p></div>
+      <div class="deal"><span class="deal__num" aria-hidden="true">04</span><h3 class="deal__title">Community.</h3><p>A small group, all as hooked as you are. Good luck not making friends.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART: camps/not-sure -->
+<section class="section theme-light">
+  <div class="container">
+    <div class="home-head">
+      <div class="stack home-head__text">
+        <span class="eyebrow eyebrow--accent" data-reveal>Not sure which?</span>
+        <h2 data-split>Pick the one that scares you a little.</h2>
+      </div>
+    </div>
+    <div class="pick-grid" data-stagger>
+      <a class="pick" href="/camps/surf-camp-goa/">
+        <span class="pick__q">Never surfed, but you can swim?</span>
+        <p>Goa. Day one starts in the whitewater, and every day after builds on it.</p>
+        <span class="link-arrow">See the Goa surf camp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pick" href="/camps/ski-camp-gudauri-georgia/">
+        <span class="pick__q">Never skied?</span>
+        <p>Gudauri. Wide, gentle runs, one coach for every four of you, and a plan from plough to parallel.</p>
+        <span class="link-arrow">See the Gudauri ski camp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pick" href="/contact/?topic=private#message">
+        <span class="pick__q">Already ride a bit?</span>
+        <p>Tell us your level and what you want to fix. We'll tell you honestly if a camp fits, or find you a coach who does.</p>
+        <span class="link-arrow">WhatsApp us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PART: camps/more-sports  (a sport only shows once DRONA can name a coach for it.
+     "Ask us" opens WhatsApp pre-filled with the sport. [TBC: paragliding vs parasailing; named coach per sport]) -->
+<section class="section theme-light section--ruled">
+  <div class="container">
+    <div class="home-head">
+      <div class="stack home-head__text">
+        <span class="eyebrow eyebrow--accent" data-reveal>More sports</span>
+        <h2 data-split>Your sport not on the calendar yet?</h2>
+        <p class="lead" data-reveal style="--i:2">We coach more than we run camps for. Tell us the sport and your level, and we'll find you the coach. Or get first dibs when a camp opens.</p>
+      </div>
+      <div class="cta-duo" data-reveal style="--i:3">
+        <a class="btn" href="#signup-email">Get first access</a>
+        <a class="btn btn--outline" href="#" data-whatsapp>Ask about a sport</a>
+      </div>
+    </div>
+    <div class="sport-grid sport-grid--six" data-stagger>
+      <article class="sport">
+        <img src="/assets/img/home/sport-snowboard.jpg" alt="Snowboarder grabbing mid-air against a blue sky" loading="lazy">
+        <div class="sport__body"><h3 class="sport__name">Snowboard</h3><p class="sport__line">Fewer falls. Eventually.</p><a class="sport__chip" href="#" data-whatsapp="Snowboard">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="sport">
+        <img src="/assets/img/home/sport-kitesurf.jpg" alt="Kitesurfer riding across turquoise water" loading="lazy">
+        <div class="sport__body"><h3 class="sport__name">Kitesurf</h3><p class="sport__line">Let the wind do the heavy lifting.</p><a class="sport__chip" href="#" data-whatsapp="Kitesurf">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="sport">
+        <img src="/assets/img/home/sport-paragliding.jpg" alt="Paraglider flying above snow-capped peaks" loading="lazy">
+        <div class="sport__body"><h3 class="sport__name">Paragliding</h3><p class="sport__line">Yes, you'll actually fly.</p><a class="sport__chip" href="#" data-whatsapp="Paragliding">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="sport">
+        <img src="/assets/img/home/sport-bouldering.jpg" alt="Climber working a problem on an indoor bouldering wall" loading="lazy">
+        <div class="sport__body"><h3 class="sport__name">Bouldering</h3><p class="sport__line">Finally, problems you'll enjoy solving.</p><a class="sport__chip" href="#" data-whatsapp="Bouldering">Ask us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="sport">
+        <img src="/assets/img/home/sport-sailing.jpg" alt="Sailors hiking out on a dinghy through spray" loading="lazy">
+        <div class="sport__body"><h3 class="sport__name">Sailing</h3><p class="sport__line">Learn the wind, then use it.</p><span class="sport__chip sport__chip--soon">Camps in the works</span></div>
+      </article>
+      <article class="sport">
+        <img src="/assets/img/home/sport-equestrian.jpg" alt="Rider and horse clearing a show-jumping fence" loading="lazy">
+        <div class="sport__body"><h3 class="sport__name">Equestrian</h3><p class="sport__line">Two athletes. One of them is a horse.</p><span class="sport__chip sport__chip--soon">Camps in the works</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PART: camps/private-and-groups -->
+<section class="duo-panels">
+  <div class="theme-yellow"><div class="stack">
+    <span class="eyebrow" data-reveal>Private coaching</span>
+    <h2 data-split>Want a coach all to yourself?</h2>
+    <p data-reveal style="--i:2">Same coaches, same plan-for-every-day approach, built around your dates and your level.</p>
+    <a class="btn" href="#" data-whatsapp="private coaching" data-reveal style="--i:3">Ask about private coaching</a>
+  </div></div>
+  <div class="theme-terracotta"><div class="stack">
+    <span class="eyebrow" data-reveal>Groups</span>
+    <h2 data-split>Bringing the whole crew?</h2>
+    <!-- [TBC: confirm DRONA takes group bookings] -->
+    <p data-reveal style="--i:2">Friends, run clubs, teams. Tell us who's coming and what you want out of it.</p>
+    <a class="btn" href="#" data-whatsapp="a group booking" data-reveal style="--i:3">Tell us about your group</a>
+  </div></div>
+</section>

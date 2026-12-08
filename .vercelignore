@@ -8,3 +8,7 @@ Brand icons
 
 # Local tooling
 .claude
+
+# Build sources (the generated HTML is what gets served)
+_src
+SAMPLE-CONTENT.md
