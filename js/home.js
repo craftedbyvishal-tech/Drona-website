@@ -84,17 +84,4 @@
     addEventListener("resize", sync);
     sync();
   });
-
-  /* ---------- Footer sign-up (prototype: not connected) ---------- */
-  const form = $("[data-signup]");
-  if (form) form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = $("input[type=email]", form);
-    const field = input.closest(".field");
-    const ok = input.value && input.checkValidity();
-    field.classList.toggle("field--error", !ok);
-    if (!ok) { input.focus(); return; }
-    window.Drona?.toast("Sign-up isn't connected yet (prototype).", { type: "success", title: "Looks good" });
-    form.reset();
-  });
 })();

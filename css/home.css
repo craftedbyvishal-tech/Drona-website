@@ -435,13 +435,6 @@ body.menu-open .site-header { top: 0; }
 
 
 /* 13 — FOOTER ADDITIONS =================================================== */
-.signup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--space-6) var(--space-9); padding-bottom: var(--space-9); margin-bottom: var(--space-9); border-bottom: var(--border-thin) solid var(--line); }
-@media (max-width: 900px) { .signup { grid-template-columns: 1fr; } }
-.signup__title { font-size: var(--text-h2); }
-.signup__form { display: grid; gap: var(--space-2); }
-.signup__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
-.signup__row .field { flex: 1 1 280px; }
-.signup__row .btn { min-height: 52px; }
 .footer-cols { display: grid; grid-template-columns: 2.2fr repeat(3, minmax(0, 1fr)) 1.5fr; gap: var(--space-8) var(--space-6); }
 @media (max-width: 1100px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-cols > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 560px)  { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

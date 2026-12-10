@@ -85,12 +85,6 @@ def journal_index():
     <div class="journal-feature">{post_card(feat, "post post--feature")}</div>
     <div class="post-grid" id="posts" data-stagger>{"".join(post_card(p) for p in rest)}</div>
   </div>
-</section>
-<section class="section theme-yellow">
-  <div class="container signup-band">
-    <div class="stack" style="--stack-gap:var(--space-3)"><h2>New posts, first.</h2><p>Plus new coaches and camps. One email when something lands. Nothing else.</p></div>
-    <a class="btn btn--lg" href="#signup-email">Get first access</a>
-  </div>
 </section>'''
     return "/journal/", {"title": "The DRONA journal | Homework. The good kind.", "desc": "Honest guides, prep and plans from our coaches.", "bar": "default"}, body
 
