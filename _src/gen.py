@@ -328,21 +328,21 @@ def book_page(slug):
         <fieldset class="book__step" data-step="1">
           <legend class="book__legend">Step 1 · About you</legend>
           <div class="form-grid">
-            <div class="field form-grid__full"><label class="field__label" for="b-name">Full name</label><input class="input" id="b-name" name="name" autocomplete="name" required><span class="field__hint">As it appears on your ID.</span></div>
-            <div class="field"><label class="field__label" for="b-email">Email address</label><input class="input" id="b-email" name="email" type="email" autocomplete="email" required><span class="field__hint">Your booking details land here.</span></div>
-            <div class="field"><label class="field__label" for="b-wa">WhatsApp number</label><input class="input" id="b-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91" required pattern="^\\+?[0-9 ]{{8,16}}$"><span class="field__hint">Include the country code.</span></div>
-            <div class="field"><label class="field__label" for="b-age">Age</label><input class="input" id="b-age" name="age" type="number" min="18" max="99" required><span class="field__hint">This camp is for 18+.</span></div>
-            <div class="field"><label class="field__label" for="b-city">City</label><input class="input" id="b-city" name="city" autocomplete="address-level2" required></div>
-            <div class="field"><label class="field__label" for="b-level">Your level in this sport</label><select class="select" id="b-level" name="level" required><option value="">Choose one</option><option>Never done it</option><option>Done a few lessons</option><option>Comfortable on my own</option></select><span class="field__hint">No wrong answer. It helps your coach plan day one.</span></div>
-            <div class="field"><label class="field__label" for="b-gender">Gender (optional)</label><select class="select" id="b-gender" name="gender"><option>Prefer not to say</option><option>Woman</option><option>Man</option><option>Another identity</option></select><span class="field__hint">Only used for room sharing.</span></div>
+            <div class="field form-grid__full"><label class="field__label" for="b-name">Full name</label><input class="input" id="b-name" name="name" autocomplete="name" placeholder="Your full name" required minlength="2"></div>
+            <div class="field"><label class="field__label" for="b-email">Email address</label><input class="input" id="b-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{{2,}}"></div>
+            <div class="field"><label class="field__label" for="b-wa">WhatsApp number</label><input class="input" id="b-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required pattern="^\\+?[0-9 ]{{8,16}}$"></div>
+            <div class="field"><label class="field__label" for="b-age">Age</label><input class="input" id="b-age" name="age" type="number" inputmode="numeric" min="18" max="99" placeholder="e.g. 28" required data-msg-range="This camp is for ages 18 to 99."><span class="field__hint">This camp is for 18+.</span></div>
+            <div class="field"><label class="field__label" for="b-city">City</label><input class="input" id="b-city" name="city" autocomplete="address-level2" placeholder="e.g. Mumbai" required minlength="2"></div>
+            <div class="field"><label class="field__label" for="b-level">Your level in this sport</label><select class="select" id="b-level" name="level" required><option value="">Choose one</option><option>Never done it</option><option>Done a few lessons</option><option>Comfortable on my own</option></select></div>
+            <div class="field"><label class="field__label" for="b-gender">Gender (optional)</label><select class="select" id="b-gender" name="gender"><option>Prefer not to say</option><option>Woman</option><option>Man</option><option>Another identity</option></select></div>
             <div class="field form-grid__full"><label class="field__label" for="b-diet">Dietary needs (optional)</label><input class="input" id="b-diet" name="diet" placeholder="Vegetarian, allergies, anything we should know"></div>
           </div>
           <h3 class="book__sub">Your room</h3>
           <div class="book__rooms" role="radiogroup" aria-label="Room type">{rooms}</div>
           <h3 class="book__sub">Emergency contact</h3>
           <div class="form-grid">
-            <div class="field"><label class="field__label" for="b-ec-name">Their name</label><input class="input" id="b-ec-name" name="ec_name" required></div>
-            <div class="field"><label class="field__label" for="b-ec-phone">Their phone number</label><input class="input" id="b-ec-phone" name="ec_phone" type="tel" required><span class="field__hint">Someone not coming on the camp.</span></div>
+            <div class="field"><label class="field__label" for="b-ec-name">Their name</label><input class="input" id="b-ec-name" name="ec_name" placeholder="Their full name" required minlength="2"></div>
+            <div class="field"><label class="field__label" for="b-ec-phone">Their phone number</label><input class="input" id="b-ec-phone" name="ec_phone" type="tel" placeholder="+91 98765 43210" required pattern="^\\+?[0-9 ]{{8,16}}$" data-not-same="#b-wa" data-msg-same="Give us someone else's number, not your own."></div>
           </div>
           <div class="book__checks">
             <label class="check"><input type="checkbox" name="fit" required> <span>I meet this camp's requirements ({c["requirement"].lower()}), and I'm fit and well enough to train.</span></label>

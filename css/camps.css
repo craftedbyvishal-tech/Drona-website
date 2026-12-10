@@ -39,13 +39,13 @@
 .page-hero__content { --stack-gap: var(--space-5); }
 .page-hero__content > .lead { max-width: 58ch; }
 .page-hero .breadcrumbs { --fg-subtle: rgb(239 239 239 / 0.55); --fg-muted: rgb(239 239 239 / 0.75); --fg: var(--drona-ivory); --accent-text: var(--drona-yellow); }
-.page-hero h1 { font-size: var(--text-h1); line-height: 0.95; max-width: 16ch; }
+.page-hero h1 { font-size: var(--text-h1); line-height: 0.95; max-width: 24ch; }
 .page-hero .lead { color: rgb(239 239 239 / 0.86); }
 .page-hero__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .page-hero__tags .tag { --fg: var(--drona-ivory); border-color: rgb(239 239 239 / 0.5); color: var(--drona-ivory); }
 .page-hero__tags .tag--yellow { color: var(--drona-black); border-color: var(--drona-yellow); }
 .page-hero--camp { min-height: min(100svh, 900px); padding-bottom: var(--space-8); }
-.page-hero--camp h1 { font-size: var(--text-h2); max-width: 20ch; }
+.page-hero--camp h1 { font-size: var(--text-h2); max-width: 26ch; }
 
 
 
@@ -95,7 +95,7 @@
 .duo-panels { display: grid; grid-template-columns: 1fr 1fr; }
 @media (max-width: 900px) { .duo-panels { grid-template-columns: 1fr; } }
 .duo-panels > * { --stack-gap: var(--space-4); padding: clamp(2rem, 1rem + 4vw, 5rem) var(--gutter); }
-.duo-panels h2 { font-size: var(--text-h2); max-width: 14ch; }
+.duo-panels h2 { font-size: var(--text-h2); max-width: 20ch; }
 .duo-panels p { max-width: 42ch; }
 .duo-panels .stack > :last-child { margin-top: var(--space-3); align-self: flex-start; }
 
@@ -114,10 +114,10 @@
 .facts dd { margin: 0; font-family: var(--font-display); font-size: var(--text-h5); line-height: 1.1; text-transform: uppercase; }
 
 .camp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-10); align-items: start; }
-@media (max-width: 1100px) { .camp-layout { grid-template-columns: minmax(0, 1fr); } .camp-aside { display: none; } }
+@media (max-width: 1200px) { .camp-layout { grid-template-columns: minmax(0, 1fr); } .camp-aside { display: none; } }
 .camp-main > section { padding-block: var(--space-9); border-top: var(--border-thin) solid var(--line); scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .camp-main > section:first-child { border-top: 0; padding-top: var(--space-8); }
-.camp-main h2 { font-size: var(--text-h2); max-width: 20ch; }
+.camp-main h2 { font-size: var(--text-h2); max-width: 26ch; }
 .camp-main .lead { color: var(--fg-muted); }
 .block-head { --stack-gap: var(--space-4); margin-bottom: var(--space-7); }
 
@@ -260,7 +260,7 @@
 .refunds { margin-top: var(--space-5); font-size: var(--text-xs); color: var(--fg-muted); }
 .refunds a { color: var(--link); }
 
-.camp-close h2 { font-size: var(--text-h1); max-width: 16ch; }
+.camp-close h2 { font-size: var(--text-h1); max-width: 24ch; }
 .camp-close__meta { font-family: var(--font-mark); font-size: var(--text-sm); color: rgb(239 239 239 / 0.75); }
 
 
@@ -271,3 +271,78 @@
 
 /* two buttons in a section head: wrap on narrow screens */
 .home-head__actions { flex-wrap: wrap; }
+
+/* ---------- Desktop: booking bar at the bottom, section links across the top ----------
+   The side card took a third of the page. On wide screens the content runs full
+   width; the card becomes a bar fixed to the bottom of the screen (shown once the
+   camp head has scrolled away) and the section index a sticky strip at the top.
+   Phones and tablets keep the existing .sticky-cta booking bar. */
+@media (min-width: 1201px) {
+  .camp-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .camp-aside { display: contents; }
+
+  /* section links: sticky strip under the header */
+  .camp-aside .rail {
+    order: -1; position: sticky; z-index: 20; top: 62px;
+    flex-direction: row; flex-wrap: nowrap; gap: var(--space-6);
+    margin-inline: calc(var(--gutter) * -1); padding: var(--space-4) var(--gutter);
+    overflow-x: auto; scrollbar-width: none;
+    background: var(--bg); border-bottom: var(--border-thin) solid var(--line);
+    transition: top var(--dur-slow) var(--ease-in-out);
+  }
+  .camp-aside .rail::-webkit-scrollbar { display: none; }
+  .camp-aside .rail a { flex-shrink: 0; white-space: nowrap; }
+  html.header-hidden .camp-aside .rail { top: 0; }
+  .camp-main > section { scroll-margin-top: calc(62px + 56px + var(--space-4)); }
+
+  /* booking bar */
+  .camp-aside .book-card {
+    position: fixed; inset: auto 0 0; z-index: calc(var(--z-header) - 1);
+    display: flex; align-items: center; gap: var(--space-7);
+    padding: var(--space-4) max(var(--gutter), calc((100vw - var(--container)) / 2));
+    clip-path: none;
+    background: rgb(21 21 21 / 0.96);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: var(--border-thin) solid rgb(239 239 239 / 0.12);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform var(--dur-slow) var(--ease-in-out), visibility 0s linear var(--dur-slow);
+  }
+  .camp-aside .book-card.is-visible { transform: none; visibility: visible; transition-delay: 0s; }
+  .camp-aside .book-card__price { font-size: var(--text-h4); white-space: nowrap; }
+  .camp-aside .book-card__price small { margin-bottom: 6px; }
+  .camp-aside .book-card__meta {
+    flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6);
+    padding: 0 0 0 var(--space-7); border: 0; border-left: var(--border-thin) solid rgb(239 239 239 / 0.14);
+    font-size: var(--text-sm);
+  }
+  .camp-aside .book-card__actions { flex-shrink: 0; }
+  .camp-aside .book-card__actions > .btn { min-width: 12rem; }
+
+  /* room for the bar at the end of the page; the bar has its own WhatsApp button */
+  body.has-camp-bar { padding-bottom: 92px; }
+  body.has-camp-bar .wa-float { opacity: 0; pointer-events: none; transform: translateY(20px); }
+}
+
+/* ---------- Camp photo slideshow ----------
+   One row of photos at a fixed height; each keeps its own shape (--ar), so
+   landscapes run wide and portraits stay tall. Scroll-snaps one photo at a time. */
+.slides { margin-top: var(--space-8); }
+.slides__track {
+  display: flex; gap: var(--grid-gap);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+  margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  cursor: grab;
+}
+.slides__track::-webkit-scrollbar { display: none; }
+.slides__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.slides__track.is-dragging img { pointer-events: none; }
+.slides__track:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.slides__item { flex: 0 0 auto; height: clamp(260px, 34vw, 500px); aspect-ratio: var(--ar, 4 / 3); scroll-snap-align: start; }
+.slides__item img { user-select: none; -webkit-user-drag: none; }
+.slides__controls { display: flex; align-items: center; gap: var(--space-6); margin-top: var(--space-5); }
+.slides__controls .rail-progress { flex: 1; margin-top: 0; }
+.slides__controls .rail-nav { flex-shrink: 0; }
+@media (max-width: 700px) {
+  .slides__item { height: clamp(220px, 62vw, 340px); max-width: 86vw; }
+}

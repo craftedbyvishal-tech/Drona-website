@@ -143,7 +143,7 @@
   --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem; --space-4: 1rem;
   --space-5: 1.5rem;   --space-6: 2rem;    --space-7: 2.5rem;  --space-8: 3rem;
   --space-9: 4rem;     --space-10: 5rem;   --space-11: 6rem;   --space-12: 8rem;
-  --section-y:    clamp(4rem, 2.5rem + 6.5vw, 8rem);
+  --section-y:    clamp(3.5rem, 2rem + 4.5vw, 6rem);
   --section-y-sm: clamp(2.5rem, 1.75rem + 3.3vw, 4.5rem);
 
   /* ---- Layout ---- */
@@ -1705,3 +1705,87 @@ html.lenis { scroll-behavior: auto; }
 @media (hover: none), (pointer: coarse) {
   .reticle { display: none; }
 }
+
+/* Headings: even line lengths, so a two-line heading never ends on one orphan word */
+h1, h2 { text-wrap: balance; }
+
+/* ---------- Custom dropdown (built by js/drona.js over every .select) ---------- */
+.picker { position: relative; }
+.picker__native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.picker__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  background-image: none; text-align: left; cursor: pointer; padding-right: 1rem;
+  background-color: var(--field-bg, transparent);
+}
+.picker__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker__btn svg { width: 12px; height: 8px; flex-shrink: 0; color: var(--fg-muted); transition: transform var(--dur-base) var(--ease-out); }
+.picker.is-open .picker__btn { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.picker.is-open .picker__btn svg { transform: rotate(180deg); color: var(--fg); }
+.picker.is-placeholder .picker__value { color: var(--fg-subtle); }
+.picker.is-invalid .picker__btn { border-color: var(--drona-error); }
+
+.picker__list {
+  position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px);
+  max-height: 280px; overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--drona-white); color: var(--drona-black);
+  border: var(--border-thin) solid rgb(21 21 21 / 0.14); border-radius: var(--radius-xs);
+  box-shadow: 0 18px 40px rgb(21 21 21 / 0.16), 0 2px 6px rgb(21 21 21 / 0.08);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+}
+.picker.is-up .picker__list { top: auto; bottom: calc(100% + 6px); transform: translateY(6px); }
+.picker.is-open .picker__list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.picker__list:focus { outline: none; }
+.picker__opt {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: 0.7rem 0.85rem; border-radius: var(--radius-xs);
+  font-size: var(--text-base); line-height: 1.3; cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+.picker__opt svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0; }
+.picker__opt.is-active { background: var(--drona-ivory); }
+.picker__opt[aria-selected="true"] { font-weight: 600; }
+.picker__opt[aria-selected="true"] svg { opacity: 1; }
+.picker__opt[aria-selected="true"] { background: var(--drona-yellow); }
+.picker__opt[aria-selected="true"].is-active { background: #f6d43f; }
+.picker__opt[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+
+/* ---------- Filled fields: a chosen or typed value reads as "done" ---------- */
+.input:not(:placeholder-shown), .textarea:not(:placeholder-shown), .picker.has-value .picker__btn { border-color: var(--fg); }
+.picker.has-value .picker__value { font-weight: 500; }
+.field:has(.input:not(:placeholder-shown), .textarea:not(:placeholder-shown), .picker.has-value) .field__label { color: var(--fg); }
+.field--error .input, .field--error .textarea, .field--error .picker__btn { border-color: var(--drona-error); }
+
+/* ---------- Browser autofill: keep the brand colours, not the browser's blue-grey ---------- */
+.input:-webkit-autofill, .input:-webkit-autofill:hover, .input:-webkit-autofill:focus, .textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--fg);
+  caret-color: var(--fg);
+  -webkit-box-shadow: 0 0 0 100px var(--field-bg, var(--bg)) inset;
+  box-shadow: 0 0 0 100px var(--field-bg, var(--bg)) inset;
+  border-color: var(--fg);
+  transition: background-color 9999s ease-out 0s;
+}
+.input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1px var(--accent), 0 0 0 100px var(--field-bg, var(--bg)) inset; box-shadow: 0 0 0 1px var(--accent), 0 0 0 100px var(--field-bg, var(--bg)) inset; }
+.input:autofill { background-color: var(--field-bg, var(--bg)); }
+
+/* Focus vs filled: focus = brand-yellow ring, filled = solid dark border + firmer text */
+.input:focus, .textarea:focus, .picker__btn:focus-visible, .picker.is-open .picker__btn {
+  outline: none; border-color: var(--fg); box-shadow: 0 0 0 3px rgb(252 223 89 / 0.65);
+}
+.picker__btn:focus:not(:focus-visible) { outline: none; }
+.input:not(:placeholder-shown), .textarea:not(:placeholder-shown) { font-weight: 500; }
+
+/* ---------- Inline validation ---------- */
+.field__error[hidden], .field__hint[hidden] { display: none; }
+.field__error { margin-top: 2px; line-height: 1.35; }
+.field__error svg { flex-shrink: 0; }
+.check--error { color: var(--drona-error); }
+.check--error input { border-color: var(--drona-error); }
+.check + .field__error { margin: calc(var(--space-2) * -1) 0 var(--space-2) calc(20px + var(--space-3)); }
+.field--error .input:focus, .field--error .textarea:focus, .field--error .picker__btn:focus-visible {
+  border-color: var(--drona-error); box-shadow: 0 0 0 3px rgb(200 60 60 / 0.18);
+}
+/* no number spinners: age is typed, not clicked */
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

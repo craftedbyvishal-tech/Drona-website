@@ -1,7 +1,7 @@
 <!--@ {"title": "Contact DRONA | Camps and Private Coaching", "desc": "Contact DRONA about our camps, private coaching or a sport you'd like to learn. WhatsApp us or send a message, and we'll be in touch soon.", "bar": "default", "chrome": "light"} -->
 <!-- PART: contact/head  (one intro, one WhatsApp button, one form, one line of contact details.
      The floating WhatsApp button stays as on every page.) -->
-<section class="theme-light page-head">
+<section class="theme-light page-head page-head--hero">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Contact</span></nav>
     <div class="page-head__grid">
@@ -23,9 +23,9 @@
     <form class="contact__form contact-form-card" data-contact-form novalidate>
       <h2>Send us a message</h2>
       <div class="form-grid">
-        <div class="field"><label class="field__label" for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your full name" required></div>
+        <div class="field"><label class="field__label" for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your full name" required minlength="2"></div>
         <div class="field"><label class="field__label" for="c-wa">WhatsApp number</label><input class="input" id="c-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91" required pattern="^\+?[0-9 ]{8,16}$"><span class="field__hint">Include your country code.</span></div>
-        <div class="field form-grid__full"><label class="field__label" for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required></div>
+        <div class="field form-grid__full"><label class="field__label" for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"></div>
         <div class="field"><label class="field__label" for="c-topic">What's it about?</label><select class="select" id="c-topic" name="topic" required><option value="camp">A camp</option><option value="private">Private coaching</option><option value="sport">A sport I'd like to learn</option><option value="coach">Coaching with DRONA</option><option value="school">School partnerships</option><option value="corporate">Corporate partnerships</option><option value="press">Press and media</option><option value="other">Something else</option></select></div>
         <div class="field"><label class="field__label" for="c-sport">Sport</label><select class="select" id="c-sport" name="sport"><option value="">Pick one</option><option>Surf</option><option>Ski</option><option>Snowboard</option><option>Kitesurf</option><option>Paragliding</option><option>Bouldering</option><option>Sailing</option><option>Equestrian</option><option>Freediving</option><option>Other</option></select></div>
         <!-- [TBC: the doc lists a third experience option, left blank] -->

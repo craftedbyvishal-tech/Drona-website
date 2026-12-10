@@ -247,6 +247,7 @@
     const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
     if (goingDown && y > 320 && !document.body.classList.contains("menu-open")) header.classList.add("is-hidden");
     if (goingUp || y < 120) header.classList.remove("is-hidden");
+    doc.classList.toggle("header-hidden", header.classList.contains("is-hidden"));
     lastY = y;
   });
   const bar = $("[data-progress]");
@@ -540,6 +541,271 @@
     }
   }
 
+  /* ---------- Custom dropdowns ----------
+     Every select.select gets a branded button + option list in place of the
+     system menu. The real <select> stays in the DOM (hidden) and is the source
+     of truth, so validation, form submit, reset and scripts that set .value
+     keep working. Keyboard: Enter/Space/Down opens; Up/Down/Home/End move;
+     Enter/Space picks; Esc closes; typing jumps to an option. */
+  const CHEVRON = '<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>';
+  const TICK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  let dropdownId = 0;
+  $$("select.select").forEach((sel) => {
+    if (sel.multiple || sel.closest(".picker")) return;
+    const id = "dd" + ++dropdownId;
+    const label = sel.id ? $(`label[for="${sel.id}"]`) : null;
+    const wrap = document.createElement("div");
+    wrap.className = "picker";
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add("picker__native");
+    sel.tabIndex = -1;
+    sel.setAttribute("aria-hidden", "true");
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "select picker__btn";
+    btn.id = id + "-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = `<span class="picker__value"></span>${CHEVRON}`;
+    if (label) { label.htmlFor = btn.id; btn.setAttribute("aria-labelledby", `${label.id || (label.id = id + "-label")} ${btn.id}`); }
+
+    const list = document.createElement("ul");
+    list.className = "picker__list";
+    list.id = id + "-list";
+    list.setAttribute("role", "listbox");
+    list.tabIndex = -1;
+    if (label) list.setAttribute("aria-labelledby", label.id);
+    btn.setAttribute("aria-controls", list.id);
+    wrap.append(btn, list);
+
+    // Options that only prompt ("Pick one", value "") show as a placeholder, not as a choice
+    const opts = [...sel.options];
+    const items = opts.map((o, i) => {
+      const li = document.createElement("li");
+      li.id = `${id}-o${i}`;
+      li.className = "picker__opt";
+      li.setAttribute("role", "option");
+      li.innerHTML = `<span>${o.textContent}</span>${TICK}`;
+      if (o.disabled) li.setAttribute("aria-disabled", "true");
+      list.appendChild(li);
+      return li;
+    });
+
+    let active = -1;
+    const isPlaceholder = () => sel.value === "" && sel.selectedIndex <= 0;
+    const render = () => {
+      const i = sel.selectedIndex;
+      $(".picker__value", btn).textContent = opts[i]?.textContent || "";
+      wrap.classList.toggle("is-placeholder", isPlaceholder());
+      wrap.classList.toggle("has-value", !isPlaceholder());
+      items.forEach((li, j) => li.setAttribute("aria-selected", j === i ? "true" : "false"));
+      wrap.classList.toggle("is-invalid", !!sel.closest(".field--error"));
+    };
+    const setActive = (i) => {
+      active = clamp(i, 0, items.length - 1);
+      items.forEach((li, j) => li.classList.toggle("is-active", j === active));
+      list.setAttribute("aria-activedescendant", items[active].id);
+      const li = items[active];
+      if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
+      else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
+    };
+    const open = () => {
+      if (wrap.classList.contains("is-open")) return;
+      $$(".picker.is-open").forEach((d) => d !== wrap && d.dispatchEvent(new Event("picker:close")));
+      wrap.classList.add("is-open");
+      // open upwards when there is no room below
+      const r = btn.getBoundingClientRect();
+      wrap.classList.toggle("is-up", innerHeight - r.bottom < 280 && r.top > innerHeight - r.bottom);
+      btn.setAttribute("aria-expanded", "true");
+      setActive(Math.max(0, sel.selectedIndex));
+      list.focus({ preventScroll: true });
+    };
+    const close = (refocus = true) => {
+      if (!wrap.classList.contains("is-open")) return;
+      wrap.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      list.removeAttribute("aria-activedescendant");
+      if (refocus) btn.focus({ preventScroll: true });
+    };
+    const pick = (i) => {
+      if (opts[i]?.disabled) return;
+      const changed = sel.selectedIndex !== i;
+      sel.selectedIndex = i;
+      if (changed) { sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); }
+      sel.closest(".field")?.classList.remove("field--error");
+      render();
+      close();
+    };
+    wrap.addEventListener("picker:close", () => close(false));
+
+    btn.addEventListener("click", () => (wrap.classList.contains("is-open") ? close() : open()));
+    btn.addEventListener("keydown", (e) => {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) { e.preventDefault(); open(); }
+    });
+    let typed = "", typedAt = 0;
+    list.addEventListener("keydown", (e) => {
+      const k = e.key;
+      if (k === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (k === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (k === "Home") { e.preventDefault(); setActive(0); }
+      else if (k === "End") { e.preventDefault(); setActive(items.length - 1); }
+      else if (k === "Enter" || k === " ") { e.preventDefault(); pick(active); }
+      else if (k === "Escape") { e.preventDefault(); close(); }
+      else if (k === "Tab") { pick(active); }
+      else if (k.length === 1) {
+        const now = Date.now();
+        typed = (now - typedAt > 700 ? "" : typed) + k.toLowerCase(); typedAt = now;
+        const hit = opts.findIndex((o) => o.textContent.trim().toLowerCase().startsWith(typed));
+        if (hit > -1) setActive(hit);
+      }
+    });
+    list.addEventListener("mousemove", (e) => {
+      const li = e.target.closest(".picker__opt");
+      if (li) setActive(items.indexOf(li));
+    });
+    list.addEventListener("click", (e) => {
+      const li = e.target.closest(".picker__opt");
+      if (li) pick(items.indexOf(li));
+    });
+    list.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget)) close(false); });
+    document.addEventListener("pointerdown", (e) => { if (!wrap.contains(e.target)) close(false); });
+
+    // Keep the button in step when other code changes the real select
+    const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+    const protoIdx = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "selectedIndex");
+    Object.defineProperty(sel, "value", { get() { return proto.get.call(this); }, set(v) { proto.set.call(this, v); render(); } });
+    Object.defineProperty(sel, "selectedIndex", { get() { return protoIdx.get.call(this); }, set(v) { protoIdx.set.call(this, v); render(); } });
+    sel.addEventListener("change", render);
+    sel.form?.addEventListener("reset", () => setTimeout(render));
+    // Validation focuses the first bad field: send that focus to the button
+    sel.addEventListener("focus", () => btn.focus());
+    sel.addEventListener("invalid", () => setTimeout(render));
+    new MutationObserver(render).observe(sel.closest(".field") || wrap, { attributes: true, attributeFilter: ["class"] });
+    render();
+  });
+
+  /* ---------- Form validation ----------
+     Inline messages under each field. A field is checked when you leave it,
+     re-checked as you type once it has shown an error, and every field in a
+     step is checked by Drona.validate(scope) (returns the first bad field).
+     Messages come from the field's label and type; data-msg-required,
+     data-msg-range, data-msg-format and data-msg-same override them. */
+  // the "filled" look keys off :placeholder-shown, so every field needs a placeholder
+  $$(".input:not([placeholder]), .textarea:not([placeholder])").forEach((el) => el.setAttribute("placeholder", " "));
+
+  const fieldName = (el) => {
+    const lab = el.id ? $(`label[for="${el.id}"]`) : null;
+    const pick = el.closest(".picker");
+    const text = (lab || (pick && $(".field__label", el.closest(".field"))))?.textContent || el.name || "this";
+    const t = text.replace(/\s*\(optional\)\s*/i, "").replace(/[?:]\s*$/, "").trim();
+    // "Full name" -> "full name", but keep "WhatsApp" and other capitalised words
+    return /^[A-Z][a-z]*(\s|$)/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+  };
+  // "Enter your full name", but "Enter their name" / "Choose your level in this sport"
+  const ask = (verb, name) => (/^(your|their|my)\b/i.test(name) ? `${verb} ${name}.` : `${verb} your ${name}.`);
+  const messageFor = (el) => {
+    const v = el.validity, d = el.dataset, name = fieldName(el);
+    const empty = v.valueMissing || (el.required && typeof el.value === "string" && !el.value.trim() && el.type !== "checkbox" && el.type !== "radio");
+    if (el.type === "checkbox" && !el.checked && el.required) return d.msgRequired || "Please tick this box to continue.";
+    if (el.type === "radio" && v.valueMissing) return d.msgRequired || "Please choose one.";
+    if (empty) return d.msgRequired || ask(el.tagName === "SELECT" ? "Choose" : "Enter", name);
+    if (v.badInput) return "Enter numbers only.";
+    if (v.rangeUnderflow || v.rangeOverflow) return d.msgRange || `Enter a number between ${el.min} and ${el.max}.`;
+    if (v.tooShort) return `That looks too short. Enter at least ${el.minLength} characters.`;
+    if (v.typeMismatch || v.patternMismatch) {
+      if (d.msgFormat) return d.msgFormat;
+      if (el.type === "email") return "Enter a valid email address, like name@example.com.";
+      if (el.type === "tel") return "Enter a valid phone number with country code, like +91 98765 43210.";
+      return `Check your ${name}.`;
+    }
+    return "Please check this.";
+  };
+  const errorSlot = (el) => {
+    const field = el.closest(".field") || el.closest(".check") || el.closest("[role=radiogroup]");
+    if (!field) return null;
+    let msg = field.classList.contains("field") ? $(":scope > .field__error", field) : field.nextElementSibling?.classList.contains("field__error") ? field.nextElementSibling : null;
+    if (!msg) {
+      msg = document.createElement("span");
+      msg.className = "field__error";
+      msg.id = (el.id || el.name || "f") + "-error";
+      msg.setAttribute("aria-live", "polite");
+      msg.hidden = true;
+      if (field.classList.contains("field")) {
+        const hint = $(":scope > .field__hint", field);
+        hint ? hint.before(msg) : field.append(msg);
+      } else field.after(msg);
+    }
+    return { field, msg };
+  };
+  const validateField = (el) => {
+    if (el.disabled || el.type === "hidden" || el.type === "submit" || el.closest("[hidden]")) return true;
+    el.setCustomValidity("");
+    if (el.dataset.notSame && el.value.trim()) {
+      const other = $(el.dataset.notSame);
+      const digits = (s) => s.replace(/\D/g, "").slice(-10);
+      if (other && digits(other.value) && digits(other.value) === digits(el.value)) el.setCustomValidity(el.dataset.msgSame || "This can't be the same as before.");
+    }
+    if (el.required && typeof el.value === "string" && el.type !== "checkbox" && el.type !== "radio" && el.value && !el.value.trim()) el.setCustomValidity(ask("Enter", fieldName(el)));
+    // the browser only enforces minlength on typed text; also catch pasted and autofilled values
+    if (!el.validity.customError && el.minLength > 0 && el.value.trim() && el.value.trim().length < el.minLength) {
+      el.setCustomValidity(`That looks too short. Enter at least ${el.minLength} characters.`);
+    }
+    const ok = el.checkValidity();
+    const slot = errorSlot(el);
+    if (!slot) return ok;
+    const { field, msg } = slot;
+    const text = ok ? "" : (el.validity.customError ? el.validationMessage : messageFor(el));
+    msg.innerHTML = ok ? "" : `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v3.6M8 10.9v.1"/></svg><span>${text}</span>`;
+    msg.hidden = ok;
+    field.classList.toggle("field--error", !ok);
+    if (field.classList.contains("check")) field.classList.toggle("check--error", !ok);
+    const hint = field.classList.contains("field") ? $(":scope > .field__hint", field) : null;
+    if (hint) hint.hidden = !ok;
+    el.setAttribute("aria-invalid", String(!ok));
+    const ids = (el.getAttribute("aria-describedby") || "").split(" ").filter((x) => x && x !== msg.id);
+    if (!ok) ids.unshift(msg.id);
+    ids.length ? el.setAttribute("aria-describedby", ids.join(" ")) : el.removeAttribute("aria-describedby");
+    return ok;
+  };
+  const validate = (scope) => {
+    let first = null;
+    const seenRadio = new Set();
+    $$("input, select, textarea", scope).forEach((el) => {
+      if (el.type === "radio") { if (seenRadio.has(el.name)) return; seenRadio.add(el.name); }
+      el.dataset.touched = "1";
+      if (!validateField(el) && !first) first = el;
+    });
+    return first;
+  };
+  $$("form").forEach((form) => {
+    form.addEventListener("focusout", (e) => {
+      const el = e.target;
+      if (!el.matches?.("input, select, textarea") || el.type === "radio") return;
+      // leaving an empty field you never typed in stays quiet until submit
+      if (!el.dataset.touched && !el.value) return;
+      el.dataset.touched = "1";
+      validateField(el);
+    });
+    const recheck = (e) => {
+      const el = e.target;
+      if (!el.matches?.("input, select, textarea")) return;
+      if (el.type === "checkbox" || el.tagName === "SELECT" || el.closest(".field--error, .check--error")) validateField(el);
+      // a change to my number can fix or break "not the same as my number"
+      $$(`[data-not-same="#${el.id}"]`, form).forEach((o) => o.dataset.touched && validateField(o));
+    };
+    form.addEventListener("input", recheck);
+    form.addEventListener("change", recheck);
+    form.addEventListener("reset", () => setTimeout(() => $$(".field__error", form).forEach((m) => {
+      m.hidden = true;
+      m.closest(".field")?.classList.remove("field--error");
+      $$("[data-touched]", form).forEach((el) => { delete el.dataset.touched; el.removeAttribute("aria-invalid"); });
+      $$(".field__hint", form).forEach((h) => (h.hidden = false));
+      $$(".check--error", form).forEach((c) => c.classList.remove("check--error"));
+    })));
+  });
+
   /* ---------- Public API ---------- */
-  window.Drona = { toast, closeModal, lenis, scrollTo: (target, opts) => lenis ? lenis.scrollTo(target, opts) : (typeof target === "number" ? scrollTo({ top: target }) : $(target)?.scrollIntoView()) };
+  window.Drona = { toast, closeModal, lenis, validate, validateField, scrollTo: (target, opts) => lenis ? lenis.scrollTo(target, opts) : (typeof target === "number" ? scrollTo({ top: target }) : $(target)?.scrollIntoView()) };
 })();

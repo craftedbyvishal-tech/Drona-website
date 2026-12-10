@@ -100,14 +100,14 @@
     }
     contact.addEventListener("submit", (e) => {
       e.preventDefault();
-      let ok = true;
-      $$("input, select, textarea", contact).forEach((el) => {
-        const field = el.closest(".field");
-        const bad = !el.checkValidity();
-        if (field) field.classList.toggle("field--error", bad);
-        if (bad && ok) { el.focus(); ok = false; }
-      });
-      if (!ok) { toast("A few things need fixing. They're marked in red.", { type: "error", title: "Almost" }); return; }
+      const first = window.Drona.validate(contact);
+      if (first) {
+        const target = first.closest(".picker") ? $(".picker__btn", first.closest(".picker")) : first;
+        window.Drona?.scrollTo ? window.Drona.scrollTo(first.closest(".field, .check") || first, { offset: -140 }) : first.scrollIntoView({ block: "center" });
+        setTimeout(() => target.focus({ preventScroll: true }), 350);
+        toast("A few things need fixing. They're marked in red.", { type: "error", title: "Almost" });
+        return;
+      }
       contact.classList.add("is-sent");
       $("[data-contact-done]", contact).hidden = false;
     });
@@ -167,16 +167,18 @@
     };
     book.addEventListener("submit", (e) => {
       e.preventDefault();
-      let first = null;
-      $$("input, select", s1).forEach((el) => {
-        const bad = !el.checkValidity();
-        const field = el.closest(".field");
-        if (field) field.classList.toggle("field--error", bad);
-        if (el.type === "checkbox") el.closest(".check").style.color = bad ? "var(--drona-error)" : "";
-        if (bad && !first) first = el;
-      });
-      $("[data-book-error]", book).hidden = !first;
-      if (first) { first.focus(); return; }
+      const first = window.Drona.validate(s1);
+      const err = $("[data-book-error]", book);
+      if (first) {
+        const n = $$(".field--error, .check--error", s1).length;
+        err.textContent = n === 1 ? "One thing needs fixing. It's marked in red above." : `${n} things need fixing. They're marked in red above.`;
+        err.hidden = false;
+        const target = first.closest(".picker") ? $(".picker__btn", first.closest(".picker")) : first;
+        window.Drona?.scrollTo ? window.Drona.scrollTo(first.closest(".field, .check") || first, { offset: -140 }) : first.scrollIntoView({ block: "center" });
+        setTimeout(() => target.focus({ preventScroll: true }), 350);
+        return;
+      }
+      err.hidden = true;
       setStep(2);
     });
     $("[data-book-back]", book).addEventListener("click", () => setStep(1));

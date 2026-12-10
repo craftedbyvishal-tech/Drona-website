@@ -24,7 +24,7 @@
   padding-block: calc(var(--topbar-h) + var(--header-h) + var(--space-9)) var(--space-9);
   position: relative; isolation: isolate; overflow: hidden;
 }
-.journal-hero h1, .legal-hero h1 { font-size: var(--text-h1); line-height: 0.95; max-width: 16ch; }
+.journal-hero h1, .legal-hero h1 { font-size: var(--text-h1); line-height: 0.95; max-width: 30ch; }
 .journal-hero .lead, .legal-hero .lead { color: var(--fg-muted); }
 .journal-hero .breadcrumbs, .legal-hero .breadcrumbs { margin-bottom: var(--space-2); }
 
@@ -314,7 +314,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* 09 — 404 ================================================================ */
 .notfound { min-height: 80svh; display: grid; align-items: center; padding-block: calc(var(--topbar-h) + var(--header-h) + var(--space-9)) var(--space-10); }
-.notfound h1 { font-size: var(--text-h1); line-height: 0.95; max-width: 16ch; }
+.notfound h1 { font-size: var(--text-h1); line-height: 0.95; max-width: 24ch; }
 .notfound .lead { color: var(--fg-muted); }
 
 /* select chevron: the system's grey (#999) disappears on terracotta and yellow,
@@ -366,7 +366,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .page-head .breadcrumbs { margin-bottom: var(--space-6); }
 .page-head__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-7) var(--space-10); align-items: end; }
 .page-head__title { --stack-gap: var(--space-5); align-items: flex-start; }
-.page-head h1 { font-size: var(--text-h1); line-height: 0.92; max-width: 13ch; }
+.page-head h1 { font-size: var(--text-h1); line-height: 0.92; max-width: 22ch; }
 .page-head__aside { --stack-gap: var(--space-5); max-width: 46ch; align-items: flex-start; justify-self: end; width: 100%; }
 @media (max-width: 900px) { .page-head__aside { justify-self: start; } }
 .page-head__aside .lead { color: var(--fg-muted); }
@@ -415,7 +415,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 
 .pf-story__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--space-7) var(--space-10); }
-.pf-story h2 { font-size: var(--text-h2); line-height: 0.95; max-width: 11ch; }
+.pf-story h2 { font-size: var(--text-h2); line-height: 0.95; max-width: 22ch; }
 .pf-story .prose { color: var(--fg); font-family: var(--font-text); font-size: var(--text-lg); }
 .pf-photos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--grid-gap); margin-top: var(--space-10); }
 .pf-photos .shot { height: clamp(220px, 26vw, 400px); }
@@ -442,7 +442,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
    never leave an empty third slot. */
 .pf-others { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-7) var(--grid-gap); align-items: start; }
 .pf-others__head { --stack-gap: var(--space-5); align-items: flex-start; padding-top: var(--space-5); border-top: var(--border-thick) solid var(--fg); }
-.pf-others__head h2 { font-size: var(--text-h3); line-height: 0.95; max-width: 10ch; }
+.pf-others__head h2 { font-size: var(--text-h3); line-height: 0.95; max-width: 20ch; }
 .pf-others__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 900px) { .pf-others { grid-template-columns: 1fr; } .pf-others__head h2 { max-width: none; } }
 @media (max-width: 700px) { .coach-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -486,12 +486,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* --- Band: one sentence, one button -------------------------------------- */
 .band__inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6) var(--space-10); }
 .band__text { --stack-gap: var(--space-4); max-width: 46rem; }
-.band h2 { font-size: var(--text-h2); line-height: 0.95; max-width: 18ch; }
+.band h2 { font-size: var(--text-h2); line-height: 0.95; max-width: 24ch; }
 .band p { font-family: var(--font-text); font-size: var(--text-lg); color: var(--fg-muted); max-width: 46ch; }
 
 /* --- Two-column text section (About) ------------------------------------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--space-7) var(--space-10); }
-.split h2 { font-size: var(--text-h2); line-height: 0.95; max-width: 13ch; }
+.split h2 { font-size: var(--text-h2); line-height: 0.95; max-width: 22ch; }
 .split .prose { font-family: var(--font-text); font-size: var(--text-lg); }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 
@@ -515,7 +515,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* camp cards on an ivory section sit on white, flat (Home "DRONA Camps") */
 .theme-light .camp { background: var(--drona-white); box-shadow: none; }
 .theme-light .camp:hover { box-shadow: 0 18px 40px rgb(21 21 21 / 0.12); }
-.page-head--long h1 { font-size: var(--text-h2); max-width: 15ch; }
+.page-head--long h1 { font-size: var(--text-h2); max-width: 34ch; }
 .page-head .split { align-items: start; }
 
 /* --- Camp detail on ivory ---------------------------------------------------- */
@@ -625,3 +625,36 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .coach-grid--three .coach > :not(.shot) { grid-column: 2; }
   .coach-grid--three .coach__line { font-size: var(--text-sm); }
 }
+
+/* --- Hero page head (Coaches, DRONA Camps) ------------------------------
+   Less air above the breadcrumbs, a wider headline that breaks in 2–3 lines
+   instead of 4, and the intro sitting next to it rather than pushed to the
+   far edge with an empty column in between. */
+.page-head--hero { padding-block: calc(var(--topbar-h) + var(--header-h) + var(--space-5)) var(--space-8); }
+.page-head--hero .breadcrumbs { margin-bottom: var(--space-5); }
+.page-head--hero .page-head__grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-6) var(--space-9); align-items: start; }
+.page-head--hero h1 { max-width: 24ch; text-wrap: balance; }
+.page-head--hero .page-head__aside { justify-self: start; }
+@media (max-width: 900px) { .page-head--hero .page-head__grid { grid-template-columns: 1fr; } }
+
+/* Story text that is both .stack and .prose got the flex gap AND the prose
+   margin between paragraphs. Keep only the stack gap, and set a calmer
+   line height for the large story text. */
+.stack.prose { --stack-gap: 0.9em; }
+.stack.prose > * + * { margin-top: 0; }
+.split .prose { line-height: 1.5; }
+
+/* Journal article titles: give the header the cover photo's width (not the
+   880px reading column) and a slightly smaller size, so titles sit in two lines. */
+.article-hero > .container--narrow { max-width: calc(var(--container-narrow) + 12rem + var(--gutter) * 2); }
+.article-hero h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem); }
+
+/* Contact: contact details on the left, the form on the right.
+   Source order stays form-first so the form comes first on phones. */
+@media (min-width: 901px) {
+  .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--space-9); }
+  .contact__side { order: -1; position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+}
+.contact__side .reach__title,
+.contact-form-card > h2 { margin-bottom: 0; } /* the grid gap already spaces them */
+.contact-form-card { --field-bg: var(--drona-white); }

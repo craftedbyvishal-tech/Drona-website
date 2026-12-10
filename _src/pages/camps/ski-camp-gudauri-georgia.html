@@ -6,12 +6,11 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><a href="/camps/">DRONA Camps</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Intensive Ski Camp</span></nav>
     <div class="page-head__grid">
       <div class="stack page-head__title">
-        <span class="camp-spec__kicker" data-reveal>Gudauri, Georgia · With Project Caucasus · Complete beginners</span>
         <h1 data-split>Intensive Ski Camp.</h1>
       </div>
       <div class="stack page-head__aside">
         <p class="lead" data-reveal style="--i:2">Eight training days in Gudauri with BASI-certified coaches, one coach for every four skiers, and video every day. Never skied? Good. That's who it's for.</p>
-        <div class="cta-duo cta-duo--lg" data-reveal style="--i:3">
+        <div class="cta-duo cta-duo--lg" data-camp-cta data-reveal style="--i:3">
           <a class="btn btn--lg" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
           <a class="btn btn--lg btn--outline" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
         </div>
@@ -26,11 +25,21 @@
       <div><dt>You need</dt><dd>To be 18+</dd></div>
       <div><dt>Price</dt><dd>From ₹ 1,24,000 per person</dd></div>
     </dl>
-    <!-- photo band: the coaching first (big), then the mountain. Stand-ins until DRONA's own Gudauri shoot. -->
-    <div class="photo-band">
-      <figure class="shot"><img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" fetchpriority="high"></figure>
-      <figure class="shot"><img src="/assets/img/coaches/levan/levan-skiing-tall.jpg" alt="Levan Eristavi carving through fresh snow" loading="lazy"></figure>
-      <figure class="shot"><img src="/assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy"></figure>
+    <!-- photo slideshow: drag, swipe or use the arrows. Stand-ins until DRONA's own shoot. -->
+    <div class="slides" data-slides>
+      <div class="slides__track" id="ski-slides" tabindex="0" role="region" aria-label="Camp photos">
+        <figure class="shot slides__item" style="--ar:1800/1202"><img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" fetchpriority="high"></figure>
+        <figure class="shot slides__item" style="--ar:1600/941"><img src="/assets/img/coaches/levan/levan-skiing.jpg" alt="Levan carving through powder" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1400/2100"><img src="/assets/img/camps/ski/ski-instructor.jpg" alt="A ski instructor working one-on-one with a beginner" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1600/1064"><img src="/assets/img/camps/ski/gudauri-slopes.jpg" alt="The wide open slopes and lifts of Gudauri, Georgia" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:900/1125"><img src="/assets/img/coaches/levan/levan-skiing-tall.jpg" alt="Levan Eristavi carving through fresh snow" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1400/933"><img src="/assets/img/camps/ski/ski-village.jpg" alt="Snowy chalets at the foot of the slopes" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1200/2133"><img src="/assets/img/home/sport-ski.jpg" alt="A skier in the air over a snowy slope" loading="lazy"></figure>
+      </div>
+      <div class="slides__controls">
+        <div class="rail-progress"><i></i></div>
+        <div class="rail-nav" data-slides-nav="#ski-slides"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -318,8 +327,10 @@
       <span><b>Gudauri, Georgia</b> · with Project Caucasus</span>
       <span><b>1 coach to 4 skiers</b></span>
     </div>
-    <a class="btn" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
-    <a class="btn btn--outline" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
+    <div class="cta-duo book-card__actions">
+      <a class="btn" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
+      <a class="btn btn--outline" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
+    </div>
   </div>
   <nav class="rail" data-rail aria-label="On this page">
     <a href="#idea">The idea</a>

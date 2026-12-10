@@ -5,12 +5,11 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><a href="/camps/">DRONA Camps</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Surf &amp; Apnea Training</span></nav>
     <div class="page-head__grid">
       <div class="stack page-head__title">
-        <span class="camp-spec__kicker" data-reveal>North Goa · DRONA × peakst8 · Beginners welcome</span>
         <h1 data-split>Surf &amp; Apnea Training.</h1>
       </div>
       <div class="stack page-head__aside">
         <p class="lead" data-reveal style="--i:2">Eight days of surf coaching with Appu, a 14-time national champion. Four afternoons of apnea training. Video every evening. Built for beginners who can swim.</p>
-        <div class="cta-duo cta-duo--lg" data-reveal style="--i:3">
+        <div class="cta-duo cta-duo--lg" data-camp-cta data-reveal style="--i:3">
           <a class="btn btn--lg" href="/book/surf-camp-goa/">Book this camp</a>
           <a class="btn btn--lg btn--outline" href="https://wa.me/919870046288" data-whatsapp="Surf &amp; Apnea Training">WhatsApp us</a>
         </div>
@@ -25,11 +24,21 @@
       <div><dt>You need</dt><dd>Basic swimming</dd></div>
       <div><dt>Price</dt><dd>From ₹90,000 per person</dd></div>
     </dl>
-    <!-- photo band: the coaching first (big), then the water. Stand-ins until DRONA's own Goa shoot. -->
-    <div class="photo-band">
-      <figure class="shot"><img src="/assets/img/home/camp-surf.jpg" alt="A surf coach with a small group of students" fetchpriority="high"></figure>
-      <figure class="shot"><img src="/assets/img/home/sport-surf.jpg" alt="A surfer's feet on the board as the wave breaks" loading="lazy"></figure>
-      <figure class="shot"><img src="/assets/img/home/journal-surf.jpg" alt="A surfer carrying a longboard down to the sea" loading="lazy"></figure>
+    <!-- photo slideshow: drag, swipe or use the arrows. Stand-ins until DRONA's own shoot. -->
+    <div class="slides" data-slides>
+      <div class="slides__track" id="surf-slides" tabindex="0" role="region" aria-label="Camp photos">
+        <figure class="shot slides__item" style="--ar:1600/941"><img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" fetchpriority="high"></figure>
+        <figure class="shot slides__item" style="--ar:1400/931"><img src="/assets/img/camps/surf/surf-varkala-run.jpg" alt="A surfer running into the sea with his board at Varkala, Kerala" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1000/1250"><img src="/assets/img/coaches/appu/appu-whitewater.jpg" alt="Appu in the whitewater after a session" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1000/1777"><img src="/assets/img/camps/surf/surf-puducherry-dawn.jpg" alt="A surfer walking a longboard out at dawn in Puducherry" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:900/1125"><img src="/assets/img/coaches/appu/appu-shaka.jpg" alt="Appu throwing a shaka on the beach with his board" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:1800/1200"><img src="/assets/img/camps/surf/apnea-pool.jpg" alt="A freediver gliding along the bottom of a pool on one breath-hold" loading="lazy"></figure>
+        <figure class="shot slides__item" style="--ar:900/1125"><img src="/assets/img/coaches/appu/appu-board.jpg" alt="Appu walking out of the sea with his board" loading="lazy"></figure>
+      </div>
+      <div class="slides__controls">
+        <div class="rail-progress"><i></i></div>
+        <div class="rail-nav" data-slides-nav="#surf-slides"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -136,8 +145,7 @@
         <tr><td>Apnea 4 · 19 Feb</td><td>Put it together</td><td>An underwater obstacle course and your personal best breath-hold</td></tr>
       </tbody>
     </table>
-    <!-- diver.jpg was a labelled scuba diagram (tank, regulator): wrong sport, text baked in. Needs the real pool shot. -->
-    <figure class="shot"><figcaption class="shot__cap">Apnea in the pool: a pair on one breath-hold, coach beside them</figcaption></figure>
+    <figure class="shot"><img src="/assets/img/camps/surf/apnea-pool.jpg" alt="A freediver in fins gliding along the bottom of a pool on one breath-hold" loading="lazy"><figcaption class="shot__cap">Apnea in the pool: one breath-hold, one length</figcaption></figure>
     </div>
   </section>
 
@@ -167,11 +175,11 @@
       <div class="stay"><div class="stay__head"><h3>Getting around</h3></div><ul role="list" class="stack" style="--stack-gap:var(--space-2)"><li>Pickup from the airport or station on 12 Feb, drop on 21 Feb</li><li>Every surf, pool and evening transfer, in an AC tempo traveller or minivan</li></ul></div>
       <div class="stay"><div class="stay__head"><h3>Your welcome kit</h3></div><ul role="list" class="stack" style="--stack-gap:var(--space-2)"><li>DRONA × peakst8 rashguard</li><li>Beach bag</li><li>Zinc sunscreen</li><li>Camp booklet with the full schedule</li><li>Our Goa evening guide</li></ul></div>
     </div>
-    <!-- surf house photos: shot list until the house is confirmed [house name and photos TBC] -->
+    <!-- surf house photos: Pexels stand-ins (see assets/img/home/CREDITS.md) until the house is confirmed [house name and photos TBC] -->
     <div class="photo-trio">
-      <figure class="shot"><figcaption class="shot__cap">The surf house and pool</figcaption></figure>
-      <figure class="shot"><figcaption class="shot__cap">A room</figcaption></figure>
-      <figure class="shot"><figcaption class="shot__cap">Brunch after the surf</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/camps/surf/stay-house-pool.jpg" alt="A villa with a pool and a big shade tree in North Goa" loading="lazy"><figcaption class="shot__cap">The surf house and pool</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/camps/surf/stay-room.jpg" alt="A bright double room with a balcony looking onto palm trees" loading="lazy"><figcaption class="shot__cap">A room</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/camps/surf/stay-brunch.jpg" alt="Eggs, beans, toast, fruit and fresh juice on a table facing the beach" loading="lazy"><figcaption class="shot__cap">Brunch after the surf</figcaption></figure>
     </div>
     <p class="after-line" data-reveal>Train hard. Earn your evenings.</p>
   </section>
@@ -244,8 +252,10 @@
       <span><b>North Goa</b> · coached by Appu</span>
       <span><b>12 places</b></span>
     </div>
-    <a class="btn" href="/book/surf-camp-goa/">Book this camp</a>
-    <a class="btn btn--outline" href="https://wa.me/919870046288" data-whatsapp="Surf &amp; Apnea Training">WhatsApp us</a>
+    <div class="cta-duo book-card__actions">
+      <a class="btn" href="/book/surf-camp-goa/">Book this camp</a>
+      <a class="btn btn--outline" href="https://wa.me/919870046288" data-whatsapp="Surf &amp; Apnea Training">WhatsApp us</a>
+    </div>
   </div>
   <nav class="rail" data-rail aria-label="On this page">
     <a href="#days">Day by day</a>

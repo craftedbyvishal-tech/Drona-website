@@ -36,3 +36,46 @@ From the DRONA brand deck (client-owned): `../hero-goggles.jpg`, `../coach.jpg`.
 
 **Before launch:** coach cards must show the real coaches; reviews must be real
 campers (handover rule); partner logos must be the official files, used with permission.
+
+## Surf & apnea imagery (Indian surfers only)
+
+Surf images on Home, DRONA Camps and the Goa camp page use Appu's own photos
+(`/assets/img/coaches/appu/`, Venkat Balaji / Appu Surf Academy) and these
+**Pexels** photos (free Pexels Licence, commercial use allowed, no credit required):
+
+| File | Pexels photo | Used for |
+|---|---|---|
+| ../camps/surf/surf-varkala-run.jpg | pexels.com/photo/5400082 (Varkala, Kerala) | Sports grid "Surf", Goa camp photo band |
+| ../camps/surf/surf-puducherry-dawn.jpg | pexels.com/photo/36603839 (Puducherry) | Goa camp photo band |
+| ../camps/surf/apnea-pool.jpg | pexels.com/photo/9880989 (diver's face not visible) | Goa camp apnea section |
+| ../camps/surf/stay-house-pool.jpg | pexels.com/photo/35808145 (villa, Arpora, Goa) | Goa camp "Where you stay" |
+| ../camps/surf/stay-room.jpg | pexels.com/photo/10973940 | Goa camp "Where you stay" |
+| ../camps/surf/stay-brunch.jpg | pexels.com/photo/904089 (beach breakfast) | Goa camp "Where you stay" |
+
+No Pexels freediving photo clearly shows an Indian diver; apnea-pool.jpg is an anonymous stand-in until Varghese sends a real pool session photo.
+
+## About page imagery
+
+All from **Pexels** (free Pexels Licence). Files in `/assets/img/about/`.
+
+| File | Pexels photo | Used for |
+|---|---|---|
+| not-holiday.jpg | pexels.com/photo/16824426 (rock climber) | What we're not |
+| sport-snowboard.jpg | pexels.com/photo/14771034 | Sport strip |
+| sport-kitesurf.jpg | pexels.com/photo/13195887 | Sport strip |
+| sport-paragliding.jpg | pexels.com/photo/29969134 | Sport strip |
+| sport-bouldering.jpg | pexels.com/photo/37541060 | Sport strip |
+| sport-sailing.jpg | pexels.com/photo/29781323 | Sport strip |
+| sport-equestrian.jpg | pexels.com/photo/37936169 | Sport strip |
+
+"What we do" uses the coaches' own photos (Appu, Levan): surf and ski, the sports DRONA runs camps in right now.
+
+## Ski camp slideshow
+
+**Pexels** (free Pexels Licence). Files in `/assets/img/camps/ski/`.
+
+| File | Pexels photo | Used for |
+|---|---|---|
+| ski-instructor.jpg | pexels.com/photo/15324807 (instructor and beginner) | Gudauri camp slideshow |
+| gudauri-slopes.jpg | pexels.com/photo/34705845 (Gudauri, Georgia) | Gudauri camp slideshow |
+| ski-village.jpg | pexels.com/photo/40272427 (snowy chalets) | Gudauri camp slideshow |

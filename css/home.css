@@ -179,7 +179,7 @@ body.menu-open .site-header { top: 0; }
     linear-gradient(0deg, rgb(21 21 21 / 0.92) 0%, rgb(21 21 21 / 0.2) 50%, rgb(21 21 21 / 0) 75%);
 }
 .home-hero__content { --stack-gap: var(--space-6); }
-.home-hero h1 { max-width: 11ch; }
+.home-hero h1 { max-width: 15ch; }
 .home-hero .lead { color: rgb(239 239 239 / 0.86); }
 
 @media (max-width: 700px) {
@@ -198,16 +198,16 @@ body.menu-open .site-header { top: 0; }
 }
 .home-head__text { --stack-gap: var(--space-4); max-width: 46rem; }
 .home-head__text .lead { color: var(--fg-muted); }
-.home-head h2 { max-width: 18ch; }
+.home-head h2 { max-width: 24ch; }
 .home-head__actions { display: flex; align-items: center; gap: var(--space-3); }
 .home-head--split {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--space-6) var(--space-10);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start; /* heading and copy start on the same line: no empty block above the heading */
+  gap: var(--space-6) var(--space-9);
 }
 .home-head--split .home-head__text { max-width: none; }
-.home-head__body { --stack-gap: var(--space-4); justify-self: end; width: 100%; max-width: 46ch; align-items: flex-start; }
+.home-head__body { --stack-gap: var(--space-4); justify-self: start; width: 100%; max-width: 46ch; align-items: flex-start; }
 .home-head__body .lead { color: var(--fg-muted); }
 .home-head__body > .btn { margin-top: var(--space-3); }
 @media (max-width: 900px) {
@@ -387,26 +387,6 @@ body.menu-open .site-header { top: 0; }
 .review-score span { font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg-muted); }
 
 
-/* 10 — GOOD COMPANY (partner lockups) ===================================== */
-.partners { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-6) var(--space-9); }
-.partners__logos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); }
-@media (max-width: 1024px) { .partners { grid-template-columns: 1fr; } }
-@media (max-width: 700px)  { .partners__logos { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .partners__logos > :last-child { grid-column: span 2; } }
-.plogo {
-  display: flex; align-items: center; justify-content: center; gap: var(--space-3);
-  height: 84px; padding-inline: var(--space-4);
-  border: var(--border-thin) solid var(--line);
-  color: var(--fg-muted);
-  transition: color var(--dur-base), border-color var(--dur-base), background-color var(--dur-base);
-}
-.plogo:hover { color: var(--fg); border-color: var(--line-strong); background: var(--surface); }
-.plogo svg { width: 30px; height: 30px; flex-shrink: 0; }
-.plogo__txt { display: grid; line-height: 1; }
-.plogo__big { font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.02em; }
-.plogo__small { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; }
-.plogo--mono .plogo__big { font-family: var(--font-mark); text-transform: none; font-size: 1.4rem; }
-.plogo--boxed .plogo__big { padding: 6px 8px 3px; border: 2px solid currentColor; font-size: 1.2rem; letter-spacing: 0.12em; }
-
 
 /* 11 — JOURNAL ============================================================ */
 .journal-grid { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: var(--grid-gap); }
@@ -448,7 +428,7 @@ body.menu-open .site-header { top: 0; }
 .for-coaches__media { position: relative; aspect-ratio: 5 / 4; overflow: hidden; --chamfer: 28px; }
 .for-coaches__media img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; clip-path: var(--clip-chamfer); }
 
-.final-cta h2 { font-size: var(--text-h1); max-width: 14ch; }
+.final-cta h2 { font-size: var(--text-h1); max-width: 22ch; }
 .final-cta .lead { color: var(--fg-muted); }
 .final-cta__help { font-size: var(--text-sm); color: var(--fg-muted); }
 .final-cta__help a { color: var(--drona-yellow); }
@@ -480,3 +460,7 @@ body.menu-open .site-header { top: 0; }
 .ph { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); width: 100%; height: 100%; padding: var(--space-4); overflow: hidden; isolation: isolate; color: var(--fg-muted); background: repeating-linear-gradient(81deg, transparent 0 26px, var(--line) 26px 27px), var(--surface-2); }
 .ph__kind { align-self: flex-start; padding: 0.4rem 0.55rem 0.2rem; background: var(--bg); font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .ph__desc { font-size: var(--text-xs); color: var(--fg); }
+
+/* Camps and Sports share the same ivory with no rule between them, so their
+   paddings stacked into one oversized gap. Keep only the camps' bottom padding. */
+#camps + #sports { padding-top: 0; }

@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
-<link rel="stylesheet" href="/css/drona.css?v=67b3b6cf">
-<link rel="stylesheet" href="/css/home.css?v=6b373ab1">
-<link rel="stylesheet" href="/css/camps.css?v=0d2ea9fd">
-<link rel="stylesheet" href="/css/pages.css?v=2adf738d">
+<link rel="stylesheet" href="/css/drona.css?v=696bea70">
+<link rel="stylesheet" href="/css/home.css?v=ce7eb5a7">
+<link rel="stylesheet" href="/css/camps.css?v=ac7e8ab4">
+<link rel="stylesheet" href="/css/pages.css?v=16ed2293">
 
 </head>
 <body class="chrome-light">
@@ -77,7 +77,7 @@
 
 <!-- PART: contact/head  (one intro, one WhatsApp button, one form, one line of contact details.
      The floating WhatsApp button stays as on every page.) -->
-<section class="theme-light page-head">
+<section class="theme-light page-head page-head--hero">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Contact</span></nav>
     <div class="page-head__grid">
@@ -99,9 +99,9 @@
     <form class="contact__form contact-form-card" data-contact-form novalidate>
       <h2>Send us a message</h2>
       <div class="form-grid">
-        <div class="field"><label class="field__label" for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your full name" required></div>
+        <div class="field"><label class="field__label" for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" placeholder="Your full name" required minlength="2"></div>
         <div class="field"><label class="field__label" for="c-wa">WhatsApp number</label><input class="input" id="c-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+91" required pattern="^\+?[0-9 ]{8,16}$"><span class="field__hint">Include your country code.</span></div>
-        <div class="field form-grid__full"><label class="field__label" for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required></div>
+        <div class="field form-grid__full"><label class="field__label" for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"></div>
         <div class="field"><label class="field__label" for="c-topic">What's it about?</label><select class="select" id="c-topic" name="topic" required><option value="camp">A camp</option><option value="private">Private coaching</option><option value="sport">A sport I'd like to learn</option><option value="coach">Coaching with DRONA</option><option value="school">School partnerships</option><option value="corporate">Corporate partnerships</option><option value="press">Press and media</option><option value="other">Something else</option></select></div>
         <div class="field"><label class="field__label" for="c-sport">Sport</label><select class="select" id="c-sport" name="sport"><option value="">Pick one</option><option>Surf</option><option>Ski</option><option>Snowboard</option><option>Kitesurf</option><option>Paragliding</option><option>Bouldering</option><option>Sailing</option><option>Equestrian</option><option>Freediving</option><option>Other</option></select></div>
         <!-- [TBC: the doc lists a third experience option, left blank] -->
@@ -190,9 +190,9 @@
 
 
 <script src="/vendor/lenis/lenis.min.js?v=3c768f84"></script>
-<script src="/js/drona.js?v=1c7663d6"></script>
-<script src="/js/home.js?v=d5171ca4"></script>
-<script src="/js/camps.js?v=a51b9c1d"></script>
-<script src="/js/pages.js?v=1f56318b"></script>
+<script src="/js/drona.js?v=1f0a76b1"></script>
+<script src="/js/home.js?v=04608f4d"></script>
+<script src="/js/camps.js?v=f35e90e7"></script>
+<script src="/js/pages.js?v=e82586fb"></script>
 </body>
 </html>
