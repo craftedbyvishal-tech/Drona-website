@@ -51,7 +51,7 @@
   /* ---------- Scroll loop: one rAF for every scroll-linked effect ---------- */
   const scrollFns = [];
   let ticking = false;
-  const onScroll = (fn) => { scrollFns.push(fn); fn(); };
+  const onScroll = (fn) => { scrollFns.push(fn); fn(scrollY); };   // run once now, with the real position
   const runScroll = () => { ticking = false; const y = scrollY; scrollFns.forEach((f) => f(y)); };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(runScroll); } }, { passive: true });
   addEventListener("resize", () => requestAnimationFrame(runScroll));
