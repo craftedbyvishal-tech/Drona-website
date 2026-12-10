@@ -60,95 +60,113 @@ def post_card(p, cls="post"):
 
 
 # ---------------------------------------------------------------------------
+def shot(src, cap, cls="shot", eager=False):
+    """An image slot. With no photo yet it shows the caption: the shot list."""
+    lazy = "" if eager else ' loading="lazy"'
+    img = f'<img src="{src}" alt="{cap}"{lazy}>' if src else ""
+    return f'<figure class="{cls}">{img}<figcaption class="shot__cap">{cap}</figcaption></figure>'
+
+
+def coach_card(c, h="h3"):
+    """One card everywhere (Home, Coaches, profiles): photo, sport, name, one line."""
+    return f'''<a class="coach" href="/coaches/{c["slug"]}/" data-sport="{c["sport"].lower()}">
+        {shot(c.get("card_photo") or c["photo"], c["name"])}
+        <span class="coach__sport">{c["sport"]}</span>
+        <{h} class="coach__name">{c["name"]}</{h}>
+        <span class="coach__line">{c["line"]}</span>
+        <span class="coach__more">See profile</span>
+      </a>'''
+
+
+def camp_row(slug):
+    """A DRONA Camp as one row: what it is, when, who for, from what price."""
+    c = CAMPS[slug]
+    return f'''<article class="camp-row">
+          {shot(c["img"], c["img_alt"])}
+          <div class="stack camp-row__body">
+            <span class="camp-row__kicker">{c["kicker"]}</span>
+            <h3><a href="/camps/{slug}/">{c["title"]}</a></h3>
+            <p class="camp-row__meta">{c["meta"]}</p>
+            <div class="camp-row__foot">
+              <span class="price-from">From<b>{c["from"]}</b></span>
+              <a class="btn btn--sm" href="/camps/{slug}/">See the camp</a>
+            </div>
+          </div>
+        </article>'''
+
+
 def coach_profile(c):
     others = [o for o in COACHES if o["slug"] != c["slug"]]
-    bullets = "".join(f"<li>{b}</li>" for b in c["bullets"])
-    work = "".join(f"<li>{w}</li>" for w in c["work"])
-    record = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in c["record"])
+    stats = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for v, k in c["stats"])
     story = "".join(f"<p>{p}</p>" for p in c["story"])
-    camps = "".join(camp_card(s, i) for i, s in enumerate(c["camps"]))
-    camps += "".join(crc_card(CRC_BY[s], i) for i, s in enumerate(c["crc"]))
-    if not camps:
-        camps = f'''<div class="empty profile-empty"><p>{c["first"]} isn't on a camp this season. Private coaching is the way in.</p></div>'''
-    roster = "".join(f'''<a class="mini-coach" href="/coaches/{o["slug"]}/"><img src="{o["img"]}" alt="" loading="lazy"><span><small>{o["sport"]}</small>{o["name"]}</span></a>''' for o in others)
-    body = f'''<!-- PART: coach/hero  (template: every coach profile uses this layout. Profiles only: no booking or messaging the coach directly.) -->
-<section class="profile-hero theme-dark" data-sticky-trigger>
-  <div class="container profile-hero__grid">
-    <div class="stack profile-hero__text">
-      {crumbs(("Home", "/"), ("Coaches", "/coaches/"), (c["first"], ""))}
-      <div class="profile-hero__sport" data-reveal><span>{c["sport"]} coach</span></div>
-      <h1 data-split>{c["name"]}</h1>
-      <p class="lead" data-reveal style="--i:3">{c["hero"]}</p>
-      <ul class="profile-hero__facts" role="list" data-reveal style="--i:4">{bullets}</ul>
-      <div class="cta-duo cta-duo--lg" data-reveal style="--i:5">
-        <a class="btn btn--lg" href="#train">Train with {c["first"]}</a>
-        <a class="btn btn--lg btn--outline" href="#" data-whatsapp="coaching with {c["first"]}">WhatsApp us</a>
+    photos = "".join(shot(src, cap) for src, cap in c["photos"])
+    camps = "".join(camp_row(s) for s in c["camps"])
+    roster = "".join(coach_card(o) for o in others)
+    first = c["first"]
+    body = f'''<!-- PART: coach/hero  (template for every coach profile. Profiles only: no booking or
+     messaging the coach directly. "Train with" scrolls to the camps below.) -->
+<section class="theme-light pf-hero">
+  <div class="container">
+    {crumbs(("Home", "/"), ("Coaches", "/coaches/"), (first, ""))}
+    <div class="pf-hero__grid">
+      <div class="stack pf-hero__text">
+        <h1 class="pf-hero__name" data-split>{c["name"]}</h1>
+        <span class="pf-hero__role" data-reveal style="--i:2">{c["badge"]}</span>
+        <p class="pf-hero__line" data-reveal style="--i:3">{c["hero"]}</p>
+        <a class="btn btn--lg" href="#train" data-reveal style="--i:4">Train with {first}</a>
       </div>
+      {shot(c["photo"], c["photo_cap"], "shot pf-hero__photo", eager=True)}
     </div>
-    <div class="profile-hero__photo" data-reveal="slant"><img src="{c["img"]}" alt="{c["img_alt"]}" fetchpriority="high"></div>
+    <dl class="pf-stats" style="--n:{len(c["stats"])}" data-stagger>{stats}</dl>
+    <p class="pf-quals">{c["quals"]}</p>
   </div>
 </section>
 
-<!-- PART: coach/words  (SAMPLE quote: replace with the coach's own words) -->
-<section class="section theme-light">
-  <div class="container container--narrow">
-    <figure class="quote profile-quote" data-reveal>
-      <blockquote class="quote__text">“{c["quote"]}”</blockquote>
-      <figcaption class="quote__cite">{c["name"]}</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- PART: coach/story + work -->
-<section class="section theme-light section--ruled">
-  <div class="container profile-cols">
-    <div class="stack" style="--stack-gap:var(--space-5)">
-      <span class="eyebrow eyebrow--accent" data-reveal>The story</span>
-      <h2 data-split>{c["story_h"]}</h2>
+<!-- PART: coach/story  (a short quote from the coach can sit here once they give one in
+     their own words. Never write one for them.) -->
+<section class="section theme-yellow pf-story">
+  <div class="container">
+    <div class="pf-story__grid">
+      <div class="stack" style="--stack-gap:var(--space-4)">
+        <span class="eyebrow" data-reveal>{c.get("story_label", "His story")}</span>
+        <h2 data-split>{c["story_h"]}</h2>
+      </div>
       <div class="stack prose" data-reveal style="--i:2">{story}</div>
     </div>
-    <div class="profile-work" data-reveal>
-      <span class="eyebrow">What you'll work on with {c["first"]}</span>
-      <h3>{c["work_h"]}</h3>
-      <ul role="list">{work}</ul>
-      <p>{c["work_note"]}</p>
+    <div class="pf-photos" data-stagger>{photos}</div>
+  </div>
+</section>
+
+<!-- PART: coach/train  (DYNAMIC: the DRONA Camps this coach is on; each hides when it ends.
+     Nothing on: show only the personalised curriculum.) -->
+<section class="section theme-plum pf-train" id="train">
+  <div class="container">
+    <div class="stack" style="--stack-gap:var(--space-4);margin-bottom:var(--space-8)">
+      <span class="eyebrow eyebrow--accent" data-reveal>Train with {first}</span>
+      <h2 data-split>On the calendar.</h2>
+    </div>
+    <div class="pf-train__grid">
+      <div class="pf-train__camps">{camps}</div>
+      <div class="stack alt-route" data-reveal>
+        <span class="alt-route__label">Personalised residential curriculum</span>
+        <h3>Prefer training built around you?</h3>
+        <p>Get in touch and we'll plan one with {first}.</p>
+        <a class="btn btn--outline" href="/contact/?topic=private#message">Ask about a personalised curriculum</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- PART: coach/record -->
-<section class="section theme-dark">
-  <div class="container">
-    <div class="home-head"><div class="stack home-head__text"><span class="eyebrow eyebrow--accent" data-reveal>The record</span><h2 data-split>The facts, without the fuss.</h2></div></div>
-    <dl class="record" data-stagger>{record}</dl>
-  </div>
-</section>
-
-<!-- PART: coach/train  (DYNAMIC: the camps this coach is on; each hides when it ends) -->
-<section class="section theme-plum" id="train">
-  <div class="container">
-    <div class="home-head"><div class="stack home-head__text"><span class="eyebrow eyebrow--accent" data-reveal>Train with {c["first"]}</span><h2 data-split>Where to find {c["first"]} this season.</h2></div></div>
-    <div class="profile-camps" data-stagger>{camps}</div>
-    <div class="private-line" data-reveal>
-      <div><b>Private coaching with {c["first"]}</b><p>Want one-to-one time? Ask us and we'll check the diary.</p></div>
-      <a class="btn" href="/contact/?topic=private#message">Ask about private coaching</a>
-    </div>
-  </div>
-</section>
-
-<!-- PART: coach/questions -->
+<!-- PART: coach/others -->
 <section class="section theme-light">
   <div class="container">
-    <div class="home-head">
-      <div class="stack home-head__text"><span class="eyebrow eyebrow--accent" data-reveal>Questions?</span><h2 data-split>Questions before you train with {c["first"]}?</h2>
-      <p class="lead" data-reveal style="--i:2">WhatsApp us. The DRONA team answers, and we'll ask {c["first"]} anything we can't.</p></div>
-      <a class="btn" href="#" data-whatsapp="coaching with {c["first"]}" data-reveal style="--i:3">WhatsApp us</a>
+    <div class="pf-others">
+      <div class="stack pf-others__head"><h2>Meet the other coaches</h2><a class="link-arrow" href="/coaches/">All coaches {ARROW}</a></div>
+      <div class="coach-grid pf-others__grid" data-stagger>{roster}</div>
     </div>
-    <span class="eyebrow" style="display:block;margin-bottom:var(--space-4)">Meet the other coaches</span>
-    <div class="mini-roster">{roster}</div>
   </div>
 </section>'''
-    return f"/coaches/{c['slug']}/", {"title": f"{c['name']}, {c['sport'].lower()} coach | DRONA", "desc": c["hero"], "bar": "default"}, body
+    return f"/coaches/{c['slug']}/", {"title": c["seo_title"], "desc": c["desc"], "bar": "default", "chrome": "light"}, body
 
 
 # ---------------------------------------------------------------------------
@@ -400,7 +418,7 @@ def pages():
     out = pages_gen2.pages()
     out += [coach_profile(c) for c in COACHES]
     out += [journal_post(p) for p in POSTS]
-    out += [crc_page(c) for c in CRC]
+    # coach-run camps: switched off until the first real one is live (About has the line)
     out += [legal_page(k) for k in LEGAL]
     for slug in CAMPS:
         out += book_page(slug)

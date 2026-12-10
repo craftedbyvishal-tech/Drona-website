@@ -108,7 +108,6 @@
         if (bad && ok) { el.focus(); ok = false; }
       });
       if (!ok) { toast("A few things need fixing. They're marked in red.", { type: "error", title: "Almost" }); return; }
-      $("[data-contact-name]", contact).textContent = $("#c-name", contact).value.trim().split(" ")[0] || "friend";
       contact.classList.add("is-sent");
       $("[data-contact-done]", contact).hidden = false;
     });

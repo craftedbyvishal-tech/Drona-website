@@ -200,6 +200,20 @@ body.menu-open .site-header { top: 0; }
 .home-head__text .lead { color: var(--fg-muted); }
 .home-head h2 { max-width: 18ch; }
 .home-head__actions { display: flex; align-items: center; gap: var(--space-3); }
+.home-head--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-6) var(--space-10);
+}
+.home-head--split .home-head__text { max-width: none; }
+.home-head__body { --stack-gap: var(--space-4); justify-self: end; width: 100%; max-width: 46ch; align-items: flex-start; }
+.home-head__body .lead { color: var(--fg-muted); }
+.home-head__body > .btn { margin-top: var(--space-3); }
+@media (max-width: 900px) {
+  .home-head--split { grid-template-columns: 1fr; }
+  .home-head__body { justify-self: start; max-width: 60ch; }
+}
 .rail-nav { display: flex; gap: var(--space-2); }
 .rail-nav .btn--icon[disabled] { opacity: 0.3; filter: none; }
 
@@ -236,7 +250,7 @@ body.menu-open .site-header { top: 0; }
    Feedback round 3: "we're going to have so many camps" — the big feature
    cards became a 3-up grid of compact cards. Still FILLED (DRONA Camps are
    filled; coach-run camps are outlined). */
-.camp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: var(--grid-gap); }
+.camp-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: var(--grid-gap); }
 .camp {
   position: relative;
   display: flex;
@@ -345,8 +359,7 @@ body.menu-open .site-header { top: 0; }
   transition: transform var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 120ms + 300ms);
 }
 .deal.is-in::after, html:not(.js) .deal::after { transform: skewX(var(--slant)) scaleX(1); }
-.deal__num { font-family: var(--font-mark); font-size: clamp(3.5rem, 2.4rem + 4vw, 6.5rem); line-height: 0.85; color: transparent; -webkit-text-stroke: 1.5px var(--drona-yellow); transition: color var(--dur-slow) var(--ease-out); }
-.deal:hover .deal__num { color: var(--drona-yellow); }
+.deal__num { font-family: var(--font-mark); font-size: clamp(3.5rem, 2.4rem + 4vw, 6.5rem); line-height: 0.85; color: var(--drona-yellow); }
 .deal__title { font-size: var(--text-h3); }
 .deal p { font-size: var(--text-sm); color: var(--fg-muted); max-width: 34ch; }
 .home-deal { overflow: hidden; isolation: isolate; }
@@ -376,9 +389,9 @@ body.menu-open .site-header { top: 0; }
 
 /* 10 — GOOD COMPANY (partner lockups) ===================================== */
 .partners { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-6) var(--space-9); }
-.partners__logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
+.partners__logos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); }
 @media (max-width: 1024px) { .partners { grid-template-columns: 1fr; } }
-@media (max-width: 700px)  { .partners__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .partners__logos > :last-child { grid-column: span 2; } }
+@media (max-width: 700px)  { .partners__logos { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } .partners__logos > :last-child { grid-column: span 2; } }
 .plogo {
   display: flex; align-items: center; justify-content: center; gap: var(--space-3);
   height: 84px; padding-inline: var(--space-4);
@@ -449,7 +462,7 @@ body.menu-open .site-header { top: 0; }
 .signup__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
 .signup__row .field { flex: 1 1 280px; }
 .signup__row .btn { min-height: 52px; }
-.footer-cols { display: grid; grid-template-columns: 2.2fr repeat(5, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+.footer-cols { display: grid; grid-template-columns: 2.2fr repeat(3, minmax(0, 1fr)) 1.5fr; gap: var(--space-8) var(--space-6); }
 @media (max-width: 1100px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-cols > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 560px)  { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .footer-about { --stack-gap: var(--space-4); max-width: 36ch; }

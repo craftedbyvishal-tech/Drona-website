@@ -150,4 +150,5 @@ def gallery():
 
 
 def pages():
-    return [crc_index(), journal_index(), gallery()]
+    # crc_index() is switched off until the first coach-run camp is live
+    return [journal_index(), gallery()]

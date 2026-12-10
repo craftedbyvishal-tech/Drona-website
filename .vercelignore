@@ -12,3 +12,6 @@ Brand icons
 # Build sources (the generated HTML is what gets served)
 _src
 SAMPLE-CONTENT.md
+
+# Full-size photo originals (web versions sit beside them)
+assets/img/coaches/*/originals

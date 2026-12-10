@@ -2,15 +2,15 @@
 from the wireframe; all section text is SAMPLE drafting so the template can be
 tested. A lawyer's wording replaces every word before launch."""
 
-CO = "Drona Sports Coaching Pvt. Ltd."
-EMAIL = "privacy@drona.example"
+CO = "DRONA"
+EMAIL = "findyourdrona@gmail.com"
 
 LEGAL = {
 "privacy": {
  "short": "Privacy", "title": "Privacy policy",
  "intro": "The short version: we collect what we need to run your camp and keep you safe, we don't sell it, and you can ask us to delete it.",
  "sections": [
-  ("Who we are", f"<p>DRONA is run by {CO}, registered at 2nd Floor, 14 Hauz Khas Village, New Delhi 110016, India (\"DRONA\", \"we\", \"us\"). For anything about your data, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.</p>"),
+  ("Who we are", f"<p>DRONA (\"we\", \"us\") is based in Mumbai, India. For anything about your data, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.</p>"),
   ("What we collect", "<ul><li><b>When you enquire:</b> name, phone or WhatsApp number, email, the sport and camp you're interested in, and anything you tell us.</li><li><b>When you book:</b> full name, date of birth, nationality, passport details where a camp needs them for travel or hotels, emergency contact, dietary needs, and payment confirmation. We never see or store your full card details; our payment provider, Razorpay, handles them.</li><li><b>Health and fitness:</b> medical conditions, injuries, swimming ability and fitness level, only so coaches can keep you safe. You choose what to share; some camps can't take you without it.</li><li><b>At camp:</b> photos and video of you training, used for your video analysis.</li><li><b>On the website:</b> device, browser, pages visited and cookies (see section 8).</li></ul>"),
   ("Why we use it", "<ul><li>To answer your enquiry and book your place.</li><li>To plan your camp: coaching groups, rooms, transport, food.</li><li>To keep you safe on and off the water or snow.</li><li>To send you your video analysis and camp content.</li><li>To tell you about new camps, only if you've asked us to.</li></ul>"),
   ("Our legal basis", "<p>We process your data with your consent, to perform our contract with you, and to meet our legal obligations, in line with India's Digital Personal Data Protection Act, 2023. You can withdraw consent at any time.</p>"),

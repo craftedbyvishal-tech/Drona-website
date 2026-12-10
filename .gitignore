@@ -13,3 +13,9 @@ Thumbs.db
 node_modules/
 
 __pycache__/
+
+# Taste-skill checker output and its Chrome profile
+.taste-skill/
+
+# Full-size photo originals (the site uses the web versions beside them)
+assets/img/coaches/*/originals/

@@ -22,6 +22,8 @@ Page settings
   title, desc      <title> and meta description
   head             extra markup for <head> (preloads, JSON-LD)
   noindex          true -> robots noindex (checkout, legal drafts, 404)
+  chrome           "light" -> dark header text over a light page head
+                   (interior pages open on ivory, not on a photo)
   bar              mobile sticky bar: "default" (Find a coach / Explore camps),
                    "listing", "book" (needs book, book_label, price), "none"
   out              override the output file (e.g. "404.html")
@@ -39,7 +41,7 @@ def read(p): return (SRC / p).read_text(encoding="utf-8")
 
 TOP, FOOTER, WA = read("partials/top.html"), read("partials/footer.html"), read("partials/wa.html")
 
-NAV_SECTIONS = ["/coaches/", "/camps/", "/coach-run-camps/", "/about/", "/contact/"]
+NAV_SECTIONS = ["/coaches/", "/camps/", "/about/", "/journal/", "/contact/"]
 
 def nav_for(route):
     top = TOP
@@ -96,7 +98,7 @@ def page(route, meta, body):
 <link rel="stylesheet" href="/css/pages.css">
 {meta.get("head", "")}
 </head>
-<body>
+<body{' class="chrome-light"' if meta.get("chrome") == "light" else ""}>
 {nav_for(route)}<main id="main">
 
 {body.strip()}
@@ -147,9 +149,16 @@ def fragments():
         route = "/" + "/".join(parts) + ("/" if parts else "")
         yield route, meta, body
 
+def expand(body):
+    """Shared blocks inside one-off pages, built from _src/data.py:
+       {{coach_cards}}  every published coach, one card each (same card on Home, Coaches, profiles)"""
+    import gen
+    from data import COACHES
+    return body.replace("{{coach_cards}}", "\n      ".join(gen.coach_card(c) for c in COACHES))
+
 if __name__ == "__main__":
     import gen
-    written = [page(r, m, b) for r, m, b in fragments()]
+    written = [page(r, m, expand(b)) for r, m, b in fragments()]
     written += [page(r, m, b) for r, m, b in gen.pages()]
     print(f"built {len(written)} pages")
     for w in written:

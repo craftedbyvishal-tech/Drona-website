@@ -14,9 +14,9 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- WhatsApp ----------
-     [TBC: WhatsApp number] — international format, digits only, e.g. "9198XXXXXXXX".
+     DRONA's WhatsApp (confirmed 9 Dec 2026), international format, digits only.
      data-whatsapp="Sport" pre-fills the message with that sport. */
-  const WHATSAPP_NUMBER = "";
+  const WHATSAPP_NUMBER = "919870046288";
   $$("[data-whatsapp]").forEach((a) => {
     const sport = a.dataset.whatsapp;
     const text = sport ? `Hi DRONA, I'd like to ask about ${sport}.` : "";

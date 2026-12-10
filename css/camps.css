@@ -114,7 +114,7 @@
 .facts dd { margin: 0; font-family: var(--font-display); font-size: var(--text-h5); line-height: 1.1; text-transform: uppercase; }
 
 .camp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-10); align-items: start; }
-@media (max-width: 1100px) { .camp-layout { grid-template-columns: 1fr; } .camp-aside { display: none; } }
+@media (max-width: 1100px) { .camp-layout { grid-template-columns: minmax(0, 1fr); } .camp-aside { display: none; } }
 .camp-main > section { padding-block: var(--space-9); border-top: var(--border-thin) solid var(--line); scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 .camp-main > section:first-child { border-top: 0; padding-top: var(--space-8); }
 .camp-main h2 { font-size: var(--text-h2); max-width: 20ch; }

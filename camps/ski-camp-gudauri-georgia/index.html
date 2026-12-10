@@ -13,12 +13,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
 <link rel="stylesheet" href="/css/drona.css?v=67b3b6cf">
-<link rel="stylesheet" href="/css/home.css?v=e4d63ac1">
-<link rel="stylesheet" href="/css/camps.css?v=16186382">
-<link rel="stylesheet" href="/css/pages.css?v=f1a68396">
+<link rel="stylesheet" href="/css/home.css?v=6b373ab1">
+<link rel="stylesheet" href="/css/camps.css?v=0d2ea9fd">
+<link rel="stylesheet" href="/css/pages.css?v=2adf738d">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/"},{"@type":"ListItem","position":2,"name":"DRONA Camps","item":"/camps/"},{"@type":"ListItem","position":3,"name":"Ski camp, Gudauri","item":"/camps/ski-camp-gudauri-georgia/"}]},{"@type":"Event","name":"Ski camp, Gudauri","startDate":"2027-02-08","endDate":"2027-02-19","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Gudauri","address":{"@type":"PostalAddress","addressCountry":"GE"}},"organizer":{"@type":"Organization","name":"DRONA"}}]}</script>
 </head>
-<body>
+<body class="chrome-light">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="preloader" aria-hidden="true"><span class="logo logo--mark"></span></div>
@@ -41,8 +41,8 @@
     <nav class="nav" data-nav aria-label="Main">
       <a class="nav__link" href="/coaches/">Coaches</a>
       <a class="nav__link" href="/camps/" aria-current="page">DRONA Camps</a>
-      <a class="nav__link" href="/coach-run-camps/">Coach-run Camps</a>
       <a class="nav__link" href="/about/">About</a>
+      <a class="nav__link" href="/journal/">Journal</a>
       <a class="nav__link" href="/contact/">Contact</a>
       <span class="nav__indicator" aria-hidden="true"></span>
     </nav>
@@ -61,8 +61,8 @@
     <ul class="menu__list" role="list">
       <li><a class="menu__link" href="/coaches/"><small>01</small>Coaches</a></li>
       <li><a class="menu__link" href="/camps/"><small>02</small>DRONA Camps</a></li>
-      <li><a class="menu__link" href="/coach-run-camps/"><small>03</small>Coach-run Camps</a></li>
-      <li><a class="menu__link" href="/about/"><small>04</small>About</a></li>
+      <li><a class="menu__link" href="/about/"><small>03</small>About</a></li>
+      <li><a class="menu__link" href="/journal/"><small>04</small>Journal</a></li>
       <li><a class="menu__link" href="/contact/"><small>05</small>Contact</a></li>
     </ul>
     <div class="menu__ctas cta-duo">
@@ -75,49 +75,39 @@
 
 <main id="main">
 
-<!-- PART: camp/hero  (Gudauri). Page order (handover): hero, key facts, the idea, who it's for, the 12 days at a glance,
-     day by day, a training day, the method, coaches, pick your base, included, after hours, FAQ, close.
-     SAMPLE: exact dates (8–19 Feb 2027), prices, days 2–12 copy and FAQ answers 2–8. -->
-<section class="page-hero page-hero--camp theme-dark" data-sticky-trigger>
-  <div class="page-hero__media" data-speed="0.1"><img src="/assets/img/home/camp-ski.jpg" alt="" fetchpriority="high"></div>
-  <div class="container stack page-hero__content">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><a href="/camps/">DRONA Camps</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Ski camp, Gudauri</span></nav>
-    <div class="page-hero__tags" data-reveal style="--i:1">
-      <span class="tag tag--yellow"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
-      <span class="tag">Ski</span>
-      <span class="tag">With Project Caucasus</span>
-      <span class="tag">Complete beginners</span>
-    </div>
-    <h1 data-split>Ski camp in Georgia. <span class="text-yellow">From first turns to parallel.</span></h1>
-    <p class="lead" data-reveal style="--i:5">Eight training days in Gudauri with BASI-certified coaches, one coach for every four skiers, and video every day. Never skied? Good. That's who it's for.</p>
-    <div class="cta-duo cta-duo--lg" data-reveal style="--i:6">
-      <a class="btn btn--lg" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
-      <a class="btn btn--lg btn--outline" href="#" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
-    </div>
-  </div>
-</section>
-
-<div class="gallery-strip" aria-label="Camp photos">
-  <figure><img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy"></figure>
-  <figure><img src="/assets/img/home/coach-levan.jpg" alt="Levan on the slope with his poles" loading="lazy"></figure>
-  <figure><img src="/assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy"></figure>
-  <figure><img src="/assets/img/home/coach-mariam.jpg" alt="Mariam on a snowy slope" loading="lazy"></figure>
-  <figure><img src="/assets/img/home/journal-gulmarg.jpg" alt="Gondola above the ski area" loading="lazy"></figure>
-  <figure><img src="/assets/img/home/coach-toma.jpg" alt="Toma on a ridge" loading="lazy"></figure>
-</div>
-
-<section class="section section--sm theme-light" style="padding-bottom:0">
+<!-- PART: camp/head  (same template as the surf camp. SAMPLE: exact dates (8–19 Feb 2027), prices,
+     days 2–12 copy and FAQ answers 2–8.) -->
+<section class="theme-light page-head camp-head">
   <div class="container">
-    <dl class="facts">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><a href="/camps/">DRONA Camps</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Intensive Ski Camp</span></nav>
+    <div class="page-head__grid">
+      <div class="stack page-head__title">
+        <span class="camp-spec__kicker" data-reveal>Gudauri, Georgia · With Project Caucasus · Complete beginners</span>
+        <h1 data-split>Intensive Ski Camp.</h1>
+      </div>
+      <div class="stack page-head__aside">
+        <p class="lead" data-reveal style="--i:2">Eight training days in Gudauri with BASI-certified coaches, one coach for every four skiers, and video every day. Never skied? Good. That's who it's for.</p>
+        <div class="cta-duo cta-duo--lg" data-reveal style="--i:3">
+          <a class="btn btn--lg" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
+          <a class="btn btn--lg btn--outline" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+    <dl class="facts camp-head__facts">
       <div><dt>When</dt><dd>Mon 8 – Fri 19 Feb 2027</dd></div>
       <div><dt>Length</dt><dd>12 days, 11 nights</dd></div>
-      <div><dt>Ratio</dt><dd>1 coach : 4 skiers</dd></div>
-      <div><dt>Training</dt><dd>8 days, two blocks of four</dd></div>
-      <div><dt>On snow</dt><dd>10:30–1:00 and 2:00–4:30</dd></div>
       <div><dt>Where</dt><dd>Gudauri, Georgia</dd></div>
-      <div><dt>Age</dt><dd>18+</dd></div>
-      <div><dt>From</dt><dd>₹ 1,24,000</dd></div>
+      <div><dt>Level</dt><dd>Complete beginners</dd></div>
+      <div><dt>Group</dt><dd>1 coach : 4 skiers</dd></div>
+      <div><dt>You need</dt><dd>To be 18+</dd></div>
+      <div><dt>Price</dt><dd>From ₹ 1,24,000 per person</dd></div>
     </dl>
+    <!-- photo band: the coaching first (big), then the mountain. Stand-ins until DRONA's own Gudauri shoot. -->
+    <div class="photo-band">
+      <figure class="shot"><img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" fetchpriority="high"></figure>
+      <figure class="shot"><img src="/assets/img/coaches/levan/levan-skiing-tall.jpg" alt="Levan Eristavi carving through fresh snow" loading="lazy"></figure>
+      <figure class="shot"><img src="/assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
@@ -125,6 +115,7 @@
 <div class="container camp-layout">
 <div class="camp-main">
 
+  <!-- PART: camp/idea -->
   <section id="idea">
     <div class="stack block-head">
       <span class="eyebrow eyebrow--accent" data-reveal>The idea</span>
@@ -137,6 +128,7 @@
     </div>
   </section>
 
+  <!-- PART: camp/who -->
   <section id="who">
     <div class="stack block-head">
       <span class="eyebrow eyebrow--accent" data-reveal>Who it's for</span>
@@ -162,10 +154,12 @@
     </div>
   </section>
 
-  <section id="glance">
+  <!-- PART: camp/days  (the 12-day overview sits on top of the day by day) -->
+  <section id="days">
     <div class="stack block-head">
-      <span class="eyebrow eyebrow--accent" data-reveal>The 12 days at a glance</span>
-      <h2 data-split>Two blocks. One plan.</h2>
+      <span class="eyebrow eyebrow--accent" data-reveal>The 12 days, day by day</span>
+      <h2 data-split>What happens, and when.</h2>
+      <p class="lead" data-reveal style="--i:2">Every training day runs the same clock. What changes is what you're working on.</p>
     </div>
     <div class="glance-legend" aria-hidden="true">
       <span><i class="k-travel"></i>Travel</span><span><i class="k-surf"></i>Training block 1</span><span><i class="k-double"></i>Free weekend</span><span><i class="k-comp"></i>Training block 2</span>
@@ -187,15 +181,7 @@
         <tr class="k-travel"><td><a href="#day-12">12</a></td><td>Fri 19 Feb</td><td>Home: transfer to Tbilisi</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <section id="days">
-    <div class="stack block-head">
-      <span class="eyebrow eyebrow--accent" data-reveal>Day by day</span>
-      <h2 data-split>What happens, and when.</h2>
-      <p class="lead" data-reveal style="--i:2">Every training day runs the same clock. What changes is what you're working on.</p>
-    </div>
-    <div class="accordion days" data-accordion>
+    <div class="accordion days" data-accordion style="margin-top:var(--space-8)">
       <details class="accordion__item" id="day-1" open>
         <summary class="accordion__summary"><span><small>Day 1 · Mon 8 Feb</small>Arrive</span><span class="accordion__icon" aria-hidden="true"></span></summary>
         <div class="accordion__content"><div><table class="day-table"><tbody>
@@ -264,6 +250,7 @@
     <p class="note-small">The plan works towards confident parallel skiing. How far each skier gets depends on them, their legs and the snow.</p>
   </section>
 
+  <!-- PART: camp/training-day  (sport-specific block; on the surf camp this slot is apnea) -->
   <section id="session">
     <div class="stack block-head">
       <span class="eyebrow eyebrow--accent" data-reveal>A training day</span>
@@ -279,37 +266,34 @@
     <p class="session-after">Evenings are yours. Padel, bowling, the spa, or straight to bed.</p>
   </section>
 
+  <!-- PART: camp/method -->
   <section id="method">
-    <div class="apnea">
-      <div class="stack" style="--stack-gap:var(--space-5)">
-        <span class="eyebrow eyebrow--accent" data-reveal>The method</span>
-        <h2 data-split>The BASI way.</h2>
-        <p data-reveal style="--i:2">Project Caucasus is a partner of BASI, the British Association of Snowsport Instructors, one of the world's leading ski teacher training bodies. So every session follows the BASI teaching system: a clear, step-by-step method built on strong fundamentals. Nothing gets skipped. Nothing gets rushed.</p>
-        <a class="link-arrow" href="/journal/what-basi-certification-means/" data-reveal style="--i:3">What BASI certification means <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="apnea__media" data-reveal="slant"><img src="/assets/img/home/sport-ski.jpg" alt="A skier mid-turn" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section id="coaches">
-    <div class="home-head" style="margin-bottom:var(--space-7)">
-      <div class="stack home-head__text">
-        <span class="eyebrow eyebrow--accent" data-reveal>Your coaches</span>
-        <h2 data-split>BASI coaches from Project Caucasus.</h2>
-        <p class="lead" data-reveal style="--i:2">Project Caucasus is a ski school from Tbilisi working in Georgia and Japan. Its coaches have trained and competed in the Alps, North America and Japan. Camp coaches hold BASI Level 2.</p>
-      </div>
-      <a class="btn btn--outline" href="/coaches/" data-reveal style="--i:3">Meet all the coaches</a>
-    </div>
-    <div class="crew crew--three" data-stagger>
-      <div class="crew__card"><div class="crew__photo"><img src="/assets/img/home/coach-levan.jpg" alt="Levan Eristavi" loading="lazy"></div><span class="crew__role">Ski · Co-founder, Project Caucasus</span><span class="crew__name">Levan Eristavi</span><p>BASI Level 4, the top of the ladder. Coached a national championship team.</p><a href="/coaches/levan/">See his profile →</a></div>
-      <div class="crew__card"><div class="crew__photo"><img src="/assets/img/home/coach-mariam.jpg" alt="Mariam Tatrishvili" loading="lazy"></div><span class="crew__role">Ski</span><span class="crew__name">Mariam Tatrishvili</span><p>Full seasons in Japan and South Korea. Teaches every level.</p><a href="/coaches/mariam/">See her profile →</a></div>
-      <div class="crew__card"><div class="crew__photo"><img src="/assets/img/home/coach-toma.jpg" alt="Toma Imedashvili" loading="lazy"></div><span class="crew__role">Ski</span><span class="crew__name">Toma Imedashvili</span><p>Raced the Georgian nationals. Now chasing the Freeride World Tour.</p><a href="/coaches/toma/">See his profile →</a></div>
-    </div>
-  </section>
-
-  <section id="price">
     <div class="stack block-head">
-      <span class="eyebrow eyebrow--accent" data-reveal>Pick your base</span>
+      <span class="eyebrow eyebrow--accent" data-reveal>The method</span>
+      <h2 data-split>The BASI way.</h2>
+      <p class="lead" data-reveal style="--i:2">Project Caucasus is a partner of BASI, the British Association of Snowsport Instructors, one of the world's leading ski teacher training bodies. So every session follows the BASI teaching system: a clear, step-by-step method built on strong fundamentals. Nothing gets skipped. Nothing gets rushed.</p>
+      <a class="link-arrow" href="/journal/what-basi-certification-means/" data-reveal style="--i:3">What BASI certification means <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- PART: camp/coaches  (Mariam and Toma coach this camp: confirmed 10 Dec 2026. No profile pages, so no links.) -->
+  <section id="coaches">
+    <div class="stack block-head">
+      <span class="eyebrow eyebrow--accent" data-reveal>Your coaches</span>
+      <h2 data-split>BASI coaches from Project Caucasus.</h2>
+      <p class="lead" data-reveal style="--i:2">Project Caucasus is a ski school from Tbilisi working in Georgia and Japan. Its coaches have trained and competed in the Alps, North America and Japan. Camp coaches hold BASI Level 2.</p>
+    </div>
+    <dl class="crew-list">
+      <div><dt><a href="/coaches/levan/">Levan Eristavi</a><small>Co-founder, Project Caucasus</small></dt><dd>BASI Level 4, the top of the ladder. Coached a national championship team.</dd></div>
+      <div><dt>Mariam Tatrishvili<small>Ski coach</small></dt><dd>Full seasons in Japan and South Korea. Teaches every level.</dd></div>
+      <div><dt>Toma Imedashvili<small>Ski coach</small></dt><dd>Raced the Georgian nationals. Now chasing the Freeride World Tour.</dd></div>
+    </dl>
+  </section>
+
+  <!-- PART: camp/stay  (two hotels, same coaching) -->
+  <section id="stay">
+    <div class="stack block-head">
+      <span class="eyebrow eyebrow--accent" data-reveal>Pick your base: where you stay</span>
       <h2 data-split>Same coaching. Two places to sleep.</h2>
       <p class="lead" data-reveal style="--i:2">Both get identical coaching, lift pass, ski hire and transfers. The difference is the hotel.</p>
     </div>
@@ -336,9 +320,10 @@
         </div>
       </div>
     </div>
-    <p class="refunds">Prices per person in INR, including GST. Refunds and cancellations: see our <a href="/refunds/">refunds and cancellations policy</a>.</p>
+    <p class="refunds">Prices per person in INR, including GST.</p>
   </section>
 
+  <!-- PART: camp/included -->
   <section id="included">
     <div class="stack block-head">
       <span class="eyebrow eyebrow--accent" data-reveal>What's included</span>
@@ -373,15 +358,18 @@
       <b>After hours</b>
       <p>Padel, tennis, 8-ball pool, bowling or the spa, paid on the day (the spa's included on Premium). At the weekend, Gudauri's bars and restaurants. Your legs will vote for the spa.</p>
     </div>
+    <div class="cta-duo cta-duo--lg" style="margin-top:var(--space-8)">
+      <a class="btn btn--lg" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
+      <a class="btn btn--lg btn--outline" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
+    </div>
+    <p class="refunds">Refunds and cancellations: see our <a href="/refunds/">refunds and cancellations policy</a>.</p>
   </section>
 
+  <!-- PART: camp/questions -->
   <section id="faq">
-    <div class="home-head" style="margin-bottom:var(--space-6)">
-      <div class="stack home-head__text">
-        <span class="eyebrow eyebrow--accent" data-reveal>Camp FAQ</span>
-        <h2 data-split>Fair questions.</h2>
-      </div>
-      <a class="link-arrow" href="/faq/" data-reveal style="--i:2">All FAQs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="stack block-head">
+      <span class="eyebrow eyebrow--accent" data-reveal>Questions</span>
+      <h2 data-split>Fair questions.</h2>
     </div>
     <div class="accordion" data-accordion>
       <details class="accordion__item" open><summary class="accordion__summary">I've never seen snow. Can I still come?<span class="accordion__icon" aria-hidden="true"></span></summary><div class="accordion__content"><div>Yes. This camp is built for complete beginners. Your first training day starts with fitting your boots.</div></div></details>
@@ -397,46 +385,32 @@
 
 </div>
 
+<!-- sticky booking card + section index (desktop) -->
 <aside class="camp-aside" aria-label="Book this camp">
   <div class="book-card theme-dark">
     <span class="book-card__price"><small>From, per person</small>₹ 1,24,000</span>
     <div class="book-card__meta">
       <span><b>8–19 Feb 2027</b> · 12 days</span>
-      <span><b>Gudauri, Georgia</b> · 1 coach to 4</span>
-    </div>
-    <div class="seats" style="--total:16">
-      <div class="seats__bar" data-seats="16" data-taken="5" aria-hidden="true"></div>
-      <span class="seats__label">11 of 16 places left (sample)</span>
+      <span><b>Gudauri, Georgia</b> · with Project Caucasus</span>
+      <span><b>1 coach to 4 skiers</b></span>
     </div>
     <a class="btn" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
-    <a class="btn btn--outline" href="#" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
+    <a class="btn btn--outline" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
   </div>
   <nav class="rail" data-rail aria-label="On this page">
     <a href="#idea">The idea</a>
     <a href="#who">Who it's for</a>
-    <a href="#glance">At a glance</a>
     <a href="#days">Day by day</a>
     <a href="#session">A training day</a>
     <a href="#method">The method</a>
     <a href="#coaches">Coaches</a>
-    <a href="#price">Pick your base</a>
-    <a href="#included">Included</a>
-    <a href="#faq">FAQ</a>
+    <a href="#stay">Where you stay</a>
+    <a href="#included">What's included</a>
+    <a href="#faq">Questions</a>
   </nav>
 </aside>
 </div>
 </div>
-
-<section class="section theme-dark has-watermark camp-close">
-  <div class="container stack" style="--stack-gap: var(--space-6)">
-    <h2 data-split>Eight days. Four skiers per coach. <span class="text-yellow">One plan, plough to parallel.</span></h2>
-    <p class="camp-close__meta" data-reveal style="--i:6">8–19 Feb 2027 · Gudauri, Georgia · From ₹ 1,24,000</p>
-    <div class="cta-duo cta-duo--lg" data-reveal style="--i:7">
-      <a class="btn btn--lg" href="/book/ski-camp-gudauri-georgia/" aria-label="Book the Gudauri ski camp">Book this camp</a>
-      <a class="btn btn--lg btn--outline" href="#" data-whatsapp="the Gudauri ski camp">WhatsApp us</a>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -466,18 +440,17 @@
         <p>DRONA puts you with coaches who are seriously good at surf, snow, mountain and air sports, then builds camps around them. Come learn it properly.</p>
         <b>Bring the hunger. We'll bring the coach.</b>
       </div>
-      <div><p class="site-footer__heading">Train</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/coaches/">Coaches</a></li><li><a class="link" href="/camps/">DRONA Camps</a></li><li><a class="link" href="/coach-run-camps/">Coach-run Camps</a></li><li><a class="link" href="/contact/?topic=private#message">Private coaching</a></li></ul></div>
-      <div><p class="site-footer__heading">Coach with DRONA</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/contact/?topic=coach#message">Apply to coach</a></li><li><a class="link" href="/contact/?topic=list#message">List your camp</a></li></ul></div>
-      <div><p class="site-footer__heading">DRONA</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/about/">About</a></li><li><a class="link" href="/gallery/">Gallery</a></li><li><a class="link" href="/journal/">Journal</a></li><li><a class="link" href="/contact/">Contact</a></li></ul></div>
-      <div><p class="site-footer__heading">Help</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/faq/">FAQ</a></li><li><a class="link" href="#" data-whatsapp>WhatsApp us</a></li></ul></div>
-      <!-- SAMPLE contact details: replace with the real number, email, address and handle -->
-      <div class="footer-contact"><p class="site-footer__heading">Get in touch</p><div class="stack" style="--stack-gap:var(--space-3)"><a class="link" href="#" data-whatsapp>+91 98765 43210</a><a class="link" href="mailto:hello@drona.example">hello@drona.example</a><span>2nd Floor, 14 Hauz Khas Village, New Delhi 110016</span><a class="link" href="#" data-toast="Instagram link goes live with the real handle.">@drona.coaching</a></div></div>
+      <div><p class="site-footer__heading">Train</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/coaches/">Coaches</a></li><li><a class="link" href="/camps/">DRONA Camps</a></li><li><a class="link" href="/contact/?topic=private#message">Private coaching</a></li></ul></div>
+      <div><p class="site-footer__heading">DRONA</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/about/">About</a></li><li><a class="link" href="/journal/">Journal</a></li><li><a class="link" href="/gallery/">Gallery</a></li><li><a class="link" href="/contact/?topic=coach#message">Coach with DRONA</a></li></ul></div>
+      <div><p class="site-footer__heading">Help</p><ul role="list" class="stack" style="--stack-gap:var(--space-3)"><li><a class="link" href="/faq/">FAQ</a></li><li><a class="link" href="/contact/">Contact</a></li></ul></div>
+      <!-- Real contact details, confirmed by Devanshi 9 Dec 2026. No street address. -->
+      <div class="footer-contact"><p class="site-footer__heading">Get in touch</p><div class="stack" style="--stack-gap:var(--space-3)"><a class="link" href="https://wa.me/919870046288" data-whatsapp>+91 98700 46288</a><a class="link" href="mailto:findyourdrona@gmail.com">findyourdrona@gmail.com</a><a class="link" href="https://instagram.com/findyourdrona" target="_blank" rel="noopener">@findyourdrona</a><span>Mumbai, India · 9am to 5pm IST</span></div></div>
     </div>
   </div>
   <div class="container site-footer__giant" aria-hidden="true"><span class="logo logo--wordmark"></span></div>
   <div class="container">
     <div class="site-footer__bottom">
-      <span>© 2026 DRONA. Drona Sports Coaching Pvt. Ltd.</span>
+      <span>© 2026 DRONA</span>
       <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/waiver/">Waiver</a></nav>
     </div>
   </div>
@@ -499,8 +472,8 @@
 
 <script src="/vendor/lenis/lenis.min.js?v=3c768f84"></script>
 <script src="/js/drona.js?v=1c7663d6"></script>
-<script src="/js/home.js?v=e7e13507"></script>
+<script src="/js/home.js?v=d5171ca4"></script>
 <script src="/js/camps.js?v=a51b9c1d"></script>
-<script src="/js/pages.js?v=98272edf"></script>
+<script src="/js/pages.js?v=1f56318b"></script>
 </body>
 </html>
