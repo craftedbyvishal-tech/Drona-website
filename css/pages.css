@@ -361,6 +361,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .chrome-light .site-header .nav__link:hover,
 .chrome-light .site-header .nav__link[aria-current] { color: var(--drona-black); }
 .chrome-light .site-header .btn--outline { --btn-border: rgb(21 21 21 / 0.5); }
+/* the header keeps the dark theme's --bg, so the outline hover (text = --bg) went black on black */
+.chrome-light .site-header .btn--outline:hover { --btn-fg: var(--drona-ivory); }
 
 /* --- Page head: label, headline, the one thing to read, one button ------ */
 .page-head { padding-block: calc(var(--topbar-h) + var(--header-h) + var(--space-7)) var(--space-9); }

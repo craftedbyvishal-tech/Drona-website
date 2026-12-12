@@ -1825,7 +1825,7 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
   .mark-text, .uppercase) {
   font-weight: 600;
 }
-:root:root :is(.deal__num, .gain__num, .camp__date b, .camp__price, .book-card__price,
+:root:root :is(.deal__num, .camp__date b, .camp__price, .book-card__price,
   .book-bar__price, .price__amount, .card__price, .stat__num, .card__count,
   .glance td:first-child, .day-table td:first-child, .apnea-table td:first-child,
   .base__prices dd, .crc-date__price, .crc-date b, .summary__lines dd, .pf-stats dd,
