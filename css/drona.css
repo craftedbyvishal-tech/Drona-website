@@ -1794,3 +1794,44 @@ h1, h2 { text-wrap: balance; }
 /* no number spinners: age is typed, not clicked */
 input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+
+/* 99 — SORA WEIGHT RULES (feedback Dec 2026) ==============================
+   Never uppercase in a light weight. Two fixes, applied site-wide:
+   1. Longer text that was set in caps (fact values, FAQ and day titles,
+      option names) goes to sentence case, bold.
+   2. Short labels keep their caps but get a firm weight; title-like caps
+      take the heading weight. Numbers and prices are bold too.
+   The :root:root prefix lets these win over the page CSS loaded later. */
+:root:root :is(.facts dd, .accordion__summary, .option__title, .after-line,
+  .itinerary__title, .summary__camp, .record dd, .pick__q, .idea__kicker,
+  .review--lead blockquote, .myth__line, .camp--next .camp__title) {
+  text-transform: none; font-weight: 700; letter-spacing: -0.01em;
+}
+:root:root :is(.menu__link, .book__legend, .crew__name, .crc__name, .session b,
+  .after-hours b, .day-focus b, .private-line b, .topic b, .founder__sign,
+  .review__who b, .card__person b, .cta-band__word, .footer-about b,
+  .manifesto, .eye-frame__word, .mini-coach span) {
+  font-weight: 800;
+}
+:root:root :is(.nav__link, .menu__link small, .menu__foot, .label, .eyebrow, .tag, .chip,
+  .rail a, .breadcrumbs, .site-footer__heading, .field__label, .steps__item,
+  .shot__cap, figcaption, .hero__scroll, dt, .legal-table th, .legal__toc b,
+  .card__meta, .stat__label, .quote__cite, .marquee__item, .divider,
+  .difficulty__label, .progress-label, .reticle__label, .post__meta,
+  .review-score span, .ph__kind, .pf-quals, .sport-strip span, .dropdown__title,
+  .seats__label, .glance-legend, .camp__date span, .lightbox p,
+  .book-card__price small, .camp__price small, .book-bar__price small,
+  .mark-text, .uppercase) {
+  font-weight: 600;
+}
+:root:root :is(.deal__num, .gain__num, .camp__date b, .camp__price, .book-card__price,
+  .book-bar__price, .price__amount, .card__price, .stat__num, .card__count,
+  .glance td:first-child, .day-table td:first-child, .apnea-table td:first-child,
+  .base__prices dd, .crc-date__price, .crc-date b, .summary__lines dd, .pf-stats dd,
+  .price-from b, .review-score b, .itinerary__day, .camp-close__meta,
+  .camp-filter__count, .days .accordion__summary small, .article__steps li::before,
+  .range-output, .stepper output) {
+  font-weight: 700;
+}
+:root:root .days .accordion__summary small { font-weight: 600; }
