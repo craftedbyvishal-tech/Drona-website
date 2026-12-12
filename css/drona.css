@@ -96,10 +96,13 @@
   --drona-info:         #7FA8C9;
 
   /* ---- Type families ---- */
-  --font-display: "Vanexa", "Saira Condensed", "Arial Narrow", sans-serif;      /* headlines */
-  --font-body:    "Sawith Mono", "JetBrains Mono", ui-monospace, monospace;     /* reading, UI */
-  --font-mark:    "Kiota Mono", "Sawith Mono", ui-monospace, monospace;         /* wordmark voice: numbers, stats, codes */
-  --font-text:    "Barlow", "Helvetica Neue", Arial, sans-serif;               /* running text: paragraphs, lists, form input */
+  --font-display: "Sora", "Helvetica Neue", Arial, sans-serif;                 /* headlines (brief Dec 2026: matches Project Caucasus; was Vanexa) */
+  /* Brief Dec 2026: one family across the site, Sora (as Project Caucasus).
+     Sawith Mono, Kiota Mono and Barlow are no longer loaded. The three roles
+     stay as tokens so a role can get its own face again later. */
+  --font-body:    var(--font-display);  /* UI: buttons, labels, tags, nav */
+  --font-mark:    var(--font-display);  /* numbers, stats, codes */
+  --font-text:    var(--font-display);  /* running text: paragraphs, lists, form input */
 
   /* ---- Fluid type scale (360 → 1440px) ---- */
   --text-mega: clamp(3.5rem, 0.9rem + 13vw, 14rem);       /* 56 → 224 */
@@ -109,20 +112,20 @@
   --text-h3:   clamp(1.5rem,  1.15rem + 1.55vw, 2.5rem);  /* 24 → 40  */
   --text-h4:   clamp(1.25rem, 1.08rem + 0.75vw, 1.75rem); /* 20 → 28  */
   --text-h5:   1.125rem;
-  --text-lg:   clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --text-base: 1rem;
-  --text-sm:   0.875rem;
+  --text-lg:   clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem); /* 18 → 21  (brief Dec 2026: +1px for readability) */
+  --text-base: 1.0625rem;  /* 17 */
+  --text-sm:   0.9375rem;  /* 15 */
   --text-xs:   0.75rem;
   --text-2xs:  0.6875rem;
 
-  --weight-display: 700;
+  --weight-display: 800;
   --leading-display: 0.9;
   --leading-heading: 1.0;
   --leading-tight:   1.25;
   --leading-body:    1.65;
-  --tracking-display: 0.005em;
-  --tracking-heading: 0.01em;
-  --tracking-label:   0.12em;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.03em;
+  --tracking-label:   0.06em;   /* was 0.12em for the mono; Sora caps are already wide */
   --tracking-body:   -0.01em;
   --measure:      62ch;
   --measure-wide: 76ch;
@@ -135,8 +138,10 @@
      top padding + 0.1em, bottom padding − 0.1em.
      Letter-spacing also adds empty space after the last letter, which makes
      the right padding look bigger; --optical-x removes it.
-     Vanexa is already centred and needs no correction. */
-  --optical-y: 0.1em;
+     Vanexa is already centred and needs no correction.
+     Sora (Dec 2026, now every role): caps sit only 0.025em above centre
+     (ascent 970 / descent 290, cap height 730), so the nudge is small. */
+  --optical-y: 0.025em;
   --optical-x: var(--tracking-label);
 
   /* ---- Spacing (4px base) ---- */
@@ -383,7 +388,7 @@ p, li, dd, td, blockquote, figcaption, input, textarea, select, .lead, .prose,
 /* Kiota Mono — the wordmark's geometric voice. Use for stats, codes, prices. */
 .mark-text { font-family: var(--font-mark); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1; }
 
-.lead { font-size: var(--text-lg); line-height: 1.6; max-width: var(--measure); }
+.lead { font-size: var(--text-lg); line-height: 1.55; max-width: var(--measure); }
 .body { font-size: var(--text-base); }
 .small { font-size: var(--text-sm); line-height: 1.55; }
 .caption { font-size: var(--text-xs); line-height: 1.5; color: var(--fg-muted); }
