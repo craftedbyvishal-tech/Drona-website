@@ -346,3 +346,7 @@
 @media (max-width: 700px) {
   .slides__item { height: clamp(220px, 62vw, 340px); max-width: 86vw; }
 }
+
+/* Sora is wider than the old mono: the two booking-card buttons need tighter
+   side padding on small phones so "WhatsApp us" stays inside its button. */
+@media (max-width: 480px) { .book-card__actions > .btn { --pad-x: 0.75rem; } }

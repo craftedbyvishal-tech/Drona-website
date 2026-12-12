@@ -70,7 +70,7 @@ CAMPS = {
 # ---------------------------------------------------------------------------
 COACHES = [
     {
-        "slug": "appu", "name": "Appu", "first": "Appu", "sport": "Surf", "role": "Surf coach",
+        "slug": "appu", "country": "India", "name": "Appu", "first": "Appu", "sport": "Surf", "role": "Surf coach",
         "photo": "/assets/img/coaches/appu/appu-portrait.jpg", "photo_cap": "Appu walking out of the surf with his board",
         "line": "Fisherman's son who learnt to read the ocean before he learnt to write. 14-time national champion himself. He trains India's top surfers.",
         "badge": "Founder, Appu Surf Academy",
@@ -90,7 +90,7 @@ COACHES = [
         "camps": ["surf-camp-goa"],
     },
     {
-        "slug": "levan", "name": "Levan Eristavi", "first": "Levan", "sport": "Ski", "role": "Ski coach",
+        "slug": "levan", "country": "Georgia", "name": "Levan Eristavi", "first": "Levan", "sport": "Ski", "role": "Ski coach",
         "photo": "/assets/img/coaches/levan/levan-portrait.jpg", "photo_cap": "Levan Eristavi in his ski jacket and goggles, smiling",
         "line": "On skis since the age of three. BASI Level 4, the highest there is. Coached the Tbilisi Ski Team to the Georgian Championship.",
         "badge": "BASI Level 4 ski coach",
@@ -106,7 +106,7 @@ COACHES = [
         "camps": ["ski-camp-gudauri-georgia"],
     },
     {
-        "slug": "varghese", "name": "Varghese", "first": "Varghese", "sport": "Freediving", "role": "Freediving coach",
+        "slug": "varghese", "country": "India", "name": "Varghese", "first": "Varghese", "sport": "Freediving", "role": "Freediving coach",
         "photo": None, "photo_cap": "Portrait: Varghese in the water",
         "line": "Freediving and spearfishing coach from our very own Covelong. Holds his breath for 3 minutes 35 seconds.",
         "badge": "Freediving and spearfishing coach, Covelong",

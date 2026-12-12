@@ -71,7 +71,7 @@ def coach_card(c, h="h3"):
     """One card everywhere (Home, Coaches, profiles): photo, sport, name, one line."""
     return f'''<a class="coach" href="/coaches/{c["slug"]}/" data-sport="{c["sport"].lower()}">
         {shot(c.get("card_photo") or c["photo"], c["name"])}
-        <span class="coach__sport">{c["sport"]}</span>
+        <span class="coach__sport">{c["sport"]}{" · " + c["country"] if c.get("country") else ""}</span>
         <{h} class="coach__name">{c["name"]}</{h}>
         <span class="coach__line">{c["line"]}</span>
         <span class="coach__more">See profile</span>
