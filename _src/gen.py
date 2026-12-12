@@ -419,7 +419,9 @@ def pages():
     out += [coach_profile(c) for c in COACHES]
     out += [journal_post(p) for p in POSTS]
     # coach-run camps: switched off until the first real one is live (About has the line)
-    out += [legal_page(k) for k in LEGAL]
-    for slug in CAMPS:
-        out += book_page(slug)
+    # Hidden for now (Dec 2026): legal pages until the client signs them off, and online
+    # booking, which runs on WhatsApp for the time being. Uncomment to bring them back.
+    # out += [legal_page(k) for k in LEGAL]
+    # for slug in CAMPS:
+    #     out += book_page(slug)
     return out

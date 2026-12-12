@@ -25,7 +25,7 @@ Page settings
   chrome           "light" -> dark header text over a light page head
                    (interior pages open on ivory, not on a photo)
   bar              mobile sticky bar: "default" (Find a coach / Explore camps),
-                   "listing", "book" (needs book, book_label, price), "none"
+                   "listing", "book" (needs book_wa = camp name for the WhatsApp message, price), "none"
   out              override the output file (e.g. "404.html")
 """
 import json, re, sys
@@ -46,7 +46,7 @@ NAV_SECTIONS = ["/coaches/", "/camps/", "/about/", "/journal/", "/contact/"]
 def nav_for(route):
     top = TOP
     for sec in NAV_SECTIONS:
-        if route.startswith(sec) or (sec == "/camps/" and route.startswith("/book/")):
+        if route.startswith(sec):
             top = top.replace(f'<a class="nav__link" href="{sec}">', f'<a class="nav__link" href="{sec}" aria-current="page">', 1)
             break
     return top
@@ -60,7 +60,7 @@ def bar(meta):
 <div class="sticky-cta" data-sticky-cta aria-hidden="true">
   <div class="book-bar">
     <span class="book-bar__price"><small>From</small>{meta["price"]}</span>
-    <a class="btn btn--sm" href="{meta["book"]}" tabindex="-1" aria-label="{meta["book_label"]}">Book this camp</a>
+    <a class="btn btn--sm" href="https://wa.me/919870046288" data-whatsapp="{meta["book_wa"]}" data-wa-intent="book" tabindex="-1">Book on WhatsApp</a>
   </div>
 </div>
 '''
@@ -150,9 +150,11 @@ def fragments():
 
 def expand(body):
     """Shared blocks inside one-off pages, built from _src/data.py:
+       {{camp_cards}}   the DRONA Camp cards (same card on Home and the Camps listing)
        {{coach_cards}}  every published coach, one card each (same card on Home, Coaches, profiles)"""
     import gen
     from data import COACHES
+    body = body.replace("{{camp_cards}}", read("partials/camp-cards.html"))
     return body.replace("{{coach_cards}}", "\n      ".join(gen.coach_card(c) for c in COACHES))
 
 if __name__ == "__main__":

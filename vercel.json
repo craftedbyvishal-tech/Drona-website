@@ -3,7 +3,9 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/faq", "destination": "/#faq", "permanent": true },
-    { "source": "/faq/", "destination": "/#faq", "permanent": true }
+    { "source": "/faq/", "destination": "/#faq", "permanent": true },
+    { "source": "/book/:slug/:rest*", "destination": "/camps/:slug/", "permanent": false },
+    { "source": "/book/:slug", "destination": "/camps/:slug/", "permanent": false }
   ],
   "headers": [
     {

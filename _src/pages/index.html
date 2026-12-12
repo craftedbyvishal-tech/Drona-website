@@ -46,7 +46,7 @@
 
 <!-- PART: home/drona-camps  (DYNAMIC: live DRONA Camps, hide when over; heading never changes)
      DRONA Camp cards are FILLED. -->
-<section class="section theme-light section--ruled" id="camps">
+<section class="section theme-plum home-camps" id="camps">
   <div class="container">
     <div class="home-head home-head--split">
       <div class="stack home-head__text">
@@ -59,51 +59,7 @@
       </div>
     </div>
 
-    <div class="camp-list">
-      <article class="camp" data-reveal>
-        <div class="camp__media">
-          <img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" loading="lazy">
-          <span class="camp__date" aria-hidden="true"><b>12–21</b><span>Feb 2027</span></span>
-        </div>
-        <div class="camp__body">
-          <span class="camp__kicker">Surf + apnea · DRONA × peakst8</span>
-          <h3 class="camp__title"><a href="/camps/surf-camp-goa/" data-cursor-free>Whitewater to judged heats.</a></h3>
-          <dl class="camp__facts">
-            <div><dt>Where</dt><dd>North Goa</dd></div>
-            <div><dt>When</dt><dd>12–21 Feb 2027</dd></div>
-            <div><dt>Length</dt><dd>10 days</dd></div>
-            <div><dt>Coach</dt><dd>Coached by Appu</dd></div>
-          </dl>
-          <p class="camp__req">Beginner &amp; Beginner Adv</p>
-          <div class="camp__foot">
-            <span class="camp__price"><small>From</small>₹ 90,000</span>
-            <a class="btn btn--sm" href="/camps/surf-camp-goa/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="camp" data-reveal style="--i:1">
-        <div class="camp__media">
-          <img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy">
-          <span class="camp__date" aria-hidden="true"><b>Feb</b><span>2027</span></span>
-        </div>
-        <div class="camp__body">
-          <span class="camp__kicker">Ski · With Project Caucasus</span>
-          <h3 class="camp__title"><a href="/camps/ski-camp-gudauri-georgia/" data-cursor-free>First turns to parallel.</a></h3>
-          <dl class="camp__facts">
-            <div><dt>Where</dt><dd>Gudauri, Georgia</dd></div>
-            <div><dt>When</dt><dd>Feb 2027 [TBC: dates]</dd></div>
-            <div><dt>Length</dt><dd>12 days</dd></div>
-            <div><dt>Group</dt><dd>1 coach to 4 skiers</dd></div>
-          </dl>
-          <p class="camp__req">Never skied? Perfect. 18+.</p>
-          <div class="camp__foot">
-            <span class="camp__price"><small>From</small>₹ [TBC]</span>
-            <a class="btn btn--sm" href="/camps/ski-camp-gudauri-georgia/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-      </article>
-    </div>
+    {{camp_cards}}
   </div>
 </section>
 
@@ -185,49 +141,6 @@
       <div class="deal"><span class="deal__num" aria-hidden="true">02</span><h3 class="deal__title">Curriculum.</h3><p>There's a plan behind every session. A structured curriculum takes you from the basics to more advanced skills, with each session building on what you've learnt before.</p></div>
       <div class="deal"><span class="deal__num" aria-hidden="true">03</span><h3 class="deal__title">Video analysis.</h3><p>Sometimes it's easier to see what you need to work on. Your coach records and reviews your sessions with you, helping you understand your technique, spot areas for improvement and track your progress.</p></div>
       <div class="deal"><span class="deal__num" aria-hidden="true">04</span><h3 class="deal__title">Community.</h3><p>You'll train alongside a small group of people who share your interest in the sport. Learn together, push each other and make connections that often go beyond the camp.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PART: home/gains  (homepage brief, Dec 2026: what you take home from a camp. Bento layout,
-     picked from four options. Sits after How we train. Copy is the client's, verbatim.) -->
-<section class="section theme-light" id="gains">
-  <div class="container">
-    <div class="home-head home-head--split">
-      <div class="stack home-head__text">
-        <span class="eyebrow eyebrow--accent" data-reveal>What you take home</span>
-        <h2 data-split>Your gains from DRONA camps.</h2>
-      </div>
-      <div class="stack home-head__body">
-        <p class="lead" data-reveal style="--i:2">Every DRONA camp gives you more than time spent learning a sport. It's what you discover about yourself along the way.</p>
-      </div>
-    </div>
-    <div class="bento">
-      <article class="bento__tile bento__tile--photo" data-reveal><img src="/assets/img/home/sport-surf.jpg" alt="" loading="lazy">
-        <span class="bento__num">01</span>
-        <h3 class="bento__title">Confidence</h3>
-        <p>Adventure sports are definitely not for the weak. The ocean, mountains, and wind will be unforgiving. But they teach you to never ever give up. They'll push you to a point where you finally break through, and in that exact moment, you'll unleash another person in you. Stronger, grittier, and limitless. Guaranteed!</p>
-      </article>
-      <article class="bento__tile bento__tile--plain" data-reveal>
-        <span class="bento__num">02</span>
-        <h3 class="bento__title">Strength &amp; fitness</h3>
-        <p>When your coach makes you paddle every day to get to the lineup, your shoulders are going to become rocks, and your core will be working overtime. When you start snowboarding, your quads are going to be on fire. These sports will push your entire body to its limits. Your strength, stamina, and balance will reach levels you didn't know you had.</p>
-      </article>
-      <article class="bento__tile bento__tile--plain" data-reveal>
-        <span class="bento__num">03</span>
-        <h3 class="bento__title">Real progress</h3>
-        <p>We won't promise you'll become a pro by the end of a camp. That's not how learning a sport works. Whether you're starting from scratch or looking to take your skills further, our curriculums are designed to build strong foundations, refine your technique and help you progress. We promise you'll see a real difference from your first day to your last.</p>
-      </article>
-      <article class="bento__tile bento__tile--photo" data-reveal><img src="/assets/img/home/sport-paragliding.jpg" alt="" loading="lazy">
-        <span class="bento__num">04</span>
-        <h3 class="bento__title">Feel alive</h3>
-        <p>In this busy world where screens and machines have taken over, we applaud the overpopulated thoughts in our minds, but when you are one with nature, when you ride that wave, or finish a climb or cruise down a slope, you will experience the moment of now, the moment that is real and that, my friend, is the most alive you will have felt in years.</p>
-      </article>
-      <article class="bento__tile bento__tile--accent" data-reveal>
-        <span class="bento__num">05</span>
-        <h3 class="bento__title">Community for life</h3>
-        <p>You'll find your people, your tribe. People from different walks of life, experiencing water, snow, or mountains for the first time, or those who have been at it for years. Everyone comes with their own story, but when you come together, you'll find people who have your back and some of the kindest souls in this world. Nature heals, and you'll feel it.</p>
-      </article>
     </div>
   </div>
 </section>

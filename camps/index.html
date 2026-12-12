@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&amp;display=swap">
-<link rel="stylesheet" href="/css/drona.css?v=4d129e95">
-<link rel="stylesheet" href="/css/home.css?v=2c0b2ea9">
+<link rel="stylesheet" href="/css/drona.css?v=29cb43ea">
+<link rel="stylesheet" href="/css/home.css?v=89700f93">
 <link rel="stylesheet" href="/css/camps.css?v=8a0a1e90">
 <link rel="stylesheet" href="/css/pages.css?v=69146b06">
 
@@ -85,49 +85,54 @@
 <section class="section theme-light section--flush-top" id="on-the-calendar">
   <div class="container">
     <div class="rule-head"><h2>The camps</h2><span class="rule-head__note">2 open now · Feb 2027</span></div>
-    <div class="camp-specs" data-stagger>
-      <article class="camp-spec">
-        <figure class="shot"><img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" loading="lazy"><figcaption class="shot__cap">Appu, the camp's surf coach, carving a wave</figcaption></figure>
-        <div class="camp-spec__body">
-          <span class="camp-spec__kicker"><span class="tag tag--yellow">Surf</span>DRONA × peakst8</span>
-          <h3><a href="/camps/surf-camp-goa/">Surf &amp; Apnea Training</a></h3>
-          <dl class="camp-spec__rows">
+    <!-- Shared DRONA Camp cards: the same markup on Home and the DRONA Camps listing ({{camp_cards}}).
+     Keep dates and prices in step with each camp page. -->
+<div class="camp-list">
+      <article class="camp theme-light" data-reveal>
+        <div class="camp__media">
+          <img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" loading="lazy">
+          <span class="camp__date" aria-hidden="true"><b>12–21</b><span>Feb 2027</span></span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__kicker">Surf + apnea · DRONA × peakst8</span>
+          <h3 class="camp__title"><a href="/camps/surf-camp-goa/" data-cursor-free>Whitewater to judged heats.</a></h3>
+          <dl class="camp__facts">
+            <div><dt>Where</dt><dd>North Goa</dd></div>
             <div><dt>When</dt><dd>12–21 Feb 2027</dd></div>
-            <div><dt>Where</dt><dd>North Goa, India</dd></div>
-            <div><dt>Length</dt><dd>10 days, 9 nights</dd></div>
-            <div><dt>Level</dt><dd>Beginner &amp; Beginner Advanced</dd></div>
-            <div><dt>Coaches</dt><dd>Appu (surf) · Varghese (apnea)</dd></div>
-            <div><dt>Group</dt><dd>12 people</dd></div>
-            <div><dt>You need</dt><dd>Basic swimming</dd></div>
+            <div><dt>Length</dt><dd>10 days</dd></div>
+            <div><dt>Coach</dt><dd>Coached by Appu</dd></div>
           </dl>
-          <div class="camp-spec__foot">
-            <span class="price-from">From<b>₹90,000</b>per person</span>
-            <a class="btn btn--sm" href="/camps/surf-camp-goa/">See the camp</a>
+          <p class="camp__req">Beginner &amp; Beginner Adv</p>
+          <div class="camp__foot">
+            <span class="camp__price"><small>From</small>₹90,000</span>
+            <a class="btn btn--sm" href="/camps/surf-camp-goa/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
 
-      <article class="camp-spec">
-        <figure class="shot"><img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy"><figcaption class="shot__cap">Coach leading two skiers down a groomed run</figcaption></figure>
-        <div class="camp-spec__body">
-          <span class="camp-spec__kicker"><span class="tag tag--yellow">Ski</span>With Project Caucasus</span>
-          <h3><a href="/camps/ski-camp-gudauri-georgia/">Intensive Ski Camp</a></h3>
-          <dl class="camp-spec__rows">
-            <div><dt>When</dt><dd>Feb 2027 [TBC: dates]</dd></div>
+      <article class="camp theme-light" data-reveal style="--i:1">
+        <div class="camp__media">
+          <img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy">
+          <span class="camp__date" aria-hidden="true"><b>8–19</b><span>Feb 2027</span></span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__kicker">Ski · With Project Caucasus</span>
+          <h3 class="camp__title"><a href="/camps/ski-camp-gudauri-georgia/" data-cursor-free>First turns to parallel.</a></h3>
+          <dl class="camp__facts">
             <div><dt>Where</dt><dd>Gudauri, Georgia</dd></div>
-            <div><dt>Length</dt><dd>12 days, 11 nights</dd></div>
-            <div><dt>Level</dt><dd>Complete beginners</dd></div>
-            <div><dt>Coaches</dt><dd>BASI-certified ski coaches</dd></div>
+            <div><dt>When</dt><dd>8–19 Feb 2027</dd></div>
+            <div><dt>Length</dt><dd>12 days</dd></div>
             <div><dt>Group</dt><dd>1 coach to 4 skiers</dd></div>
-            <div><dt>You need</dt><dd>Nothing. Never skied is fine</dd></div>
           </dl>
-          <div class="camp-spec__foot">
-            <span class="price-from">From<b>₹ [TBC]</b>per person</span>
-            <a class="btn btn--sm" href="/camps/ski-camp-gudauri-georgia/">See the camp</a>
+          <p class="camp__req">Never skied? Perfect. 18+.</p>
+          <div class="camp__foot">
+            <span class="camp__price"><small>From</small>₹ 1,24,000</span>
+            <a class="btn btn--sm" href="/camps/ski-camp-gudauri-georgia/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
     </div>
+
   </div>
 </section>
 
@@ -163,7 +168,7 @@
   <div class="container">
     <div class="site-footer__bottom">
       <span>© 2026 DRONA</span>
-      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/waiver/">Waiver</a></nav>
+      <!-- Legal links (Privacy, Terms, Refunds, Waiver) hidden until those pages are signed off -->
     </div>
   </div>
 </footer>
@@ -184,7 +189,7 @@
 
 <script src="/vendor/lenis/lenis.min.js?v=3c768f84"></script>
 <script src="/js/drona.js?v=82c6c2a9"></script>
-<script src="/js/home.js?v=99124f2a"></script>
+<script src="/js/home.js?v=90d22a8c"></script>
 <script src="/js/camps.js?v=4b73b80b"></script>
 <script src="/js/pages.js?v=f231aa74"></script>
 </body>
