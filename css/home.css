@@ -441,6 +441,3 @@ body.menu-open .site-header { top: 0; }
 .ph__kind { align-self: flex-start; padding: 0.4rem 0.55rem 0.2rem; background: var(--bg); font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .ph__desc { font-size: var(--text-xs); color: var(--fg); }
 
-/* Camps and Sports share the same ivory with no rule between them, so their
-   paddings stacked into one oversized gap. Keep only the camps' bottom padding. */
-#camps + #sports { padding-top: 0; }
