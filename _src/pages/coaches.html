@@ -1,42 +1,44 @@
-<!--@ {"title": "Adventure Sports Coaches in India & Worldwide | DRONA", "desc": "Meet DRONA's handpicked coaches across adventure sports, in India and around the world. Read their stories and records, then choose who you train with.", "bar": "default", "chrome": "light"} -->
+<!--@ {"title": "Meet the Coaches | Specialist Sports Coaches | DRONA", "desc": "Learn from people who live and breathe their sport. Meet DRONA's specialist coaches from India and around the world, then find a camp they lead.", "bar": "default", "chrome": "light"} -->
+<!-- Coaches page copy: client's Coaches Page developer handoff (Dec 2026).
+     Kept compact on purpose: smaller heading, cards and gaps so the page needs less scrolling. -->
 <!-- PART: coaches/head -->
-<section class="theme-light page-head page-head--hero">
+<section class="theme-light page-head page-head--compact">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Coaches</span></nav>
     <div class="page-head__grid">
       <div class="stack page-head__title">
-        <h1 data-split>Meet the coaches.</h1>
+        <span class="eyebrow eyebrow--accent" data-reveal>Meet the coaches</span>
+        <h1 data-split>Learn from people who live and breathe their sport.</h1>
       </div>
       <div class="stack page-head__aside">
-        <p class="lead" data-reveal style="--i:2">Every DRONA coach is handpicked. They bring years in their sport, a structured way of teaching and a real understanding of how people learn and progress. Most of them are coaches we have trained with ourselves, so we know the difference they make.</p>
+        <p class="lead" data-reveal style="--i:2">A great coach can change the way you see a sport and what you believe you're capable of. Meet the Dronas of the 21st century — specialist coaches with remarkable sporting journeys, deep knowledge of their craft and a passion for bringing out the best in others.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- PART: coaches/roster
-     No sport filter while the roster is three coaches; bring it back (filter-chips, js/pages.js) once it grows.
-     Card = photo of the coach coaching, name, sport, one line, "See profile". Lines match Home.
-     Snowboard and equestrian cards go live only once Devanshi gives the coach's name, photo and line.
-     Their filters appear with them. -->
-<section class="section theme-light section--flush-top" id="roster">
+     Card = photo, sport, name, one line, the "what you can learn" line [TBC: client], "See profile".
+     No sport filter while the roster is three coaches. -->
+<section class="section theme-light section--flush-top coaches-roster" id="roster">
   <div class="container">
-    <div class="coach-grid coach-grid--three" id="coach-grid">
+    <div class="rule-head"><h2>Our coaches</h2></div>
+    <div class="coach-grid coach-grid--three coach-grid--compact" id="coach-grid">
       {{coach_cards}}
     </div>
   </div>
 </section>
 
 <!-- PART: coaches/close -->
-<section class="section theme-plum band">
+<section class="section theme-plum band band--compact">
   <div class="container band__inner">
     <div class="stack band__text">
-      <h2 data-split>Train with them.</h2>
-      <p data-reveal style="--i:2">Join one of our coaches on a DRONA camp, or get in touch for a personalised residential curriculum.</p>
+      <h2 data-split>Find your coach. Find your camp.</h2>
+      <p data-reveal style="--i:2">Ready to learn something new or take your skills further? Find a coach and explore the camps they lead.</p>
     </div>
     <div class="cta-duo cta-duo--lg" data-reveal style="--i:3">
-      <a class="btn btn--lg" href="/camps/">Explore camps</a>
-      <a class="btn btn--lg btn--outline" href="/contact/">Contact us</a>
+      <a class="btn btn--lg" href="/camps/">Explore Camps</a>
+      <a class="btn btn--lg btn--outline" href="/contact/?topic=private#message">Private Coaching</a>
     </div>
   </div>
 </section>

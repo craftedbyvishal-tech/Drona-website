@@ -10,15 +10,15 @@ sample is listed in SAMPLE-CONTENT.md at the repo root. Replace before launch.
 # Camps (DRONA Camps)
 # ---------------------------------------------------------------------------
 CAMPS = {
-    "surf-camp-goa": {
-        "name": "Surf camp, Goa",
-        "title": "Whitewater to judged heats.",
+    "surf-camp-sri-lanka": {
+        "name": "Surf camp, Sri Lanka",
+        "title": "Surf &amp; Apnea Training",
         "sport": "Surf", "icon": "surf",
         "img": "/assets/img/coaches/appu/appu-surfing.jpg",
-        "kicker": "DRONA Camp · Surf + apnea · DRONA × peakst8",
-        "meta": "North Goa · 12–21 Feb 2027 · 10 days · Beginner &amp; Beginner Advanced",
+        "kicker": "DRONA Camp · Surf + apnea",
+        "meta": "Sri Lanka · 12–21 Feb 2027 · 10 days · Beginner &amp; Beginner Advanced",
         "img_alt": "Appu, the camp's surf coach, carving a wave",
-        "where": "North Goa", "dates": "12–21 Feb 2027", "length": "10 days, 9 nights",
+        "where": "Sri Lanka", "dates": "12–21 Feb 2027", "length": "10 days, 9 nights",
         "coach": "Coached by Appu", "group": "Group of 12",
         "from": "₹ 90,000",
         "rooms": [("shared", "Shared room", "₹ 90,000", 90000), ("ensuite", "Ensuite room", "₹ 1,05,000", 105000)],
@@ -30,7 +30,7 @@ CAMPS = {
                      "Video analysis and debrief every evening",
                      "9 nights in a private surf house with a pool",
                      "Brunch daily, snacks, and an open kitchen 7–9 PM",
-                     "Airport or station pickup and drop, plus every transfer",
+                     "Colombo airport pickup and drop, plus every transfer",
                      "Welcome kit, opening dinner, a massage, awards and a closing dinner"],
     },
     "ski-camp-gudauri-georgia": {
@@ -87,7 +87,8 @@ COACHES = [
                   "Today, he brings that same curiosity, experience, and deep understanding of the ocean to every surfer he coaches."],
         "photos": [("/assets/img/coaches/appu/appu-surfing.jpg", "Appu carving the lip of a wave"), ("/assets/img/coaches/appu/appu-board.jpg", "Appu walking out of the sea with his board"), ("/assets/img/coaches/appu/appu-laugh.jpg", "Appu laughing on the beach after a session")],
         # photos: Venkat Balaji (The Shutterbook), Appu Surf Academy 2022. Backup frame: appu-shaka.jpg,
-        "camps": ["surf-camp-goa"],
+        "camps": ["surf-camp-sri-lanka"],
+        "learn": "",  # [TBC: client] what participants can learn or work towards with Appu
     },
     {
         "slug": "levan", "country": "Georgia", "name": "Levan Eristavi", "first": "Levan", "sport": "Ski", "role": "Ski coach",
@@ -103,7 +104,8 @@ COACHES = [
         "story": ["[TBC: Levan's story, from Devanshi.]"],
         "photos": [("/assets/img/coaches/levan/levan-skiing.jpg", "Levan carving through fresh snow"), (None, "Levan coaching a skier"), (None, "Video review on the mountain")],
         # photos: from Levan's coach profile PDF. More to come; the two empty slots show their shot list until then,
-        "camps": ["ski-camp-gudauri-georgia"],
+        "camps": [],  # placeholder until the client confirms (Gudauri ski camp is coming soon)
+        "learn": "",  # [TBC: client] what participants can learn or work towards with Levan
     },
     {
         "slug": "varghese", "country": "India", "name": "Varghese", "first": "Varghese", "sport": "Freediving", "role": "Freediving coach",
@@ -113,12 +115,13 @@ COACHES = [
         "hero": "Freediving and spearfishing coach from our very own Covelong.",
         "seo_title": "Varghese, Freediving Coach | DRONA",
         "desc": "Varghese is a freediving and spearfishing coach from Covelong, with a static breath hold of 3 minutes 35 seconds.",
-        "stats": [("3:35", "Static breath hold, minutes"), ("4", "Apnea afternoons on the Goa camp")],
+        "stats": [("3:35", "Static breath hold, minutes"), ("4", "Apnea afternoons on the Sri Lanka camp")],
         "quals": "Freediving and spearfishing coach · [TBC: certifications]",
         "story_h": "[TBC: story heading]",
         "story": ["[TBC: Varghese's story, from Devanshi.]"],
         "photos": [(None, "Varghese coaching a breath-hold in the pool"), (None, "Varghese freediving"), (None, "Varghese spearfishing off Covelong")],
-        "camps": ["surf-camp-goa"],
+        "camps": [],  # placeholder until the client confirms
+        "learn": "",  # [TBC: client] what participants can learn or work towards with Varghese
     },
 ]
 # Snowboard and equestrian coaches go here once Devanshi sends name, photo and line.
@@ -175,11 +178,11 @@ POSTS = [
     {"slug": "why-a-one-hour-lesson-wont-teach-you-to-surf", "cat": "Surf", "title": "Why a one-hour lesson won't teach you to surf",
      "dek": "You've been pushed onto a wave. You stood up. There's a photo. So why can't you surf?",
      "img": "/assets/img/home/journal-surf.jpg", "img_alt": "A coach beside a student in the whitewater", "author": "Appu", "date": "2 Dec 2026", "mins": 5,
-     "link": ("/camps/surf-camp-goa/", "See the Goa camp", "Surf + apnea training, North Goa · 10 days · Coached by Appu")},
+     "link": ("/camps/surf-camp-sri-lanka/", "See the Sri Lanka camp", "Surf + apnea training, Sri Lanka · 10 days · Coached by Appu")},
     {"slug": "your-first-week-of-surfing", "cat": "Surf", "title": "What your first week of surfing actually looks like",
      "dek": "Day by day, from sore shoulders to your first green wave. No filters.",
      "img": "/assets/img/home/sport-surf.jpg", "img_alt": "Surfer's feet on the board as the wave breaks", "author": "Appu", "date": "18 Nov 2026", "mins": 5,
-     "link": ("/camps/surf-camp-goa/", "See the Goa camp", "Surf + apnea training, North Goa · 10 days · Coached by Appu")},
+     "link": ("/camps/surf-camp-sri-lanka/", "See the Sri Lanka camp", "Surf + apnea training, Sri Lanka · 10 days · Coached by Appu")},
     {"slug": "what-basi-certification-means", "cat": "Ski", "title": "What BASI certification means, and why your coach should have it",
      "dek": "Four levels, hundreds of hours, and one teaching system. Here's what the letters after a ski coach's name tell you.",
      "img": "/assets/img/home/sport-ski.jpg", "img_alt": "Skier in the air over a snowy slope", "author": "Levan Eristavi", "date": "10 Nov 2026", "mins": 5,
@@ -187,7 +190,7 @@ POSTS = [
     {"slug": "apnea-training-for-beginners", "cat": "Breath and apnea", "title": "Apnea training for beginners: your first four days",
      "dek": "Calm under water, calmer on a wave. What happens in the pool, and why surfers bother.",
      "img": "/assets/img/diver.jpg", "img_alt": "Freediver under water", "author": "DRONA", "date": "3 Nov 2026", "mins": 5,
-     "link": ("/camps/surf-camp-goa/", "See the Goa camp", "Four apnea afternoons, built into ten days of surf")},
+     "link": ("/camps/surf-camp-sri-lanka/", "See the Sri Lanka camp", "Four apnea afternoons, built into ten days of surf")},
     {"slug": "strength-work-first-ski-season", "cat": "Training", "title": "Strength work for your first season on skis",
      "dek": "Six weeks, three sessions a week, no fancy gym. Your quads will thank you on day two.",
      "img": "/assets/img/home/journal-strength.jpg", "img_alt": "Athlete doing a kettlebell get-up in a gym", "author": "Mariam Tatrishvili", "date": "27 Oct 2026", "mins": 6,

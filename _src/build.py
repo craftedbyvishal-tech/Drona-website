@@ -41,10 +41,12 @@ def read(p): return (SRC / p).read_text(encoding="utf-8")
 
 TOP, FOOTER, WA = read("partials/top.html"), read("partials/footer.html"), read("partials/wa.html")
 
-NAV_SECTIONS = ["/coaches/", "/camps/", "/about/", "/journal/", "/contact/"]
+NAV_SECTIONS = ["/coaches/", "/camps/", "/edu/", "/about/", "/contact/"]
 
 def nav_for(route):
     top = TOP
+    if route == "/":
+        return top.replace('<a class="nav__link" href="/">', '<a class="nav__link" href="/" aria-current="page">', 1)
     for sec in NAV_SECTIONS:
         if route.startswith(sec):
             top = top.replace(f'<a class="nav__link" href="{sec}">', f'<a class="nav__link" href="{sec}" aria-current="page">', 1)

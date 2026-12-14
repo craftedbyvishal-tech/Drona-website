@@ -9,6 +9,8 @@
      • gallery lightbox                          [data-lightbox]
      • article share                             [data-share]
      • checkout (prototype) + confirmation       [data-book-form] [data-confirmed]
+     • value tabs (About, EDU)                    [data-value-tabs]
+     • read more on clamped text (Home)           [data-read-more]
    ========================================================================== */
 (() => {
   "use strict";
@@ -216,4 +218,47 @@
     set("[data-room]", params.get("room"));
     set("[data-paid]", params.get("paid"));
   }
+  /* ---------- Value tabs: one word, photo and line at a time on desktop.
+     Hover, focus or click picks one; it also steps on by itself while in view
+     until someone interacts. On mobile (cards in a row) nothing switches. ---------- */
+  const wide = matchMedia("(min-width: 861px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  $$("[data-value-tabs]").forEach((vt) => {
+    const items = $$(".vt__item", vt);
+    let timer = null, touched = false, at = 0;
+    const show = (i) => {
+      at = i;
+      items.forEach((it, n) => {
+        it.classList.toggle("is-active", n === i);
+        $(".vt__word", it).setAttribute("aria-expanded", String(n === i));
+      });
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => {
+      if (touched || timer || calm.matches || !wide.matches) return;
+      timer = setInterval(() => show((at + 1) % items.length), 4500);
+    };
+    items.forEach((it, i) => {
+      const w = $(".vt__word", it);
+      const pick = () => { touched = true; stop(); if (wide.matches) show(i); };
+      w.addEventListener("mouseenter", pick);
+      w.addEventListener("focus", pick);
+      w.addEventListener("click", pick);
+    });
+    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(vt);
+  });
+
+  /* ---------- Read more: text clamped to a few lines, opened in place ---------- */
+  $$("[data-read-more]").forEach((btn) => {
+    const text = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!text) return;
+    const fits = () => text.scrollHeight <= text.clientHeight + 2;
+    if (fits()) { btn.hidden = true; return; }
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      text.classList.toggle("is-open", open);
+      btn.textContent = open ? "Read less" : "Read more";
+    });
+  });
 })();

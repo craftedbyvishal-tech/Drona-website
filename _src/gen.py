@@ -74,6 +74,7 @@ def coach_card(c, h="h3"):
         <span class="coach__sport">{c["sport"]}{" · " + c["country"] if c.get("country") else ""}</span>
         <{h} class="coach__name">{c["name"]}</{h}>
         <span class="coach__line">{c["line"]}</span>
+        {f'<span class="coach__learn">{c["learn"]}</span>' if c.get("learn") else '<!-- [TBC: client] learn line -->'}
         <span class="coach__more">See profile</span>
       </a>'''
 
@@ -100,7 +101,7 @@ def coach_profile(c):
     stats = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for v, k in c["stats"])
     story = "".join(f"<p>{p}</p>" for p in c["story"])
     photos = "".join(shot(src, cap) for src, cap in c["photos"])
-    camps = "".join(camp_row(s) for s in c["camps"])
+    camps = "".join(camp_row(s) for s in c["camps"]) or f'<div class="camp-row camp-row--empty"><span class="camp-row__kicker">Coming soon</span><p>Camps with {c["first"]} will be listed here.</p></div>'
     roster = "".join(coach_card(o) for o in others)
     first = c["first"]
     body = f'''<!-- PART: coach/hero  (template for every coach profile. Profiles only: no booking or
@@ -141,17 +142,18 @@ def coach_profile(c):
      Nothing on: show only the personalised curriculum.) -->
 <section class="section theme-plum pf-train" id="train">
   <div class="container">
-    <div class="stack" style="--stack-gap:var(--space-4);margin-bottom:var(--space-8)">
+    <div class="stack pf-train__head">
       <span class="eyebrow eyebrow--accent" data-reveal>Train with {first}</span>
       <h2 data-split>On the calendar.</h2>
     </div>
     <div class="pf-train__grid">
       <div class="pf-train__camps">{camps}</div>
       <div class="stack alt-route" data-reveal>
-        <span class="alt-route__label">Personalised residential curriculum</span>
+        <span class="alt-route__label">DRONA Private</span>
         <h3>Prefer training built around you?</h3>
-        <p>Get in touch and we'll plan one with {first}.</p>
-        <a class="btn btn--outline" href="/contact/?topic=private#message">Ask about a personalised curriculum</a>
+        <p>Get in touch, and we'll plan a private residential training programme with {first}.</p>
+        <!-- [TBC: client] CTA label to be finalised -->
+        <a class="btn btn--outline" href="/contact/?topic=private#message">Get in touch</a>
       </div>
     </div>
   </div>
@@ -277,7 +279,7 @@ def crc_page(c):
 <section class="section theme-plum">
   <div class="container">
     <div class="home-head"><div class="stack home-head__text"><span class="eyebrow eyebrow--accent">Fancy a DRONA Camp instead?</span><h2 data-split>The full DRONA treatment.</h2></div><a class="btn btn--outline" href="/camps/">See all DRONA Camps</a></div>
-    <div class="camp-list">{camp_card("surf-camp-goa")}{camp_card("ski-camp-gudauri-georgia", 1)}</div>
+    <div class="camp-list">{camp_card("surf-camp-sri-lanka")}{camp_card("ski-camp-gudauri-georgia", 1)}</div>
   </div>
 </section>'''
     return f"/coach-run-camps/{c['slug']}/", {"title": f"{c['name']}, run by {co['name']} | DRONA", "desc": c["overview"], "bar": "default"}, body

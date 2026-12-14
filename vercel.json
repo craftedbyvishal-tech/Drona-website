@@ -2,19 +2,55 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/faq", "destination": "/#faq", "permanent": true },
-    { "source": "/faq/", "destination": "/#faq", "permanent": true },
-    { "source": "/book/:slug/:rest*", "destination": "/camps/:slug/", "permanent": false },
-    { "source": "/book/:slug", "destination": "/camps/:slug/", "permanent": false }
+    {
+      "source": "/camps/surf-camp-goa",
+      "destination": "/camps/surf-camp-sri-lanka/",
+      "permanent": true
+    },
+    {
+      "source": "/camps/surf-camp-goa/",
+      "destination": "/camps/surf-camp-sri-lanka/",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
+      "source": "/book/:slug/:rest*",
+      "destination": "/camps/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/book/:slug",
+      "destination": "/camps/:slug/",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     },
     {
       "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

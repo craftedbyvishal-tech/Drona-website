@@ -1,47 +1,65 @@
 <!-- Shared DRONA Camp cards: the same markup on Home and the DRONA Camps listing ({{camp_cards}}).
+     Five cards: one open camp (wide), then four "coming soon".
+     Coming soon: Gudauri ski is confirmed; the other three locations come from the client.
+     Swap a .camp--next placeholder for a real .camp--soon card once its sport and place are known.
      Keep dates and prices in step with each camp page. -->
-<div class="camp-list">
-      <article class="camp theme-light" data-reveal>
+<div class="camp-list camp-list--five">
+      <article class="camp camp--wide theme-light" data-reveal>
         <div class="camp__media">
           <img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" loading="lazy">
+          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
           <span class="camp__date" aria-hidden="true"><b>12–21</b><span>Feb 2027</span></span>
         </div>
         <div class="camp__body">
-          <span class="camp__kicker">Surf + apnea · DRONA × peakst8</span>
-          <h3 class="camp__title"><a href="/camps/surf-camp-goa/" data-cursor-free>Whitewater to judged heats.</a></h3>
+          <span class="camp__kicker">DRONA Camp · Surf + apnea</span>
+          <h3 class="camp__title"><a href="/camps/surf-camp-sri-lanka/" data-cursor-free>Surf &amp; Apnea Training</a></h3>
           <dl class="camp__facts">
-            <div><dt>Where</dt><dd>North Goa</dd></div>
+            <div><dt>Where</dt><dd>Sri Lanka</dd></div>
             <div><dt>When</dt><dd>12–21 Feb 2027</dd></div>
             <div><dt>Length</dt><dd>10 days</dd></div>
-            <div><dt>Coach</dt><dd>Coached by Appu</dd></div>
+            <div><dt>Coach</dt><dd>Appu</dd></div>
           </dl>
-          <p class="camp__req">Beginner &amp; Beginner Adv</p>
+          <p class="camp__req">Beginner &amp; Beginner Advanced</p>
           <div class="camp__foot">
             <span class="camp__price"><small>From</small>₹90,000</span>
-            <a class="btn btn--sm" href="/camps/surf-camp-goa/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--sm" href="/camps/surf-camp-sri-lanka/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </article>
 
-      <article class="camp theme-light" data-reveal style="--i:1">
+      <article class="camp camp--soon theme-light" data-reveal style="--i:1">
         <div class="camp__media">
           <img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy">
-          <span class="camp__date" aria-hidden="true"><b>8–19</b><span>Feb 2027</span></span>
+          <span class="tag camp__badge">Coming soon</span>
         </div>
         <div class="camp__body">
-          <span class="camp__kicker">Ski · With Project Caucasus</span>
-          <h3 class="camp__title"><a href="/camps/ski-camp-gudauri-georgia/" data-cursor-free>First turns to parallel.</a></h3>
-          <dl class="camp__facts">
-            <div><dt>Where</dt><dd>Gudauri, Georgia</dd></div>
-            <div><dt>When</dt><dd>8–19 Feb 2027</dd></div>
-            <div><dt>Length</dt><dd>12 days</dd></div>
-            <div><dt>Group</dt><dd>1 coach to 4 skiers</dd></div>
-          </dl>
-          <p class="camp__req">Never skied? Perfect. 18+.</p>
+          <span class="camp__kicker">DRONA Camp · Ski</span>
+          <h3 class="camp__title">Gudauri, Georgia</h3>
+          <p class="camp__req">Dates and details soon</p>
           <div class="camp__foot">
-            <span class="camp__price"><small>From</small>₹ 1,24,000</span>
-            <a class="btn btn--sm" href="/camps/ski-camp-gudauri-georgia/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="link-arrow" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">Tell me when it opens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
+      </article>
+
+      <!-- [TBC: client to send sport + location] -->
+      <article class="camp camp--next" data-reveal style="--i:2">
+        <span class="camp__kicker">Coming soon</span>
+        <h3 class="camp__title">New camp</h3>
+        <p class="camp__req">Location to be announced</p>
+      </article>
+
+      <!-- [TBC: client to send sport + location] -->
+      <article class="camp camp--next" data-reveal style="--i:3">
+        <span class="camp__kicker">Coming soon</span>
+        <h3 class="camp__title">New camp</h3>
+        <p class="camp__req">Location to be announced</p>
+      </article>
+
+      <!-- [TBC: client to send sport + location] -->
+      <article class="camp camp--next" data-reveal style="--i:4">
+        <span class="camp__kicker">Coming soon</span>
+        <h3 class="camp__title">New camp</h3>
+        <p class="camp__req">Location to be announced</p>
       </article>
     </div>
