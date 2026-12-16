@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&amp;display=swap">
-<link rel="stylesheet" href="/css/drona.css?v=29cb43ea">
-<link rel="stylesheet" href="/css/home.css?v=8ce71dc6">
-<link rel="stylesheet" href="/css/camps.css?v=a7476623">
-<link rel="stylesheet" href="/css/pages.css?v=bce4fa63">
+<link rel="stylesheet" href="/css/drona.css?v=98ecba5d">
+<link rel="stylesheet" href="/css/home.css?v=aa7ed577">
+<link rel="stylesheet" href="/css/camps.css?v=05a68e48">
+<link rel="stylesheet" href="/css/pages.css?v=e711b4a8">
 
 </head>
 <body class="chrome-light">
@@ -69,42 +69,45 @@
 
 <main id="main">
 
-<!-- PART: coach/hero  (template for every coach profile. Profiles only: no booking or
-     messaging the coach directly. "Train with" scrolls to the camps below.) -->
-<section class="theme-light pf-hero">
+<!-- PART: coach/hero -->
+<section class="theme-light pf2-hero">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><i class="breadcrumbs__sep" aria-hidden="true"></i><a href="/coaches/">Coaches</a><i class="breadcrumbs__sep" aria-hidden="true"></i><span aria-current="page">Appu</span></nav>
-    <div class="pf-hero__grid">
-      <div class="stack pf-hero__text">
-        <h1 class="pf-hero__name" data-split>Appu</h1>
-        <span class="pf-hero__role" data-reveal style="--i:2">Founder, Appu Surf Academy</span>
-        <p class="pf-hero__line" data-reveal style="--i:3">A fisherman's son who learnt to read waves before he could read words.</p>
-        <a class="btn btn--lg" href="#train" data-reveal style="--i:4">Train with Appu</a>
+    <div class="pf2-hero__grid">
+      <figure class="shot pf2-hero__photo"><img src="/assets/img/coaches/appu/appu-portrait.jpg" alt="Appu walking out of the surf with his board"><figcaption class="shot__cap">Appu walking out of the surf with his board</figcaption></figure>
+      <div class="stack pf2-hero__text">
+        <span class="pf2-hero__kicker" data-reveal>Surf · India</span>
+        <h1 class="pf2-hero__name" data-split>Appu</h1>
+        <span class="pf2-hero__role" data-reveal style="--i:2">Founder, Appu Surf Academy</span>
+        <p class="pf2-hero__line" data-reveal style="--i:3">A fisherman's son who learnt to read waves before he could read words.</p>
+        <a class="btn btn--lg pf2-hero__cta" href="#train" data-reveal style="--i:4">Train with Appu</a>
       </div>
-      <figure class="shot pf-hero__photo"><img src="/assets/img/coaches/appu/appu-portrait.jpg" alt="Appu walking out of the surf with his board"><figcaption class="shot__cap">Appu walking out of the surf with his board</figcaption></figure>
     </div>
-    <dl class="pf-stats" style="--n:5" data-stagger><div><dt>National surf champion</dt><dd>14x</dd></div><div><dt>Level 1 & 2 coach and judge</dt><dd>ISA</dd></div><div><dt>India's top female surfers coached</dt><dd>#3 #8</dd></div><div><dt>Years of surfing</dt><dd>20</dd></div><div><dt>Waves caught</dt><dd>∞</dd></div></dl>
-    <p class="pf-quals">ISA Certified Level 1 & 2 Coach · ISA Judge · 14-time national surf champion</p>
+  </div>
+</section>
+
+<!-- PART: coach/credentials -->
+<section class="theme-light pf2-creds">
+  <div class="container">
+    <dl class="pf2-stats" data-stagger><div><dd>14x</dd><dt>National surf champion</dt></div><div><dd>ISA</dd><dt>Level 1 & 2 coach and judge</dt></div><div><dd>#3 #8</dd><dt>India's top female surfers coached</dt></div><div><dd>20</dd><dt>Years of surfing</dt></div></dl>
+    <div class="pf2-quals"><span class="pf2-label">Qualifications</span><ul role="list"><li>ISA Certified Level 1 &amp; 2 Coach</li><li>ISA Judge</li><li>14-time national surf champion</li></ul></div>
   </div>
 </section>
 
 <!-- PART: coach/story  (a short quote from the coach can sit here once they give one in
      their own words. Never write one for them.) -->
-<section class="section theme-yellow pf-story">
-  <div class="container">
-    <div class="pf-story__grid">
-      <div class="stack" style="--stack-gap:var(--space-4)">
-        <span class="eyebrow" data-reveal>His story</span>
-        <h2 data-split>A life spent in the water.</h2>
-      </div>
+<section class="section theme-yellow pf2-story">
+  <div class="container pf2-story__grid">
+    <div class="stack pf2-story__text">
+      <span class="eyebrow" data-reveal>His story</span>
+      <h2 data-split>A life spent in the water.</h2>
       <div class="stack prose" data-reveal style="--i:2"><p>Growing up in a fisherman's family, the ocean was always part of Appu's life. But it took one German surfer to introduce him to a whole new way of experiencing it and quite literally change his life.</p><p>What began as curiosity soon became a lifelong pursuit. He travelled wherever the waves took him, spending long stretches on beaches, pitching tents and following the surf across the world.</p><p>That journey made him a 14-time National Surf Champion and an ISA Certified Level 1 &amp; 2 Coach and Judge.</p><p>But his impact goes beyond his own achievements. Under his guidance, India's #3 and #8 ranked female surfers found their game, along with several male surfers who went on to compete internationally.</p><p>Today, he brings that same curiosity, experience, and deep understanding of the ocean to every surfer he coaches.</p></div>
     </div>
-    <div class="pf-photos" data-stagger><figure class="shot"><img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu carving the lip of a wave" loading="lazy"><figcaption class="shot__cap">Appu carving the lip of a wave</figcaption></figure><figure class="shot"><img src="/assets/img/coaches/appu/appu-board.jpg" alt="Appu walking out of the sea with his board" loading="lazy"><figcaption class="shot__cap">Appu walking out of the sea with his board</figcaption></figure><figure class="shot"><img src="/assets/img/coaches/appu/appu-laugh.jpg" alt="Appu laughing on the beach after a session" loading="lazy"><figcaption class="shot__cap">Appu laughing on the beach after a session</figcaption></figure></div>
+    <div class="pf2-story__photos"><div class="slides pf2-slides" data-slides><div class="slides__track" id="appu-photos" tabindex="0" role="region" aria-label="Photos of Appu"><figure class="shot slides__item"><img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu carving the lip of a wave" loading="lazy"></figure><figure class="shot slides__item"><img src="/assets/img/coaches/appu/appu-board.jpg" alt="Appu walking out of the sea with his board" loading="lazy"></figure><figure class="shot slides__item"><img src="/assets/img/coaches/appu/appu-laugh.jpg" alt="Appu laughing on the beach after a session" loading="lazy"></figure></div><div class="slides__controls"><div class="rail-progress"><i></i></div><div class="rail-nav" data-slides-nav="#appu-photos"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div></div>
   </div>
 </section>
 
-<!-- PART: coach/train  (DYNAMIC: the DRONA Camps this coach is on; each hides when it ends.
-     Nothing on: show only the personalised curriculum.) -->
+<!-- PART: coach/train  (DYNAMIC: the DRONA Camps this coach is on; each hides when it ends.) -->
 <section class="section theme-plum pf-train" id="train">
   <div class="container">
     <div class="stack pf-train__head">
@@ -112,39 +115,47 @@
       <h2 data-split>On the calendar.</h2>
     </div>
     <div class="pf-train__grid">
-      <div class="pf-train__camps"><article class="camp-row">
-          <figure class="shot"><img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" loading="lazy"><figcaption class="shot__cap">Appu, the camp's surf coach, carving a wave</figcaption></figure>
-          <div class="stack camp-row__body">
-            <span class="camp-row__kicker">DRONA Camp · Surf + apnea</span>
-            <h3><a href="/camps/surf-camp-sri-lanka/">Surf &amp; Apnea Training</a></h3>
-            <p class="camp-row__meta">Sri Lanka · 12–21 Feb 2027 · 10 days · Beginner &amp; Beginner Advanced</p>
-            <div class="camp-row__foot">
-              <span class="price-from">From<b>₹ 90,000</b></span>
-              <a class="btn btn--sm" href="/camps/surf-camp-sri-lanka/">See the camp</a>
-            </div>
-          </div>
-        </article></div>
+      <div class="pf-train__camps"><div class="camp-row camp-row--empty"><span class="camp-row__kicker">Coming soon</span><p>Camps with Appu will be listed here.</p></div></div>
       <div class="stack alt-route" data-reveal>
         <span class="alt-route__label">DRONA Private</span>
         <h3>Prefer training built around you?</h3>
         <p>Get in touch, and we'll plan a private residential training programme with Appu.</p>
-        <!-- [TBC: client] CTA label to be finalised -->
         <a class="btn btn--outline" href="/contact/?topic=private#message">Get in touch</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PART: coach/others -->
-<section class="section theme-light">
+<!-- PART: coach/others  (a swipeable rail on phones) -->
+<section class="section theme-light pf2-others">
   <div class="container">
-    <div class="pf-others">
-      <div class="stack pf-others__head"><h2>Meet the other coaches</h2><a class="link-arrow" href="/coaches/">All coaches <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <div class="coach-grid pf-others__grid" data-stagger><a class="coach" href="/coaches/levan/" data-sport="ski">
+    <div class="rule-head"><h2>Meet the other coaches</h2><a class="link-arrow" href="/coaches/">All coaches <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="coach-grid pf2-others__rail" data-stagger><a class="coach" href="/coaches/levan/" data-sport="ski">
         <figure class="shot"><img src="/assets/img/coaches/levan/levan-portrait.jpg" alt="Levan Eristavi" loading="lazy"><figcaption class="shot__cap">Levan Eristavi</figcaption></figure>
         <span class="coach__sport">Ski · Georgia</span>
         <h3 class="coach__name">Levan Eristavi</h3>
         <span class="coach__line">On skis since the age of three. BASI Level 4, the highest there is. Coached the Tbilisi Ski Team to the Georgian Championship.</span>
+        <!-- [TBC: client] learn line -->
+        <span class="coach__more">See profile</span>
+      </a><a class="coach" href="/coaches/mariam/" data-sport="ski">
+        <figure class="shot"><img src="/assets/img/coaches/mariam/mariam-portrait.jpg" alt="Mariam Tatrishvili" loading="lazy"><figcaption class="shot__cap">Mariam Tatrishvili</figcaption></figure>
+        <span class="coach__sport">Ski · Georgia</span>
+        <h3 class="coach__name">Mariam Tatrishvili</h3>
+        <span class="coach__line">Full coaching seasons in South Korea and Japan. Runs pre-exam training for BASI Level 1 courses.</span>
+        <!-- [TBC: client] learn line -->
+        <span class="coach__more">See profile</span>
+      </a><a class="coach" href="/coaches/toma/" data-sport="ski">
+        <figure class="shot"><img src="/assets/img/coaches/toma/toma-portrait.jpg" alt="Toma Imedashvili" loading="lazy"><figcaption class="shot__cap">Toma Imedashvili</figcaption></figure>
+        <span class="coach__sport">Ski · Georgia</span>
+        <h3 class="coach__name">Toma Imedashvili</h3>
+        <span class="coach__line">Raced for the Tbilisi Ski Team at the Georgian nationals. Now competes in Freeride World Tour qualifiers.</span>
+        <!-- [TBC: client] learn line -->
+        <span class="coach__more">See profile</span>
+      </a><a class="coach" href="/coaches/luka/" data-sport="ski">
+        <figure class="shot"><img src="/assets/img/coaches/luka/luka-portrait.jpg" alt="Luka Dulati" loading="lazy"><figcaption class="shot__cap">Luka Dulati</figcaption></figure>
+        <span class="coach__sport">Ski · Georgia</span>
+        <h3 class="coach__name">Luka Dulati</h3>
+        <span class="coach__line">Former U16 Georgian national team racer. Coaches the Tbilisi Ski Team's U14 and U16 squads.</span>
         <!-- [TBC: client] learn line -->
         <span class="coach__more">See profile</span>
       </a><a class="coach" href="/coaches/varghese/" data-sport="freediving">
@@ -155,7 +166,6 @@
         <!-- [TBC: client] learn line -->
         <span class="coach__more">See profile</span>
       </a></div>
-    </div>
   </div>
 </section>
 
@@ -197,9 +207,9 @@
 
 
 <script src="/vendor/lenis/lenis.min.js?v=3c768f84"></script>
-<script src="/js/drona.js?v=5a7880c8"></script>
-<script src="/js/home.js?v=c4e9dd3f"></script>
-<script src="/js/camps.js?v=f35e90e7"></script>
-<script src="/js/pages.js?v=7f6486d6"></script>
+<script src="/js/drona.js?v=82c6c2a9"></script>
+<script src="/js/home.js?v=f639fb82"></script>
+<script src="/js/camps.js?v=4b73b80b"></script>
+<script src="/js/pages.js?v=8025a7d2"></script>
 </body>
 </html>

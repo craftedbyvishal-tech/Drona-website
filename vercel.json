@@ -3,14 +3,14 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/camps/surf-camp-goa",
-      "destination": "/camps/surf-camp-sri-lanka/",
-      "permanent": true
+      "source": "/camps/surf-camp-:rest",
+      "destination": "/camps/",
+      "permanent": false
     },
     {
-      "source": "/camps/surf-camp-goa/",
-      "destination": "/camps/surf-camp-sri-lanka/",
-      "permanent": true
+      "source": "/camps/surf-camp-:rest/",
+      "destination": "/camps/",
+      "permanent": false
     },
     {
       "source": "/faq",

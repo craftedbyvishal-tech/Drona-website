@@ -61,7 +61,7 @@ def bar(meta):
         return f'''<!-- Mobile: booking bar after the hero -->
 <div class="sticky-cta" data-sticky-cta aria-hidden="true">
   <div class="book-bar">
-    <span class="book-bar__price"><small>From</small>{meta["price"]}</span>
+    <span class="book-bar__price"><small data-pick-label="Selected">From</small><span data-pick-price>{meta["price"]}</span></span>
     <a class="btn btn--sm" href="https://wa.me/919870046288" data-whatsapp="{meta["book_wa"]}" data-wa-intent="book" tabindex="-1">Book on WhatsApp</a>
   </div>
 </div>

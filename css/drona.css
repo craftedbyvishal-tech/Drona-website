@@ -1820,7 +1820,7 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
   .shot__cap, figcaption, .hero__scroll, dt, .legal-table th, .legal__toc b,
   .card__meta, .stat__label, .quote__cite, .marquee__item, .divider,
   .difficulty__label, .progress-label, .reticle__label, .post__meta,
-  .review-score span, .ph__kind, .pf-quals, .sport-strip span, .dropdown__title,
+  .review-score span, .ph__kind, .pf2-label, .sport-strip span, .dropdown__title,
   .seats__label, .glance-legend, .camp__date span, .lightbox p,
   .book-card__price small, .camp__price small, .book-bar__price small,
   .mark-text, .uppercase) {
@@ -1829,7 +1829,7 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
 :root:root :is(.deal__num, .camp__date b, .camp__price, .book-card__price,
   .book-bar__price, .price__amount, .card__price, .stat__num, .card__count,
   .glance td:first-child, .day-table td:first-child, .apnea-table td:first-child,
-  .base__prices dd, .crc-date__price, .crc-date b, .summary__lines dd, .pf-stats dd,
+  .base__prices dd, .crc-date__price, .crc-date b, .summary__lines dd, .pf2-stats dd,
   .price-from b, .review-score b, .itinerary__day, .camp-close__meta,
   .camp-filter__count, .days .accordion__summary small, .article__steps li::before,
   .range-output, .stepper output) {

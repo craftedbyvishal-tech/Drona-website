@@ -79,3 +79,8 @@ All from **Pexels** (free Pexels Licence). Files in `/assets/img/about/`.
 | ski-instructor.jpg | pexels.com/photo/15324807 (instructor and beginner) | Gudauri camp slideshow |
 | gudauri-slopes.jpg | pexels.com/photo/34705845 (Gudauri, Georgia) | Gudauri camp slideshow |
 | ski-village.jpg | pexels.com/photo/40272427 (snowy chalets) | Gudauri camp slideshow |
+
+## Coach photos, Project Caucasus (16 Dec 2026)
+Real photos from each coach's Project Caucasus profile PDF, supplied by the client:
+assets/img/coaches/{mariam,toma,luka}/*-portrait.jpg and *-skiing.jpg.
+coach-mariam.jpg, coach-toma.jpg and coach-luka.jpg in this folder are Unsplash stand-ins and are no longer used.

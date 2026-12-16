@@ -489,3 +489,64 @@ body.menu-open .site-header { top: 0; }
 .read-more { margin-top: calc(var(--space-2) * -1); padding: 0; border: 0; background: none; color: var(--fg-muted); font: inherit; font-size: var(--text-xs); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .read-more:hover { color: var(--fg); }
 .programmes .do .link-arrow { margin-top: var(--space-2); }
+
+/* ---- Card rails (Dec 2026, "reduce the scroll"): one row of equal cards that
+   scrolls sideways, with arrows and a progress line (js/home.js data-rail-nav /
+   data-rail-progress). Used for Home coaches and Home camps; adding a card never
+   adds height. ---- */
+.card-rail {
+  --per: 4;
+  display: grid; grid-auto-flow: column; grid-template-columns: none;
+  grid-auto-columns: calc((100% - (var(--per) - 1) * var(--grid-gap)) / var(--per));
+  gap: var(--grid-gap); align-items: stretch;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  scrollbar-width: none; padding-block: 4px 12px; /* room for card shadow */
+}
+.card-rail::-webkit-scrollbar { display: none; }
+.card-rail > * { scroll-snap-align: start; min-width: 0; }
+.card-rail--coaches { --per: 5; }
+.card-rail--coaches .coach .shot { aspect-ratio: 4 / 5; margin-bottom: var(--space-3); }
+.card-rail--coaches .coach .shot > img { object-position: 50% 25%; }
+.card-rail--coaches .coach__name { font-size: var(--text-h5); }
+.card-rail--coaches .coach__line { font-size: var(--text-sm); }
+@media (max-width: 1199px) { .card-rail { --per: 3; } .card-rail--coaches { --per: 4; } }
+@media (max-width: 860px)  { .card-rail { --per: 2.2; } .card-rail--coaches { --per: 2.6; } }
+@media (max-width: 560px)  {
+  .card-rail, .card-rail--coaches { --per: 1.35; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .card-rail--coaches { --per: 1.8; }
+}
+.card-rail__controls { display: flex; align-items: center; gap: var(--space-6); margin-top: var(--space-5); }
+.card-rail__controls .rail-progress { flex: 1; margin-top: 0; }
+.card-rail__controls .rail-nav { flex-shrink: 0; }
+
+/* ---- Camp cards: one template, equal weight. Open and coming-soon camps are the
+   same size; only the badge and the foot differ. ---- */
+.camp-list--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .camp-list--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px)  { .camp-list--grid { grid-template-columns: minmax(0, 1fr); } }
+.camp .camp__media, .camp--soon .camp__media { aspect-ratio: 16 / 10; }
+.camp .camp__title, .camp--soon .camp__title { font-size: var(--text-h5); }
+.camp .camp__facts { padding-block: var(--space-3); }
+.camp__foot .link-arrow { position: relative; z-index: 2; }
+.card-rail .camp { box-shadow: var(--shadow-sm, 0 1px 3px rgb(0 0 0 / 0.12)); }
+.card-rail .camp:hover { transform: translateY(-2px); }
+
+/* ---- Coming-soon camp: a photo card (Dec 2026). Same slot as an open camp, but with
+   only a name and a place to show, the photo fills the card and the text sits on it,
+   so there is no empty white space. ---- */
+.camp--soon { min-height: 24rem; background: var(--drona-black); color: var(--drona-ivory); justify-content: flex-end; }
+.camp--soon .camp__media { position: absolute; inset: 0; aspect-ratio: auto; }
+.camp--soon .camp__media > img { filter: grayscale(0.35); }
+.camp--soon .camp__media::after { background: linear-gradient(0deg, rgb(21 21 21 / 0.92) 0%, rgb(21 21 21 / 0.55) 38%, rgb(21 21 21 / 0) 68%); }
+.camp--soon .camp__body { position: relative; z-index: 1; flex: 0 0 auto; gap: var(--space-2); padding: var(--space-6) var(--space-5) var(--space-5); }
+.camp--soon .camp__badge { background: var(--drona-ivory); color: var(--drona-black); }
+.camp__where { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--drona-yellow); }
+.camp--soon .camp__title { font-size: var(--text-h4); color: var(--drona-ivory); }
+.camp--soon .camp__foot { margin-top: var(--space-3); padding-top: var(--space-3); border-top: var(--border-thin) solid rgb(239 239 239 / 0.25); }
+.camp--soon .link-arrow { color: var(--drona-ivory); }
+.camp--soon .link-arrow:hover { color: var(--drona-yellow); }
+.camp--soon:hover .camp__media > img { filter: none; }
+@media (max-width: 600px) { .camp--soon { min-height: 20rem; } }
+/* text area on coming-soon cards: near-solid behind the text so bright photo
+   detail (surf foam, snow) never speckles through under the link */
+.camp--soon .camp__media::after { background: linear-gradient(0deg, rgb(21 21 21 / 0.97) 0%, rgb(21 21 21 / 0.94) 30%, rgb(21 21 21 / 0.6) 52%, rgb(21 21 21 / 0) 75%); }

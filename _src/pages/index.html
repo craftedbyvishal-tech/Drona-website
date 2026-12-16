@@ -32,7 +32,7 @@
   <div class="container">
     <div class="home-head home-head--split">
       <div class="stack home-head__text">
-        <span class="eyebrow eyebrow--accent" data-reveal>Coaches</span>
+        <span class="eyebrow eyebrow--accent" data-reveal>Who we are</span>
         <h2 data-split>Coaches, not just instructors.</h2>
       </div>
       <div class="stack home-head__body">
@@ -40,9 +40,11 @@
         <a class="btn btn--outline" href="/coaches/" data-reveal style="--i:3">Meet the Coaches</a>
       </div>
     </div>
-    <div class="coach-grid coach-grid--three" data-stagger>
+    <!-- one row that scrolls sideways, however many coaches there are -->
+    <div class="card-rail card-rail--coaches" id="home-coach-rail" data-stagger>
       {{coach_cards}}
     </div>
+    <div class="card-rail__controls"><div class="rail-progress" data-rail-progress="#home-coach-rail"><i></i></div><div class="rail-nav" data-rail-nav="#home-coach-rail"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous coaches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next coaches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
   </div>
 </section>
 
@@ -99,7 +101,11 @@
       </div>
     </div>
 
+    <!-- one row of equal camp cards that scrolls sideways (same cards as the Camps page) -->
+    <div class="card-rail card-rail--camps" id="home-camp-rail">
     {{camp_cards}}
+    </div>
+    <div class="card-rail__controls"><div class="rail-progress" data-rail-progress="#home-camp-rail"><i></i></div><div class="rail-nav" data-rail-nav="#home-camp-rail"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous camp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next camp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
   </div>
 </section>
 
@@ -121,13 +127,13 @@
     </div>
 
     <div class="sport-grid sport-grid--compact" data-stagger>
-      <a class="sport" href="/camps/surf-camp-sri-lanka/">
-        <span class="sport__media"><img src="/assets/img/camps/surf/surf-varkala-run.jpg" alt="A surfer running into the sea with his board" loading="lazy"><span class="tag tag--yellow sport__tag"><span class="tag__dot" aria-hidden="true"></span>DRONA Camp · Feb 2027</span></span>
+      <a class="sport" href="/coaches/appu/">
+        <span class="sport__media"><img src="/assets/img/camps/surf/surf-varkala-run.jpg" alt="A surfer running into the sea with his board" loading="lazy"><span class="tag sport__tag sport__tag--soon">Camp coming soon</span></span>
         <h3 class="sport__name">Surfing</h3>
         <p class="sport__line">Read the ocean. Find your wave.</p>
       </a>
-      <a class="sport" href="/coaches/levan/">
-        <span class="sport__media"><img src="/assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy"><span class="tag sport__tag sport__tag--soon">Camp coming soon</span></span>
+      <a class="sport" href="/camps/ski-camp-gudauri-georgia/">
+        <span class="sport__media"><img src="/assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy"><span class="tag tag--yellow sport__tag"><span class="tag__dot" aria-hidden="true"></span>DRONA Camp · Feb 2027</span></span>
         <h3 class="sport__name">Skiing</h3>
         <p class="sport__line">From first turns to mountain freedom.</p>
       </a>

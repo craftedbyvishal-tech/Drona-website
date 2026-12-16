@@ -1,65 +1,78 @@
-<!-- Shared DRONA Camp cards: the same markup on Home and the DRONA Camps listing ({{camp_cards}}).
-     Five cards: one open camp (wide), then four "coming soon".
-     Coming soon: Gudauri ski is confirmed; the other three locations come from the client.
-     Swap a .camp--next placeholder for a real .camp--soon card once its sport and place are known.
-     Keep dates and prices in step with each camp page. -->
-<div class="camp-list camp-list--five">
-      <article class="camp camp--wide theme-light" data-reveal>
+<!-- Shared DRONA Camp cards ({{camp_cards}}): the same cards on Home (a swipeable rail) and the
+     DRONA Camps listing (a grid). CARDS ONLY: the page around them decides the layout.
+     CMS model: one card template, every camp the same size, ordered by start date. Fields:
+       status        open | soon     (open: white card with "Booking open" badge, facts, price, See the camp.
+                                      soon: photo card, same size: "Coming soon", location, name, Notify me on WhatsApp)
+       sport, title, image, where     (all camps)
+       when, length, coach, level, price_from, page   (open camps only)
+     Two camps open at once is just two "open" cards side by side: no layout change.
+     Client's Camps Listing copy (16 Dec 2026): only Gudauri is open; the four others show
+     no dates, prices or coaches until confirmed. -->
+      <article class="camp theme-light" data-status="open" data-reveal style="--i:0">
         <div class="camp__media">
-          <img src="/assets/img/coaches/appu/appu-surfing.jpg" alt="Appu, the camp's surf coach, carving a wave" loading="lazy">
+          <img src="/assets/img/home/camp-ski.jpg" alt="A coach leading two skiers down a groomed run" loading="lazy">
           <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
-          <span class="camp__date" aria-hidden="true"><b>12–21</b><span>Feb 2027</span></span>
-        </div>
-        <div class="camp__body">
-          <span class="camp__kicker">DRONA Camp · Surf + apnea</span>
-          <h3 class="camp__title"><a href="/camps/surf-camp-sri-lanka/" data-cursor-free>Surf &amp; Apnea Training</a></h3>
-          <dl class="camp__facts">
-            <div><dt>Where</dt><dd>Sri Lanka</dd></div>
-            <div><dt>When</dt><dd>12–21 Feb 2027</dd></div>
-            <div><dt>Length</dt><dd>10 days</dd></div>
-            <div><dt>Coach</dt><dd>Appu</dd></div>
-          </dl>
-          <p class="camp__req">Beginner &amp; Beginner Advanced</p>
-          <div class="camp__foot">
-            <span class="camp__price"><small>From</small>₹90,000</span>
-            <a class="btn btn--sm" href="/camps/surf-camp-sri-lanka/">See the camp <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="camp camp--soon theme-light" data-reveal style="--i:1">
-        <div class="camp__media">
-          <img src="/assets/img/home/camp-ski.jpg" alt="Coach leading two skiers down a groomed run" loading="lazy">
-          <span class="tag camp__badge">Coming soon</span>
         </div>
         <div class="camp__body">
           <span class="camp__kicker">DRONA Camp · Ski</span>
-          <h3 class="camp__title">Gudauri, Georgia</h3>
-          <p class="camp__req">Dates and details soon</p>
+          <h3 class="camp__title"><a href="/camps/ski-camp-gudauri-georgia/" data-cursor-free>Gudauri Ski Camp</a></h3>
+          <dl class="camp__facts"><div><dt>Where</dt><dd>Gudauri, Georgia</dd></div><div><dt>When</dt><dd>February 2027</dd></div><div><dt>Length</dt><dd>12 days · 11 nights</dd></div><div><dt>Coach</dt><dd>Levan Eristavi &amp; team</dd></div></dl>
+          <p class="camp__req">Beginner &amp; Beginner Advanced</p>
           <div class="camp__foot">
-            <a class="link-arrow" href="https://wa.me/919870046288" data-whatsapp="the Gudauri ski camp">Tell me when it opens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <span class="camp__price"><small>From, per person</small>₹3,85,000</span>
+            <a class="btn btn--sm" href="/camps/ski-camp-gudauri-georgia/">See the camp</a>
           </div>
         </div>
       </article>
-
-      <!-- [TBC: client to send sport + location] -->
-      <article class="camp camp--next" data-reveal style="--i:2">
-        <span class="camp__kicker">Coming soon</span>
-        <h3 class="camp__title">New camp</h3>
-        <p class="camp__req">Location to be announced</p>
+      <article class="camp camp--soon theme-light" data-status="soon" data-reveal style="--i:1">
+        <div class="camp__media">
+          <img src="/assets/img/camps/surf/surf-puducherry-dawn.jpg" alt="A surfer in the water at dawn" loading="lazy">
+          <span class="tag camp__badge">Coming soon</span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__where">Sri Lanka</span>
+          <h3 class="camp__title">Surf &amp; Introduction to Freediving</h3>
+          <div class="camp__foot">
+            <a class="link-arrow" href="https://wa.me/919870046288" data-whatsapp="Surf &amp; Introduction to Freediving (Sri Lanka)" data-wa-intent="notify">Notify me when it opens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
       </article>
-
-      <!-- [TBC: client to send sport + location] -->
-      <article class="camp camp--next" data-reveal style="--i:3">
-        <span class="camp__kicker">Coming soon</span>
-        <h3 class="camp__title">New camp</h3>
-        <p class="camp__req">Location to be announced</p>
+      <article class="camp camp--soon theme-light" data-status="soon" data-reveal style="--i:2">
+        <div class="camp__media">
+          <img src="/assets/img/home/sport-equestrian.jpg" alt="A rider and horse clearing a fence" loading="lazy">
+          <span class="tag camp__badge">Coming soon</span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__where">Pune, India</span>
+          <h3 class="camp__title">Equestrian</h3>
+          <div class="camp__foot">
+            <a class="link-arrow" href="https://wa.me/919870046288" data-whatsapp="Equestrian (Pune)" data-wa-intent="notify">Notify me when it opens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
       </article>
-
-      <!-- [TBC: client to send sport + location] -->
-      <article class="camp camp--next" data-reveal style="--i:4">
-        <span class="camp__kicker">Coming soon</span>
-        <h3 class="camp__title">New camp</h3>
-        <p class="camp__req">Location to be announced</p>
+      <article class="camp camp--soon theme-light" data-status="soon" data-reveal style="--i:3">
+        <div class="camp__media">
+          <img src="/assets/img/edu/sailing-school.jpg" alt="Young sailors learning to handle dinghies on the water" loading="lazy">
+          <span class="tag camp__badge">Coming soon</span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__where">Mumbai, India</span>
+          <h3 class="camp__title">Sailing</h3>
+          <div class="camp__foot">
+            <a class="link-arrow" href="https://wa.me/919870046288" data-whatsapp="Sailing (Mumbai)" data-wa-intent="notify">Notify me when it opens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
       </article>
-    </div>
+      <article class="camp camp--soon theme-light" data-status="soon" data-reveal style="--i:4">
+        <div class="camp__media">
+          <img src="/assets/img/home/sport-freediving.jpg" alt="A freediver in long fins descending through blue water" loading="lazy">
+          <span class="tag camp__badge">Coming soon</span>
+        </div>
+        <div class="camp__body">
+          <span class="camp__where">Lakshadweep, India</span>
+          <h3 class="camp__title">Freediving</h3>
+          <div class="camp__foot">
+            <a class="link-arrow" href="https://wa.me/919870046288" data-whatsapp="Freediving (Lakshadweep)" data-wa-intent="notify">Notify me when it opens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </article>

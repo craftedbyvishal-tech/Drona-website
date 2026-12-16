@@ -2,6 +2,9 @@
 from data import CAMPS, COACHES, COACH, CRC, CRC_BY, POSTS, POST
 from posts import BODIES
 from legal import LEGAL
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 SEP = '<i class="breadcrumbs__sep" aria-hidden="true"></i>'
@@ -63,6 +66,8 @@ def post_card(p, cls="post"):
 def shot(src, cap, cls="shot", eager=False):
     """An image slot. With no photo yet it shows the caption: the shot list."""
     lazy = "" if eager else ' loading="lazy"'
+    if src and src.startswith("/") and not (ROOT / src.lstrip("/")).exists():
+        src = None  # photo not added yet: show the caption (the shot list) instead of a broken image
     img = f'<img src="{src}" alt="{cap}"{lazy}>' if src else ""
     return f'<figure class="{cls}">{img}<figcaption class="shot__cap">{cap}</figcaption></figure>'
 
@@ -97,49 +102,62 @@ def camp_row(slug):
 
 
 def coach_profile(c):
+    """Coach profile, redesigned Dec 2026 (client: "on phone it's not looking good").
+    Mobile first: portrait on top, then name, credentials as a compact strip, a short story
+    beside one action photo, what you can train with them, and the other coaches as a rail.
+    Profiles only: no booking or messaging the coach directly."""
     others = [o for o in COACHES if o["slug"] != c["slug"]]
-    stats = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for v, k in c["stats"])
+    stats = "".join(f'<div><dd>{v}</dd><dt>{k}</dt></div>' for v, k in c["stats"])
+    quals = "".join(f"<li>{q}</li>" for q in c["quals"])
     story = "".join(f"<p>{p}</p>" for p in c["story"])
-    photos = "".join(shot(src, cap) for src, cap in c["photos"])
+    pics = [(src, cap) for src, cap in c["photos"] if src and (ROOT / src.lstrip("/")).exists()]
+    sid = f'{c["slug"]}-photos'
+    items = "".join(f'<figure class="shot slides__item"><img src="{src}" alt="{cap}" loading="lazy"></figure>' for src, cap in pics)
+    nav = f'''<div class="slides__controls"><div class="rail-progress"><i></i></div><div class="rail-nav" data-slides-nav="#{sid}"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next photo">{ARROW}</button></div></div>''' if len(pics) > 1 else ""
+    photos = f'''<div class="slides pf2-slides" data-slides><div class="slides__track" id="{sid}" tabindex="0" role="region" aria-label="Photos of {c["first"]}">{items}</div>{nav}</div>''' if pics else ""
     camps = "".join(camp_row(s) for s in c["camps"]) or f'<div class="camp-row camp-row--empty"><span class="camp-row__kicker">Coming soon</span><p>Camps with {c["first"]} will be listed here.</p></div>'
     roster = "".join(coach_card(o) for o in others)
     first = c["first"]
-    body = f'''<!-- PART: coach/hero  (template for every coach profile. Profiles only: no booking or
-     messaging the coach directly. "Train with" scrolls to the camps below.) -->
-<section class="theme-light pf-hero">
+    pronoun = c.get("story_label", "His story")
+    return f"/coaches/{c['slug']}/", {"title": c["seo_title"], "desc": c["desc"], "bar": "default", "chrome": "light"}, f'''<!-- PART: coach/hero -->
+<section class="theme-light pf2-hero">
   <div class="container">
     {crumbs(("Home", "/"), ("Coaches", "/coaches/"), (first, ""))}
-    <div class="pf-hero__grid">
-      <div class="stack pf-hero__text">
-        <h1 class="pf-hero__name" data-split>{c["name"]}</h1>
-        <span class="pf-hero__role" data-reveal style="--i:2">{c["badge"]}</span>
-        <p class="pf-hero__line" data-reveal style="--i:3">{c["hero"]}</p>
-        <a class="btn btn--lg" href="#train" data-reveal style="--i:4">Train with {first}</a>
+    <div class="pf2-hero__grid">
+      {shot(c["photo"], c["photo_cap"], "shot pf2-hero__photo", eager=True)}
+      <div class="stack pf2-hero__text">
+        <span class="pf2-hero__kicker" data-reveal>{c["sport"]} · {c["country"]}</span>
+        <h1 class="pf2-hero__name" data-split>{c["name"]}</h1>
+        <span class="pf2-hero__role" data-reveal style="--i:2">{c["badge"]}</span>
+        <p class="pf2-hero__line" data-reveal style="--i:3">{c["hero"]}</p>
+        <a class="btn btn--lg pf2-hero__cta" href="#train" data-reveal style="--i:4">Train with {first}</a>
       </div>
-      {shot(c["photo"], c["photo_cap"], "shot pf-hero__photo", eager=True)}
     </div>
-    <dl class="pf-stats" style="--n:{len(c["stats"])}" data-stagger>{stats}</dl>
-    <p class="pf-quals">{c["quals"]}</p>
+  </div>
+</section>
+
+<!-- PART: coach/credentials -->
+<section class="theme-light pf2-creds">
+  <div class="container">
+    <dl class="pf2-stats" data-stagger>{stats}</dl>
+    {f'<div class="pf2-quals"><span class="pf2-label">Qualifications</span><ul role="list">{quals}</ul></div>' if quals else ""}
   </div>
 </section>
 
 <!-- PART: coach/story  (a short quote from the coach can sit here once they give one in
      their own words. Never write one for them.) -->
-<section class="section theme-yellow pf-story">
-  <div class="container">
-    <div class="pf-story__grid">
-      <div class="stack" style="--stack-gap:var(--space-4)">
-        <span class="eyebrow" data-reveal>{c.get("story_label", "His story")}</span>
-        <h2 data-split>{c["story_h"]}</h2>
-      </div>
+<section class="section theme-yellow pf2-story">
+  <div class="container pf2-story__grid">
+    <div class="stack pf2-story__text">
+      <span class="eyebrow" data-reveal>{pronoun}</span>
+      <h2 data-split>{c["story_h"]}</h2>
       <div class="stack prose" data-reveal style="--i:2">{story}</div>
     </div>
-    <div class="pf-photos" data-stagger>{photos}</div>
+    <div class="pf2-story__photos">{photos}</div>
   </div>
 </section>
 
-<!-- PART: coach/train  (DYNAMIC: the DRONA Camps this coach is on; each hides when it ends.
-     Nothing on: show only the personalised curriculum.) -->
+<!-- PART: coach/train  (DYNAMIC: the DRONA Camps this coach is on; each hides when it ends.) -->
 <section class="section theme-plum pf-train" id="train">
   <div class="container">
     <div class="stack pf-train__head">
@@ -152,23 +170,19 @@ def coach_profile(c):
         <span class="alt-route__label">DRONA Private</span>
         <h3>Prefer training built around you?</h3>
         <p>Get in touch, and we'll plan a private residential training programme with {first}.</p>
-        <!-- [TBC: client] CTA label to be finalised -->
         <a class="btn btn--outline" href="/contact/?topic=private#message">Get in touch</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PART: coach/others -->
-<section class="section theme-light">
+<!-- PART: coach/others  (a swipeable rail on phones) -->
+<section class="section theme-light pf2-others">
   <div class="container">
-    <div class="pf-others">
-      <div class="stack pf-others__head"><h2>Meet the other coaches</h2><a class="link-arrow" href="/coaches/">All coaches {ARROW}</a></div>
-      <div class="coach-grid pf-others__grid" data-stagger>{roster}</div>
-    </div>
+    <div class="rule-head"><h2>Meet the other coaches</h2><a class="link-arrow" href="/coaches/">All coaches {ARROW}</a></div>
+    <div class="coach-grid pf2-others__rail" data-stagger>{roster}</div>
   </div>
 </section>'''
-    return f"/coaches/{c['slug']}/", {"title": c["seo_title"], "desc": c["desc"], "bar": "default", "chrome": "light"}, body
 
 
 # ---------------------------------------------------------------------------
@@ -279,7 +293,7 @@ def crc_page(c):
 <section class="section theme-plum">
   <div class="container">
     <div class="home-head"><div class="stack home-head__text"><span class="eyebrow eyebrow--accent">Fancy a DRONA Camp instead?</span><h2 data-split>The full DRONA treatment.</h2></div><a class="btn btn--outline" href="/camps/">See all DRONA Camps</a></div>
-    <div class="camp-list">{camp_card("surf-camp-sri-lanka")}{camp_card("ski-camp-gudauri-georgia", 1)}</div>
+    <div class="camp-list">{camp_card("ski-camp-gudauri-georgia")}</div>
   </div>
 </section>'''
     return f"/coach-run-camps/{c['slug']}/", {"title": f"{c['name']}, run by {co['name']} | DRONA", "desc": c["overview"], "bar": "default"}, body

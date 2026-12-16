@@ -262,3 +262,42 @@
     });
   });
 })();
+
+/* ---------- Camp package picker (Gudauri: hotel x coaching) ----------
+   The chosen package shows in the summary under the picker, the booking card,
+   the phone booking bar, and goes into every "Book on WhatsApp" message on the page. */
+(() => {
+  "use strict";
+  const pick = document.querySelector("[data-stay-pick]");
+  if (!pick) return;
+  const radios = [...pick.querySelectorAll('input[type="radio"]')];
+  const cards = [...pick.querySelectorAll(".stay-card")];
+  let touched = false;
+  const update = () => {
+    const r = radios.find((x) => x.checked) || radios[0];
+    const { tier, hotel, coaching, price } = r.dataset;
+    const name = `${tier} · ${hotel} · ${coaching}`;
+    cards.forEach((c) => c.classList.toggle("is-selected", c.contains(r)));
+    document.querySelectorAll("[data-pick-name]").forEach((el) => { el.textContent = name; });
+    document.querySelectorAll("[data-pick-price]").forEach((el) => { el.textContent = price; });
+    if (touched) document.querySelectorAll("[data-pick-label]").forEach((el) => { el.textContent = el.dataset.pickLabel || "Your selection, per person"; });
+    const text = `Hi DRONA, I'd like to book the Gudauri Ski Camp: ${tier} (${hotel}), ${coaching.toLowerCase()}, ${price.replace(/\s/g, "")} per person.`;
+    document.querySelectorAll('a[data-wa-intent="book"]').forEach((a) => {
+      const base = (a.getAttribute("href") || "https://wa.me/919870046288").split("?")[0];
+      a.href = `${base}?text=${encodeURIComponent(text)}`;
+    });
+  };
+  radios.forEach((r) => r.addEventListener("change", () => { touched = true; update(); }));
+  // a click anywhere on a hotel card picks that hotel (keeping shared/private as it was)
+  cards.forEach((c) => c.addEventListener("click", (e) => {
+    if (e.target.closest("label, input")) return;
+    const cur = radios.find((x) => x.checked);
+    const same = cur && c.contains(cur);
+    if (same) return;
+    const want = cur?.dataset.coaching;
+    const r = [...c.querySelectorAll("input")].find((x) => x.dataset.coaching === want) || c.querySelector("input");
+    r.checked = true; touched = true; update();
+  }));
+  // run after home.js has set the default WhatsApp links
+  if (document.readyState === "complete") update(); else addEventListener("load", update);
+})();

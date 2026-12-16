@@ -19,8 +19,12 @@
   const WHATSAPP_NUMBER = "919870046288";
   $$("[data-whatsapp]").forEach((a) => {
     const sport = a.dataset.whatsapp;
-    const verb = a.dataset.waIntent === "book" ? "book" : "ask about";
-    const text = sport ? `Hi DRONA, I'd like to ${verb} ${sport}.` : "";
+    const intent = a.dataset.waIntent;
+    const verb = intent === "book" ? "book" : "ask about";
+    /* data-wa-intent="notify": an upcoming camp. "Notify me when it opens". */
+    const text = !sport ? ""
+      : intent === "notify" ? `Hi DRONA, please let me know when the ${sport} camp opens for booking.`
+      : `Hi DRONA, I'd like to ${verb} ${sport}.`;
     if (WHATSAPP_NUMBER) {
       a.href = `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
       a.target = "_blank";
