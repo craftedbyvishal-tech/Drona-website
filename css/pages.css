@@ -886,3 +886,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 420px) { .stay-opts { grid-template-columns: 1fr 1fr; gap: var(--space-2); } .stay-opt { padding: var(--space-3) var(--space-3) var(--space-3) calc(var(--space-3) + 1.4rem); } .stay-opt input { left: var(--space-3); top: calc(var(--space-3) + 0.1rem); } .stay-opt__price { font-size: var(--text-base); } }
 @media (max-width: 330px) { .stay-opts { grid-template-columns: 1fr; } }
 .stay-opt__price { white-space: nowrap; }
+
+/* Gudauri stay cards: one large hotel photo, two small beside it */
+.stay-media { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; aspect-ratio: 16 / 9; background: var(--drona-white); }
+.stay-media img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.stay-media img:first-child { grid-row: 1 / -1; }
