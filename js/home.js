@@ -46,6 +46,28 @@
     film.play().then(() => film.classList.add("is-playing")).catch(() => {});
   }
 
+  /* ---------- Hero slider ----------
+     Three sports crossfade every 6s. Pauses when the hero is off-screen or the
+     tab is hidden; with reduced motion it stays on the first photo. */
+  const slideWrap = $("[data-hero-slides]");
+  const slides = slideWrap ? $$(".hero__slide", slideWrap) : [];
+  if (slides.length > 1 && !reduce) {
+    let cur = 0, timer = 0, onScreen = true;
+    slideWrap.closest(".home-hero")?.classList.add("has-slides");
+    const next = () => {
+      slides[cur].classList.remove("is-active");
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add("is-active");
+    };
+    const sync = () => {
+      const run = onScreen && !document.hidden;
+      if (run && !timer) timer = setInterval(next, 6000);
+      if (!run && timer) { clearInterval(timer); timer = 0; }
+    };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(slideWrap);
+    document.addEventListener("visibilitychange", sync);
+  }
+
   /* ---------- Mobile sticky CTA bar ---------- */
   const hero = $(".home-hero, [data-sticky-trigger]");   // bar appears once this has scrolled away
   const bar = $("[data-sticky-cta]");

@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&amp;display=swap">
 <link rel="stylesheet" href="/css/drona.css?v=98ecba5d">
-<link rel="stylesheet" href="/css/home.css?v=aa7ed577">
-<link rel="stylesheet" href="/css/camps.css?v=05a68e48">
+<link rel="stylesheet" href="/css/home.css?v=701ddbb1">
+<link rel="stylesheet" href="/css/camps.css?v=dd7332fa">
 <link rel="stylesheet" href="/css/pages.css?v=e711b4a8">
-<link rel="preload" href="/assets/img/hero-goggles.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/img/home/hero-1-kitesurf.jpg" as="image" fetchpriority="high">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -77,8 +77,14 @@
      Film: coaching, not place. Poster loads first; the film is never the mobile LCP.
      Add the film as <source> inside the <video>; js/home.js plays it only on wide screens with motion allowed. -->
 <section class="hero home-hero theme-dark" id="top">
-  <div class="hero__media" data-speed="0.12">
-    <img src="/assets/img/hero-goggles.jpg" alt="" fetchpriority="high">
+  <div class="hero__media" data-speed="0.12" data-hero-slides>
+    <!-- Hero slider (Image Direction, Dec 2026): three different sports. Slide 1 is the LCP and loads first;
+         js/home.js crossfades every 6s, pauses off-screen, and never rotates with reduced motion.
+         --x-m / --x-d: horizontal focus on mobile / desktop, so the athlete stays in frame.
+         All three are AI images (Gemini, Dec 2026); prompts in _src/IMAGE-PROMPTS.md. -->
+    <img class="hero__slide is-active" src="/assets/img/home/hero-1-kitesurf.jpg" alt="" fetchpriority="high" style="--x-m:82%;--x-d:60%">
+    <img class="hero__slide" src="/assets/img/home/hero-2-sailing.jpg" alt="" decoding="async" fetchpriority="low" style="--x-m:44%;--x-d:62%">
+    <img class="hero__slide" src="/assets/img/home/hero-3-climbing.jpg" alt="" decoding="async" fetchpriority="low" style="--x-m:73%;--x-d:60%">
     <video data-hero-film muted loop playsinline preload="none" aria-hidden="true">
       <!-- <source src="/assets/video/hero.webm" type="video/webm"> -->
       <!-- <source src="/assets/video/hero.mp4" type="video/mp4"> -->
@@ -471,9 +477,9 @@
 
 
 <script src="/vendor/lenis/lenis.min.js?v=3c768f84"></script>
-<script src="/js/drona.js?v=82c6c2a9"></script>
-<script src="/js/home.js?v=f639fb82"></script>
-<script src="/js/camps.js?v=4b73b80b"></script>
+<script src="/js/drona.js?v=5a7880c8"></script>
+<script src="/js/home.js?v=318c3fb2"></script>
+<script src="/js/camps.js?v=f35e90e7"></script>
 <script src="/js/pages.js?v=8025a7d2"></script>
 </body>
 </html>

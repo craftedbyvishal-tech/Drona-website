@@ -152,6 +152,13 @@ body.menu-open .site-header { top: 0; }
 }
 .home-hero .hero__media img,
 .home-hero .hero__media video { position: absolute; inset: 0; }
+/* Hero slider: three sports crossfade automatically (js/home.js). Slide 1 shows with JS off. */
+.home-hero .hero__slide { opacity: 0; transition: opacity 1400ms var(--ease-out); }
+.home-hero .hero__slide.is-active { opacity: 1; }
+.home-hero .hero__slide:first-child { opacity: 1; }
+.home-hero.has-slides .hero__slide:first-child:not(.is-active) { opacity: 0; }
+.home-hero .hero__slide { object-position: var(--x-m, 50%) 50%; }
+@media (min-width: 768px) { .home-hero .hero__slide { object-position: var(--x-d, 50%) 50%; } }
 .home-hero .hero__media video { opacity: 0; transition: opacity var(--dur-xslow) var(--ease-out); }
 .home-hero .hero__media video.is-playing { opacity: 1; }
 .home-hero::after {
