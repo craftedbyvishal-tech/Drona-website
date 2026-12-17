@@ -1,4 +1,4 @@
-<!--@ {"title": "Sports Coaching, Camps & Education with Elite Coaches | DRONA", "desc": "DRONA is an India-based global sports coaching platform. Train with specialist coaches through Drona Camps, Drona EDU for schools and universities, and Drona Private.", "head": "<link rel=\"preload\" href=\"/assets/img/home/hero-1-kitesurf.jpg\" as=\"image\" fetchpriority=\"high\">"} -->
+<!--@ {"title": "Sports Coaching, Camps & Education with Elite Coaches | DRONA", "desc": "DRONA is an India-based global sports coaching platform. Train with specialist coaches through Drona Camps, Drona EDU for schools and universities, and Drona Private.", "head": "<link rel=\"preload\" href=\"/assets/img/home/hero-1-kitesurf.jpg?v=3\" as=\"image\" fetchpriority=\"high\">"} -->
 <!-- Homepage copy: client's Homepage developer handoff (Dec 2026). Use the supplied copy as written;
      keep paragraphs together. Sections: hero, coaches, what we do, featured camps, sports,
      the Drona approach, safety, about, final call to action. -->
@@ -9,12 +9,13 @@
 <section class="hero home-hero theme-dark" id="top">
   <div class="hero__media" data-speed="0.12" data-hero-slides>
     <!-- Hero slider (Image Direction, Dec 2026): three different sports. Slide 1 is the LCP and loads first;
-         js/home.js crossfades every 6s, pauses off-screen, and never rotates with reduced motion.
+         js/home.js crossfades every 5s and pauses off-screen.
+         Bump ?v= when an image is replaced: Vercel caches /assets for 7 days.
          --x-m / --x-d: horizontal focus on mobile / desktop, so the athlete stays in frame.
          All three are AI images (Gemini, Dec 2026); prompts in _src/IMAGE-PROMPTS.md. -->
-    <img class="hero__slide is-active" src="/assets/img/home/hero-1-kitesurf.jpg" alt="" fetchpriority="high" style="--x-m:82%;--x-d:60%">
-    <img class="hero__slide" src="/assets/img/home/hero-2-sailing.jpg" alt="" decoding="async" fetchpriority="low" style="--x-m:44%;--x-d:62%">
-    <img class="hero__slide" src="/assets/img/home/hero-3-climbing.jpg" alt="" decoding="async" fetchpriority="low" style="--x-m:73%;--x-d:60%">
+    <img class="hero__slide is-active" src="/assets/img/home/hero-1-kitesurf.jpg?v=3" alt="" fetchpriority="high" style="--x-m:62%;--x-d:58%">
+    <img class="hero__slide" src="/assets/img/home/hero-2-sailing.jpg?v=3" alt="" decoding="async" fetchpriority="low" style="--x-m:82%;--x-d:60%">
+    <img class="hero__slide" src="/assets/img/home/hero-3-climbing.jpg?v=3" alt="" decoding="async" fetchpriority="low" style="--x-m:76%;--x-d:62%">
     <video data-hero-film muted loop playsinline preload="none" aria-hidden="true">
       <!-- <source src="/assets/video/hero.webm" type="video/webm"> -->
       <!-- <source src="/assets/video/hero.mp4" type="video/mp4"> -->

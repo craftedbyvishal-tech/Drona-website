@@ -48,20 +48,27 @@
 
   /* ---------- Hero slider ----------
      Three sports crossfade every 6s. Pauses when the hero is off-screen or the
-     tab is hidden; with reduced motion it stays on the first photo. */
+     tab is hidden. A slow opacity fade, so it also runs with reduced motion
+     (fades are fine there; it's movement that isn't). */
   const slideWrap = $("[data-hero-slides]");
   const slides = slideWrap ? $$(".hero__slide", slideWrap) : [];
-  if (slides.length > 1 && !reduce) {
+  if (slides.length > 1) {
     let cur = 0, timer = 0, onScreen = true;
     slideWrap.closest(".home-hero")?.classList.add("has-slides");
+    /* Only move to a photo once it has loaded and decoded, so a slow
+       connection never fades to black; it just waits for the next tick. */
+    const ready = (img) => img.complete && img.naturalWidth > 0;
+    slides.forEach((img) => { img.loading = "eager"; img.decode?.().catch(() => {}); });
     const next = () => {
+      const n = (cur + 1) % slides.length;
+      if (!ready(slides[n])) return;
       slides[cur].classList.remove("is-active");
-      cur = (cur + 1) % slides.length;
+      cur = n;
       slides[cur].classList.add("is-active");
     };
     const sync = () => {
       const run = onScreen && !document.hidden;
-      if (run && !timer) timer = setInterval(next, 6000);
+      if (run && !timer) timer = setInterval(next, 5000);
       if (!run && timer) { clearInterval(timer); timer = 0; }
     };
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(slideWrap);
