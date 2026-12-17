@@ -365,7 +365,7 @@ body.menu-open .site-header { top: 0; }
 @media (max-width: 1024px) { .review-grid { grid-template-columns: 1fr 1fr; } .review--lead { grid-column: 1 / -1; } }
 @media (max-width: 640px)  { .review-grid { grid-template-columns: 1fr; } }
 .review { justify-content: space-between; gap: var(--space-7); padding: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); background: var(--surface); border: 0; }
-.review blockquote { font-size: var(--text-base); line-height: 1.6; }
+.review blockquote { font-size: var(--text-base); line-height: 1.52; }
 .review--lead { background: var(--drona-black); color: var(--drona-ivory); --fg-muted: rgb(239 239 239 / 0.66); }
 .review--lead blockquote { font-family: var(--font-display); font-size: var(--text-h4); line-height: 1.12; text-transform: uppercase; }
 .review--lead blockquote::before { color: var(--drona-yellow); }
@@ -481,7 +481,7 @@ body.menu-open .site-header { top: 0; }
 .home-hero .lead { max-width: 52ch; }
 .programmes .do h3 { font-size: var(--text-h5); line-height: 1.1; padding-top: 0; border-top: 0; }
 .programme__name { width: 100%; padding-top: var(--space-4); border-top: var(--border-thick) solid var(--fg); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
-.programmes .do p { font-size: var(--text-sm); line-height: 1.6; }
+.programmes .do p { font-size: var(--text-sm); line-height: 1.5; }
 .sport-grid--compact { gap: var(--space-6) var(--grid-gap); }
 .sport-grid--compact .sport__media { aspect-ratio: 4 / 3; }
 .sport-grid--compact .sport__name { font-size: var(--text-h5); }

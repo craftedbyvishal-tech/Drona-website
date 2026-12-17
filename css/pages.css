@@ -28,7 +28,7 @@
 .journal-hero .lead, .legal-hero .lead { color: var(--fg-muted); }
 .journal-hero .breadcrumbs, .legal-hero .breadcrumbs { margin-bottom: var(--space-2); }
 
-.prose { color: var(--fg-muted); font-size: var(--text-base); line-height: 1.7; }
+.prose { color: var(--fg-muted); font-size: var(--text-base); line-height: 1.58; }
 .prose > * + * { margin-top: var(--space-4); }
 .prose h2 { margin-top: var(--space-8); color: var(--fg); font-size: var(--text-h4); line-height: 1.05; }
 .prose h3 { margin-top: var(--space-6); color: var(--fg); font-size: var(--text-h5); }
@@ -660,7 +660,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .camp-row--empty .camp-row__kicker { color: var(--drona-yellow); }
 .pf-train + .section { padding-block: var(--space-9); }
 .pf-others__head h2 { font-size: var(--text-h4); }
-}
 
 /* ---- DRONA EDU ---- */
 .edu-hero__photo { aspect-ratio: 21 / 8; margin-top: var(--space-8); }
@@ -709,7 +708,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* About "Why Drona": calmer intro so the values carry the section */
 .why__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6) var(--space-10); align-items: start; }
 .why__head h2 { font-size: var(--text-h3); line-height: 0.98; max-width: 20ch; }
-.why__text { --stack-gap: var(--space-3); font-family: var(--font-text); font-size: var(--text-base); line-height: 1.6; }
+.why__text { --stack-gap: var(--space-3); font-family: var(--font-text); font-size: var(--text-base); line-height: 1.52; }
 @media (max-width: 860px) { .why__head { grid-template-columns: 1fr; } }
 
 /* ---- Coach profile v2 (Dec 2026, client: "on phone it's not looking good") ----

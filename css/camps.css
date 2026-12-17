@@ -193,8 +193,6 @@
 @media (max-width: 480px) { .session { grid-template-columns: 1fr; } }
 .session li { position: relative; display: grid; align-content: start; gap: var(--space-3); padding: var(--space-5); background: var(--drona-black); color: var(--drona-ivory); min-height: 210px; counter-increment: part; }
 .session li::before { content: "0" counter(part); font-family: var(--font-mark); font-size: var(--text-h3); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--drona-yellow); }
-.session li:last-child { background: var(--drona-yellow); color: var(--drona-black); }
-.session li:last-child::before { -webkit-text-stroke-color: var(--drona-black); }
 .session b { font-family: var(--font-display); font-size: var(--text-h5); text-transform: uppercase; line-height: 1.05; }
 .session span { font-size: var(--text-xs); line-height: 1.5; opacity: 0.8; }
 .session-after { margin-top: var(--space-5); font-size: var(--text-sm); color: var(--fg-muted); }
