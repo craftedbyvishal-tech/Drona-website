@@ -19,3 +19,7 @@ __pycache__/
 
 # Full-size photo originals (the site uses the web versions beside them)
 assets/img/coaches/*/originals/
+
+# WordPress build output (python3 _src/wp_export.py)
+wordpress/dist/
+wordpress/local/

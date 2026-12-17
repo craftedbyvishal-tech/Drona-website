@@ -110,8 +110,22 @@
         toast("A few things need fixing. They're marked in red.", { type: "error", title: "Almost" });
         return;
       }
-      contact.classList.add("is-sent");
-      $("[data-contact-done]", contact).hidden = false;
+      const done = () => { contact.classList.add("is-sent"); $("[data-contact-done]", contact).hidden = false; };
+      const err = $("[data-contact-error]", contact);
+      if (err) err.hidden = true;
+      // On WordPress the message is saved as a Lead and emailed (DRONA Core plugin).
+      // The static prototype has no backend, so it only shows the thank-you.
+      const url = window.DRONA_WP && window.DRONA_WP.contactUrl;
+      if (!url) { done(); return; }
+      const btn = $('button[type="submit"]', contact);
+      const data = Object.fromEntries(new FormData(contact));
+      data.page = location.href;
+      if (btn) btn.disabled = true;
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(done)
+        .catch(() => { if (err) err.hidden = false; toast("Your message didn't send. Please try again, or WhatsApp us.", { type: "error", title: "Not sent" }); })
+        .finally(() => { if (btn) btn.disabled = false; });
     });
     $("[data-contact-again]", contact)?.addEventListener("click", () => {
       contact.reset(); contact.classList.remove("is-sent"); $("[data-contact-done]", contact).hidden = true;
@@ -281,7 +295,7 @@
     document.querySelectorAll("[data-pick-name]").forEach((el) => { el.textContent = name; });
     document.querySelectorAll("[data-pick-price]").forEach((el) => { el.textContent = price; });
     if (touched) document.querySelectorAll("[data-pick-label]").forEach((el) => { el.textContent = el.dataset.pickLabel || "Your selection, per person"; });
-    const text = `Hi DRONA, I'd like to book the Gudauri Ski Camp: ${tier} (${hotel}), ${coaching.toLowerCase()}, ${price.replace(/\s/g, "")} per person.`;
+    const text = `Hi DRONA, I'd like to book ${pick.dataset.camp || "the Gudauri Ski Camp"}: ${tier} (${hotel}), ${coaching.toLowerCase()}, ${price.replace(/\s/g, "")} per person.`;
     document.querySelectorAll('a[data-wa-intent="book"]').forEach((a) => {
       const base = (a.getAttribute("href") || "https://wa.me/919870046288").split("?")[0];
       a.href = `${base}?text=${encodeURIComponent(text)}`;

@@ -15,3 +15,6 @@ SAMPLE-CONTENT.md
 
 # Full-size photo originals (web versions sit beside them)
 assets/img/coaches/*/originals
+
+# WordPress version (installed on the client's WordPress, not served by Vercel)
+wordpress
