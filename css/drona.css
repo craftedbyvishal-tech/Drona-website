@@ -1286,7 +1286,7 @@ body.menu-open .site-header .btn { visibility: hidden; }
 .accordion__content p + p { margin-top: var(--space-3); }
 
 /* --- Tabs — sliding slanted indicator ------------------------------------- */
-.tabs__list { position: relative; display: flex; gap: var(--space-1); border-bottom: var(--border-thin) solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs__list { position: relative; display: flex; gap: var(--space-1); border-bottom: var(--border-thin) solid var(--line); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .tabs__tab {
   line-height: 1;   /* boxed labels: no inherited leading (Chrome splits it unevenly) */
   padding: calc(1.25rem + var(--optical-y)) calc(var(--space-4) - var(--optical-x)) calc(1.25rem - var(--optical-y)) var(--space-4);
