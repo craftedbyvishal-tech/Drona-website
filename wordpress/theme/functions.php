@@ -58,9 +58,6 @@ remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'wp_head', 'wp_generator' );
 remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 
-add_filter( 'get_site_icon_url', function ( $url ) {
-	return $url ? $url : DRONA_URI . '/assets/logo/logomark-dark.png';
-} );
 
 /* Without the plugin the site can't show coaches or camps: say so to admins. */
 add_action( 'admin_notices', function () {

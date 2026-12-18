@@ -45,3 +45,22 @@ add_action( 'wp_head', function () {
 </style>
 	<?php
 }, 100 );
+
+/*
+ * Favicon: the DRONA logomark, as on the static site, whatever Site Icon is set
+ * in Settings → General (that one also answers /favicon.ico, so override it there too).
+ */
+function drona_favicon_url() {
+	return get_template_directory_uri() . '/assets/logo/logomark-dark.png';
+}
+add_action( 'wp', function () {
+	if ( 'drona' === get_template() && ! is_admin() ) {
+		remove_action( 'wp_head', 'wp_site_icon', 99 );
+		add_action( 'wp_head', function () {
+			printf( '<link rel="icon" href="%1$s">' . "\n" . '<link rel="apple-touch-icon" href="%1$s">' . "\n", esc_url( drona_favicon_url() ) );
+		}, 99 );
+	}
+} );
+add_filter( 'get_site_icon_url', function ( $url ) {
+	return ( 'drona' === get_template() && ! is_admin() ) ? drona_favicon_url() : $url;
+}, 20 );
