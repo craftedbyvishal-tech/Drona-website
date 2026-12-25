@@ -21,6 +21,7 @@ That writes `wordpress/dist/drona-theme.zip` and `wordpress/dist/drona-core.zip`
 2. **Appearance → Themes → Add New → Upload Theme**: `drona-theme.zip`, then Activate.
 3. **Tools → DRONA import → Import DRONA content.** This adds the 6 coaches, the Gudauri camp, the 4 coming-soon camps and the About, DRONA EDU and Contact pages, with their photos. It's safe to run again: anything already there is skipped.
 4. **Settings → DRONA**: add the email addresses for new leads, then **Send a test email**. If it doesn't arrive, install an SMTP plugin (for example WP Mail SMTP) and connect it to the DRONA mailbox. Most hosts can't deliver WordPress's own mail reliably.
+   Add the Google Analytics Measurement ID (`G-…`) on the same page to turn tracking on. It counts page views, WhatsApp clicks, contact-form leads, phone/email clicks, coach popups and package choices.
 5. **Settings → Permalinks** should be "Post name". The import sets it if it's empty.
 6. While the site is in progress: **Settings → Reading → Discourage search engines**.
 

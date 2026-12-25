@@ -73,9 +73,31 @@ add_action( 'template_redirect', function () {
 	wp_safe_redirect( add_query_arg( 'coach', get_queried_object()->post_name, home_url( '/coaches/' ) ), 302 );
 	exit;
 }, 5 );
+
+/* Sitemap (/wp-sitemap.xml): the designed pages and open camps only. No blog posts,
+   categories or author pages, which this design doesn't use. */
 add_filter( 'wp_sitemaps_post_types', function ( $types ) {
-	unset( $types['drona_coach'] );
+	unset( $types['drona_coach'], $types['post'] );
 	return $types;
+} );
+add_filter( 'wp_sitemaps_taxonomies', '__return_empty_array' );
+add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}, 10, 2 );
+add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $type ) {
+	if ( 'drona_camp' === $type && function_exists( 'drona_camps' ) ) {
+		// coming-soon camps have no page of their own
+		$args['post__in'] = wp_list_pluck( drona_camps( 'open' ), 'ID' ) ?: array( 0 );
+	}
+	return $args;
+}, 10, 2 );
+/* Coaches and Camps are lists, not pages, so WordPress leaves them out: add them. */
+add_action( 'init', function () {
+	if ( ! class_exists( 'WP_Sitemaps_Provider' ) ) {
+		return;
+	}
+	require_once DRONA_DIR . '/inc/sitemap.php';
+	wp_register_sitemap_provider( 'drona', new Drona_Sitemap_Lists() );
 } );
 
 /* Without the plugin the site can't show coaches or camps: say so to admins. */

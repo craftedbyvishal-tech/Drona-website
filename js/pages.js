@@ -124,7 +124,7 @@
       if (btn) btn.disabled = true;
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(done)
+        .then(() => { done(); document.dispatchEvent(new CustomEvent("drona:lead", { detail: { topic: data.topic || "" } })); })
         .catch(() => { if (err) err.hidden = false; toast("Your message didn't send. Please try again, or WhatsApp us.", { type: "error", title: "Not sent" }); })
         .finally(() => { if (btn) btn.disabled = false; });
     });

@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings → DRONA: who gets lead emails.
+ * Settings → DRONA: who gets lead emails, and the Google Analytics ID (inc/analytics.php).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -49,6 +49,13 @@ function drona_settings_page() {
 					<td>
 						<input name="drona_lead_emails" id="drona_lead_emails" type="text" class="regular-text" value="<?php echo esc_attr( get_option( 'drona_lead_emails', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
 						<p class="description">One or more email addresses, separated by commas. Left empty, leads go to the site admin email (<?php echo esc_html( get_option( 'admin_email' ) ); ?>). Every lead is also saved under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=drona_lead' ) ); ?>">Leads</a>.</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="drona_ga_id">Google Analytics ID</label></th>
+					<td>
+						<input name="drona_ga_id" id="drona_ga_id" type="text" class="regular-text" value="<?php echo esc_attr( get_option( 'drona_ga_id', '' ) ); ?>" placeholder="G-XXXXXXXXXX">
+						<p class="description">The Measurement ID from Google Analytics (Admin → Data streams). Leave it empty to turn tracking off. Visits by signed-in editors and admins aren't counted.</p>
 					</td>
 				</tr>
 			</table>

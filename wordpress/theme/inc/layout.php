@@ -66,10 +66,51 @@ add_action( 'wp_head', function () {
 	if ( drona_meta( 'noindex' ) ) {
 		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
 	}
+	drona_share_tags( $desc );
 	// Exported page settings carry static-site paths ("/assets/…" preloads, "/" in JSON-LD).
 	$head = preg_replace( '#(?<=["\'])/(assets|vendor)/#', DRONA_URI . '/$1/', (string) drona_meta( 'head' ) );
 	echo $head; // phpcs:ignore -- trusted: preloads and JSON-LD from the theme's own templates
 }, 2 );
+
+/** The canonical address of a designed page or camp, or '' (404, fallback pages). */
+function drona_page_url() {
+	$route = (string) ( $GLOBALS['drona_route'] ?? '' );
+	return $route && ! is_404() ? home_url( $route ) : '';
+}
+
+/** Link previews (WhatsApp, Instagram, Facebook, LinkedIn, X): title, text and a wide photo. */
+function drona_share_tags( $desc ) {
+	$url = drona_page_url();
+	if ( ! $url || drona_meta( 'noindex' ) ) {
+		return;
+	}
+	$img = array( DRONA_URI . '/assets/img/share/home.jpg', 1200, 630 );
+	if ( drona_meta( 'share' ) ) {
+		$img[0] = DRONA_URI . drona_meta( 'share' );
+	} elseif ( is_singular() && has_post_thumbnail() ) {
+		$img = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' ) ?: $img;
+	}
+	$plain = function ( $s ) { return trim( wp_strip_all_tags( html_entity_decode( (string) $s, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ); };
+	$tags  = array(
+		'og:type'         => 'website',
+		'og:site_name'    => 'DRONA',
+		'og:locale'       => 'en_IN',
+		'og:url'          => $url,
+		'og:title'        => $plain( drona_meta( 'title' ) ),
+		'og:description'  => $plain( $desc ),
+		'og:image'        => $img[0],
+		'og:image:width'  => $img[1],
+		'og:image:height' => $img[2],
+	);
+	foreach ( array_filter( $tags ) as $k => $v ) {
+		printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $k ), esc_attr( $v ) );
+	}
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+	// WordPress adds a canonical link to single pages only: Coaches and Camps are lists.
+	if ( ! is_singular() ) {
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
+	}
+}
 
 /** The top bar and menu, with the current section marked. */
 function drona_top() {

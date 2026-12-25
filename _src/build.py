@@ -20,6 +20,7 @@ overwritten on the next build.
 
 Page settings
   title, desc      <title> and meta description
+  share            1200x630 photo for WhatsApp/social link previews (WordPress version)
   head             extra markup for <head> (preloads, JSON-LD)
   noindex          true -> robots noindex (checkout, legal drafts, 404)
   chrome           "light" -> dark header text over a light page head
