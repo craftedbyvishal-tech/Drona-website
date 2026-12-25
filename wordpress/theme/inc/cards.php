@@ -64,13 +64,47 @@ function drona_coach_card( $c, $h = 'h3' ) {
 	return ob_get_clean();
 }
 
-/** Every published coach, one card each ({{coach_cards}} in the static pages). */
-function drona_coach_cards( $exclude = 0 ) {
+/** Published coaches, one card each ({{coach_cards}} in the static pages; Home passes a limit). */
+function drona_coach_cards( $exclude = 0, $limit = 0 ) {
 	if ( ! function_exists( 'drona_coaches' ) ) {
 		return;
 	}
-	foreach ( drona_coaches( $exclude ) as $c ) {
+	$coaches = drona_coaches( $exclude );
+	foreach ( $limit ? array_slice( $coaches, 0, $limit ) : $coaches as $c ) {
 		echo drona_coach_card( $c ) . "\n      "; // phpcs:ignore
+	}
+}
+
+/* ---------------------------------------------------------------- sports in the Home hero */
+
+/** Each sport opens its open camp; if none is open, its coach; otherwise WhatsApp ({{sport_tiles}}). */
+function drona_sport_tiles() {
+	$camps   = function_exists( 'drona_camps' ) ? drona_camps( 'open' ) : array();
+	$coaches = function_exists( 'drona_coaches' ) ? drona_coaches() : array();
+	$find    = function ( $posts, $key ) {
+		foreach ( $posts as $p ) {
+			if ( 0 === strcasecmp( trim( (string) drona_get( 'sport', $p ) ), $key ) ) {
+				return $p;
+			}
+		}
+		return null;
+	};
+	foreach ( include DRONA_DIR . '/parts/sports.php' as $s ) {
+		$cls   = 'hero-sport';
+		$go    = 'Ask on WhatsApp';
+		$link  = 'href="https://wa.me/' . esc_attr( DRONA_WA ) . '" data-whatsapp="' . esc_attr( strtolower( $s['name'] ) . ' coaching' ) . '"';
+		$camp  = $find( $camps, $s['key'] );
+		$coach = $find( $coaches, $s['key'] );
+		if ( $camp ) {
+			$cls .= ' hero-sport--open';
+			$go   = 'See the camp';
+			$link = 'href="' . esc_url( get_permalink( $camp ) ) . '"';
+		} elseif ( $coach ) {
+			$cls .= ' hero-sport--coach'; // opens the coach popup
+			$go   = 'Meet ' . ( drona_get( 'first', $coach ) ?: get_the_title( $coach ) );
+			$link = 'href="' . esc_url( get_permalink( $coach ) ) . '"';
+		}
+		printf( '<li><a class="%s" %s><img src="%s" alt=""><span class="hero-sport__name">%s</span><span class="hero-sport__go">%s</span></a></li>', esc_attr( $cls ), $link, esc_url( DRONA_URI . $s['img'] ), esc_html( $s['name'] ), esc_html( $go ) ); // phpcs:ignore
 	}
 }
 
@@ -113,7 +147,7 @@ function drona_camp_card( $camp, $i = 0 ) {
       <article class="camp theme-light" data-status="open" data-reveal style="--i:<?php echo (int) $i; ?>">
         <div class="camp__media">
           <?php echo $img; // phpcs:ignore ?>
-          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
+          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Waitlist open</span>
         </div>
         <div class="camp__body">
           <span class="camp__kicker">DRONA Camp · <?php echo esc_html( drona_get( 'sport', $camp ) ); ?></span>
@@ -168,7 +202,7 @@ function drona_camp_row( $camp ) {
 <article class="camp-row">
           <?php echo drona_shot( get_post_thumbnail_id( $camp ), (string) get_post_meta( get_post_thumbnail_id( $camp ), '_wp_attachment_image_alt', true ) ); // phpcs:ignore ?>
           <div class="stack camp-row__body">
-            <span class="camp-row__kicker">DRONA Camp · <?php echo esc_html( drona_get( 'sport', $camp ) ); ?> · Booking open</span>
+            <span class="camp-row__kicker">DRONA Camp · <?php echo esc_html( drona_get( 'sport', $camp ) ); ?> · Waitlist open</span>
             <h3><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( get_the_title( $camp ) ); ?></a></h3>
             <p class="camp-row__meta"><?php echo esc_html( implode( ' · ', $meta ) ); ?></p>
             <div class="camp-row__foot">

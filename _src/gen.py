@@ -1,5 +1,5 @@
 """Pages built from data + a template. See build.py for how pages are assembled."""
-from data import CAMPS, COACHES, COACH, CRC, CRC_BY, POSTS, POST
+from data import SPORTS, CAMPS, COACHES, COACH, CRC, CRC_BY, POSTS, POST
 from posts import BODIES
 from legal import LEGAL
 from pathlib import Path
@@ -22,7 +22,7 @@ def camp_card(slug, i=0, cls="theme-light"):
     return f'''<article class="camp {cls}" data-reveal style="--i:{i}">
         <div class="camp__media">
           <img src="{c["img"]}" alt="{c["img_alt"]}" loading="lazy">
-          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Booking open</span>
+          <span class="tag tag--yellow camp__badge"><span class="tag__dot" aria-hidden="true"></span>Waitlist open</span>
         </div>
         <div class="camp__body">
           <span class="camp__kicker">DRONA Camp · {c["sport"]}</span>
@@ -101,14 +101,31 @@ def camp_row(slug):
         </article>'''
 
 
+def sport_tiles():
+    """The sports in the Home hero ({{sport_tiles}}): open camp, else coach, else WhatsApp."""
+    out = []
+    for s in SPORTS:
+        camp = next((slug for slug, c in CAMPS.items() if c["sport"] == s["key"]), None)
+        coach = next((c for c in COACHES if c["sport"] == s["key"]), None)
+        cls, go = "hero-sport", "Ask on WhatsApp"
+        link = f'href="https://wa.me/919870046288" data-whatsapp="{s["name"].lower()} coaching"'
+        if camp:
+            cls, go, link = "hero-sport hero-sport--open", "See the camp", f'href="/camps/{camp}/"'
+        elif coach:
+            cls += " hero-sport--coach"   # opens the coach popup
+            go, link = f'Meet {coach["first"]}', f'href="/coaches/{coach["slug"]}/"'
+        out.append(f'<li><a class="{cls}" {link}><img src="{s["img"]}" alt=""><span class="hero-sport__name">{s["name"]}</span><span class="hero-sport__go">{go}</span></a></li>')
+    return "\n      ".join(out)
+
+
 def coach_profile(c):
     """Coach profile, redesigned Dec 2026 (client: "on phone it's not looking good").
     Mobile first: portrait on top, then name, credentials as a compact strip, a short story
     beside one action photo, what you can train with them, and the other coaches as a rail.
     Profiles only: no booking or messaging the coach directly."""
     others = [o for o in COACHES if o["slug"] != c["slug"]]
-    stats = "".join(f'<div><dd>{v}</dd><dt>{k}</dt></div>' for v, k in c["stats"])
-    quals = "".join(f"<li>{q}</li>" for q in c["quals"])
+    rows = ([(", ".join(c["quals"]), "Qualifications")] if c["quals"] else []) + c["stats"]
+    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for v, k in rows)
     story = "".join(f"<p>{p}</p>" for p in c["story"])
     pics = [(src, cap) for src, cap in c["photos"] if src and (ROOT / src.lstrip("/")).exists()]
     sid = f'{c["slug"]}-photos'
@@ -119,7 +136,14 @@ def coach_profile(c):
     roster = "".join(coach_card(o) for o in others)
     first = c["first"]
     pronoun = c.get("story_label", "His story")
-    return f"/coaches/{c['slug']}/", {"title": c["seo_title"], "desc": c["desc"], "bar": "default", "chrome": "light"}, f'''<!-- PART: coach/hero -->
+    # no story yet ([TBC]): a plain heading beside the photos, never the placeholder
+    story_text = (f'<h2 data-split>{first} in photos.</h2>' if "[TBC" in c["story_h"] + story else
+                  f'''<span class="eyebrow" data-reveal>{pronoun}</span>
+      <h2 data-split>{c["story_h"]}</h2>
+      <div class="stack prose" data-reveal style="--i:2">{story}</div>''')
+    return f"/coaches/{c['slug']}/", {"title": c["seo_title"], "desc": c["desc"], "bar": "default", "chrome": "light",
+        # hidden page: it only feeds the coach popup, so a visit goes to /coaches/ with that popup open
+        "noindex": True, "head": f'<script>location.replace("/coaches/?coach={c["slug"]}")</script>'}, f'''<!-- PART: coach/hero -->
 <section class="theme-light pf2-hero">
   <div class="container">
     {crumbs(("Home", "/"), ("Coaches", "/coaches/"), (first, ""))}
@@ -139,8 +163,7 @@ def coach_profile(c):
 <!-- PART: coach/credentials -->
 <section class="theme-light pf2-creds">
   <div class="container">
-    <dl class="pf2-stats" data-stagger>{stats}</dl>
-    {f'<div class="pf2-quals"><span class="pf2-label">Qualifications</span><ul role="list">{quals}</ul></div>' if quals else ""}
+    <dl class="coach-facts" data-stagger>{facts}</dl>
   </div>
 </section>
 
@@ -149,9 +172,7 @@ def coach_profile(c):
 <section class="section theme-yellow pf2-story">
   <div class="container pf2-story__grid">
     <div class="stack pf2-story__text">
-      <span class="eyebrow" data-reveal>{pronoun}</span>
-      <h2 data-split>{c["story_h"]}</h2>
-      <div class="stack prose" data-reveal style="--i:2">{story}</div>
+      {story_text}
     </div>
     <div class="pf2-story__photos">{photos}</div>
   </div>

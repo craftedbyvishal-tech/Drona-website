@@ -104,7 +104,7 @@ function drona_bar() {
 <div class="sticky-cta" data-sticky-cta aria-hidden="true">
   <div class="book-bar">
     <span class="book-bar__price"><small data-pick-label="Selected">From</small><span data-pick-price><?php echo esc_html( drona_meta( 'price' ) ); ?></span></span>
-    <a class="btn btn--sm" href="https://wa.me/<?php echo esc_attr( DRONA_WA ); ?>" data-whatsapp="<?php echo esc_attr( drona_meta( 'book_wa' ) ); ?>" data-wa-intent="book" tabindex="-1">Book on WhatsApp</a>
+    <a class="btn btn--sm" href="https://wa.me/<?php echo esc_attr( DRONA_WA ); ?>" data-whatsapp="<?php echo esc_attr( drona_meta( 'book_wa' ) ); ?>" data-wa-intent="book" tabindex="-1">Join the waitlist</a>
   </div>
 </div>
 		<?php
@@ -127,9 +127,10 @@ function drona_bar() {
 	<?php
 }
 
-/** WhatsApp and phone, as in the static site. */
+/** WhatsApp, phone and email, as in the static site. */
 define( 'DRONA_WA', '919870046288' );
 define( 'DRONA_TEL', '+919870046288' );
+define( 'DRONA_EMAIL', 'findyourdrona@gmail.com' );
 
 const DRONA_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const DRONA_ARROW_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';

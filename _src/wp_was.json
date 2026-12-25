@@ -1,0 +1,134 @@
+{
+ "appu": {
+  "stats": [
+   {
+    "value": "14x",
+    "label": "National surf champion"
+   },
+   {
+    "value": "ISA",
+    "label": "Level 1 & 2 coach and judge"
+   },
+   {
+    "value": "#3 #8",
+    "label": "India's top female surfers coached"
+   },
+   {
+    "value": "20",
+    "label": "Years of surfing"
+   }
+  ],
+  "quals": [
+   "ISA Certified Level 1 & 2 Coach",
+   "ISA Judge",
+   "14-time national surf champion"
+  ],
+  "photo": "assets/img/coaches/appu/appu-portrait.jpg",
+  "order": 10
+ },
+ "levan": {
+  "stats": [
+   {
+    "value": "BASI 4",
+    "label": "Teach & Technical"
+   },
+   {
+    "value": "10+",
+    "label": "Years coaching"
+   },
+   {
+    "value": "3",
+    "label": "Countries coached in"
+   },
+   {
+    "value": "1st",
+    "label": "Georgian Championship 2021–22, as Tbilisi Ski Team coach"
+   }
+  ],
+  "quals": [
+   "BASI Level 4 Teach & Technical",
+   "CSIA Level 2",
+   "CSCF Level 1",
+   "USSA Level 2",
+   "UKSS Level 2"
+  ],
+  "order": 20
+ },
+ "mariam": {
+  "stats": [
+   {
+    "value": "BASI 2",
+    "label": "Ski coach"
+   },
+   {
+    "value": "3",
+    "label": "Years at Project Caucasus"
+   },
+   {
+    "value": "2",
+    "label": "Full seasons abroad: South Korea and Japan"
+   }
+  ],
+  "quals": [
+   "BASI Level 2",
+   "BASI Coaching Module",
+   "Adaptive Level 1"
+  ],
+  "order": 30
+ },
+ "toma": {
+  "stats": [
+   {
+    "value": "BASI 2",
+    "label": "Ski coach"
+   },
+   {
+    "value": "5+",
+    "label": "Years coaching"
+   },
+   {
+    "value": "FWT",
+    "label": "Freeride World Tour qualifiers"
+   }
+  ],
+  "quals": [
+   "BASI Level 2",
+   "UKSS Level 1"
+  ],
+  "order": 40
+ },
+ "luka": {
+  "stats": [
+   {
+    "value": "U16",
+    "label": "Georgian National Team"
+   },
+   {
+    "value": "2x",
+    "label": "Georgian Cup winner, U14 and U16"
+   },
+   {
+    "value": "5+",
+    "label": "Years coaching"
+   }
+  ],
+  "quals": [
+   "BASI Level 1",
+   "UKSS Level 1"
+  ],
+  "order": 50
+ },
+ "varghese": {
+  "stats": [
+   {
+    "value": "3:35",
+    "label": "Static breath hold, minutes"
+   },
+   {
+    "value": "Covelong",
+    "label": "Home water, Tamil Nadu"
+   }
+  ],
+  "order": 60
+ }
+}

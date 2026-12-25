@@ -85,6 +85,104 @@ function drona_existing( $type, $slug ) {
 	return $p ? $p->ID : 0;
 }
 
+/** Bring an imported coach up to date, but only the parts nobody has edited since the import. */
+function drona_import_refresh( $id, $c ) {
+	$changed = false;
+	foreach ( array( 'stats', 'quals' ) as $k ) {
+		$was = $c['was'][ $k ] ?? null;
+		if ( $was && $was !== $c['meta'][ $k ] && get_post_meta( $id, 'drona_' . $k, true ) === $was ) {
+			update_post_meta( $id, 'drona_' . $k, $c['meta'][ $k ] );
+			$changed = true;
+		}
+	}
+	$order = $c['was']['order'] ?? null;
+	if ( null !== $order && $order !== $c['order'] && (int) get_post_field( 'menu_order', $id ) === $order ) {
+		wp_update_post( array( 'ID' => $id, 'menu_order' => $c['order'] ) );
+		$changed = true;
+	}
+	$done = get_option( 'drona_import_media', array() );
+	$old  = $done[ $c['was']['photo'] ?? '' ] ?? 0;
+	if ( $old && (int) get_post_thumbnail_id( $id ) === (int) $old ) {
+		$new = drona_import_image( $c['photo'], $c['photo_alt'] );
+		if ( $new ) {
+			set_post_thumbnail( $id, $new );
+			$changed = true;
+		}
+	}
+	// Photos that arrived after the first import: fill empty slots only.
+	if ( ! $old && ! get_post_thumbnail_id( $id ) && ! empty( $c['photo'] ) ) {
+		$new = drona_import_image( $c['photo'], $c['photo_alt'] ?? '' );
+		if ( $new ) {
+			set_post_thumbnail( $id, $new );
+			$changed = true;
+		}
+	}
+	if ( ! empty( $c['meta']['photos'] ) && ! get_post_meta( $id, 'drona_photos', true ) ) {
+		$ids = drona_import_gallery( $c['meta']['photos'] );
+		if ( $ids ) {
+			update_post_meta( $id, 'drona_photos', $ids );
+			$changed = true;
+		}
+	}
+	return $changed;
+}
+
+/**
+ * Same for a camp that already exists: a new card photo if the old imported one is still
+ * there, and extra hotel photos if nobody has changed that hotel's set.
+ */
+function drona_import_refresh_camp( $id, $c ) {
+	$changed = false;
+	$done    = get_option( 'drona_import_media', array() );
+	$old     = $done[ $c['was']['image'] ?? '' ] ?? 0;
+	if ( $old && (int) get_post_thumbnail_id( $id ) === (int) $old ) {
+		$new = drona_import_image( $c['image'], $c['image_alt'] ?? '' );
+		if ( $new && (int) $new !== (int) $old ) {
+			set_post_thumbnail( $id, $new );
+			$changed = true;
+		}
+	}
+	$was_out = $c['was']['excluded'] ?? null;
+	if ( $was_out && $was_out !== $c['meta']['excluded'] && get_post_meta( $id, 'drona_excluded', true ) === $was_out ) {
+		update_post_meta( $id, 'drona_excluded', $c['meta']['excluded'] );
+		$changed = true;
+	}
+	$was_gallery = array();
+	foreach ( $c['was']['gallery'] ?? array() as $src ) {
+		$was_gallery[] = (int) ( $done[ $src ] ?? 0 );
+	}
+	if ( $was_gallery && array_map( 'intval', (array) get_post_meta( $id, 'drona_gallery', true ) ) === $was_gallery ) {
+		$ids = drona_import_gallery( $c['meta']['gallery'] ?? array() );
+		if ( $ids ) {
+			update_post_meta( $id, 'drona_gallery', $ids );
+			$changed = true;
+		}
+	}
+	$hotels = get_post_meta( $id, 'drona_hotels', true );
+	$fresh  = false;
+	foreach ( is_array( $hotels ) ? $hotels : array() as $i => $h ) {
+		foreach ( $c['meta']['hotels'] ?? array() as $seed_h ) {
+			$have = array_map( 'intval', (array) ( $h['photos'] ?? array() ) );
+			if ( ( $seed_h['name'] ?? '' ) !== ( $h['name'] ?? null ) || count( $have ) >= count( $seed_h['photos'] ?? array() ) ) {
+				continue;
+			}
+			$known = array();
+			foreach ( $seed_h['photos'] as $ph ) {
+				$known[] = (int) ( $done[ $ph['src'] ] ?? 0 );
+			}
+			if ( array_diff( $have, $known ) ) {
+				continue; // the client picked their own photos
+			}
+			$hotels[ $i ]['photos'] = drona_import_gallery( $seed_h['photos'] );
+			$fresh = true;
+		}
+	}
+	if ( $fresh ) {
+		update_post_meta( $id, 'drona_hotels', $hotels );
+	}
+	return $changed || $fresh;
+}
+
 function drona_run_import() {
 	$seed = json_decode( (string) file_get_contents( DRONA_CORE_DIR . 'seed/seed.json' ), true );
 	if ( ! $seed ) {
@@ -112,7 +210,7 @@ function drona_run_import() {
 		$id = drona_existing( 'drona_coach', $c['slug'] );
 		if ( $id ) {
 			$coach_ids[ $c['slug'] ] = $id;
-			$log[] = 'Coach exists: ' . $c['title'];
+			$log[] = ( drona_import_refresh( $id, $c ) ? 'Coach updated: ' : 'Coach exists: ' ) . $c['title'];
 			continue;
 		}
 		$id = wp_insert_post( array(
@@ -143,8 +241,9 @@ function drona_run_import() {
 	}
 
 	foreach ( $seed['camps'] as $c ) {
-		if ( drona_existing( 'drona_camp', $c['slug'] ) ) {
-			$log[] = 'Camp exists: ' . $c['title'];
+		$id = drona_existing( 'drona_camp', $c['slug'] );
+		if ( $id ) {
+			$log[] = ( drona_import_refresh_camp( $id, $c ) ? 'Camp updated: ' : 'Camp exists: ' ) . $c['title'];
 			continue;
 		}
 		$id = wp_insert_post( array(

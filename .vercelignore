@@ -15,6 +15,13 @@ SAMPLE-CONTENT.md
 
 # Full-size photo originals (web versions sit beside them)
 assets/img/coaches/*/originals
+assets/img/home/originals
 
 # WordPress version (installed on the client's WordPress, not served by Vercel)
 wordpress
+
+# Client's full-size ski photos and videos
+Ski Camp
+
+# Client proposals and pricing (private)
+Client Docs/

@@ -47,8 +47,7 @@ drona_render( '/coaches/' . $c->post_name . '/', array(
 <!-- PART: coach/credentials -->
 <section class="theme-light pf2-creds">
   <div class="container">
-    <?php if ( $stats ) : ?><dl class="pf2-stats" data-stagger><?php foreach ( $stats as $s ) : ?><div><dd><?php echo esc_html( $s['value'] ?? '' ); ?></dd><dt><?php echo esc_html( $s['label'] ?? '' ); ?></dt></div><?php endforeach; ?></dl><?php endif; ?>
-    <?php if ( $quals ) : ?><div class="pf2-quals"><span class="pf2-label">Qualifications</span><ul role="list"><?php foreach ( $quals as $q ) : ?><li><?php echo esc_html( $q ); ?></li><?php endforeach; ?></ul></div><?php endif; ?>
+    <dl class="coach-facts" data-stagger><?php if ( $quals ) : ?><div><dt>Qualifications</dt><dd><?php echo esc_html( implode( ', ', $quals ) ); ?></dd></div><?php endif; ?><?php foreach ( $stats as $s ) : ?><div><dt><?php echo esc_html( $s['label'] ?? '' ); ?></dt><dd><?php echo esc_html( $s['value'] ?? '' ); ?></dd></div><?php endforeach; ?></dl>
   </div>
 </section>
 <?php endif; ?>
@@ -58,9 +57,13 @@ drona_render( '/coaches/' . $c->post_name . '/', array(
 <section class="section theme-yellow pf2-story">
   <div class="container pf2-story__grid">
     <div class="stack pf2-story__text">
+      <?php if ( false !== strpos( drona_get( 'story_heading', $c ) . $c->post_content, '[TBC' ) ) : // no story yet: never show the placeholder ?>
+      <h2 data-split><?php echo esc_html( $first ); ?> in photos.</h2>
+      <?php else : ?>
       <span class="eyebrow" data-reveal><?php echo esc_html( drona_get( 'story_label', $c ) ?: 'His story' ); ?></span>
       <?php if ( drona_get( 'story_heading', $c ) ) : ?><h2 data-split><?php echo esc_html( drona_get( 'story_heading', $c ) ); ?></h2><?php endif; ?>
       <div class="stack prose" data-reveal style="--i:2"><?php echo wp_kses_post( wpautop( $c->post_content ) ); ?></div>
+      <?php endif; ?>
     </div>
     <div class="pf2-story__photos">
       <?php if ( $photos ) : ?>

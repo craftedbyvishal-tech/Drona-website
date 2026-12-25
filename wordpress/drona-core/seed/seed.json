@@ -19,16 +19,7 @@
    "title": "Appu",
    "order": 10,
    "content": "Growing up in a fisherman's family, the ocean was always part of Appu's life. But it took one German surfer to introduce him to a whole new way of experiencing it and quite literally change his life.\n\nWhat began as curiosity soon became a lifelong pursuit. He travelled wherever the waves took him, spending long stretches on beaches, pitching tents and following the surf across the world.\n\nThat journey made him a 14-time National Surf Champion and an ISA Certified Level 1 & 2 Coach and Judge.\n\nBut his impact goes beyond his own achievements. Under his guidance, India's #3 and #8 ranked female surfers found their game, along with several male surfers who went on to compete internationally.\n\nToday, he brings that same curiosity, experience, and deep understanding of the ocean to every surfer he coaches.",
-   "photo": "assets/img/coaches/appu/appu-portrait.jpg",
-   "photo_alt": "Appu walking out of the surf with his board",
-   "meta": {
-    "first": "Appu",
-    "sport": "Surf",
-    "country": "India",
-    "line": "Fisherman's son who learnt to read the ocean before he learnt to write. 14-time national champion himself. He trains India's top surfers.",
-    "learn": "",
-    "badge": "Founder, Appu Surf Academy",
-    "hero": "A fisherman's son who learnt to read waves before he could read words.",
+   "was": {
     "stats": [
      {
       "value": "14x",
@@ -52,6 +43,37 @@
      "ISA Judge",
      "14-time national surf champion"
     ],
+    "photo": "assets/img/coaches/appu/appu-portrait.jpg",
+    "order": 10
+   },
+   "photo": "assets/img/coaches/appu/appu-portrait-bw.jpg",
+   "photo_alt": "Appu walking out of the surf with his board",
+   "meta": {
+    "first": "Appu",
+    "sport": "Surf",
+    "country": "India",
+    "line": "Fisherman's son who learnt to read the ocean before he learnt to write. 14-time national champion himself. He trains India's top surfers.",
+    "learn": "",
+    "badge": "Founder, Appu Surf Academy",
+    "hero": "A fisherman's son who learnt to read waves before he could read words.",
+    "stats": [
+     {
+      "value": "20 years of surfing",
+      "label": "Experience"
+     },
+     {
+      "value": "14-time national surf champion",
+      "label": "Achievements"
+     },
+     {
+      "value": "India's #3 and #8 ranked female surfers",
+      "label": "Has coached"
+     }
+    ],
+    "quals": [
+     "ISA Certified Level 1 & 2 Coach",
+     "ISA Judge"
+    ],
     "story_label": "His story",
     "story_heading": "A life spent in the water.",
     "photos": [
@@ -73,20 +95,70 @@
    }
   },
   {
+   "slug": "varghese",
+   "title": "Varghese",
+   "order": 20,
+   "content": "[TBC: Varghese's story, from Devanshi.]",
+   "was": {
+    "stats": [
+     {
+      "value": "3:35",
+      "label": "Static breath hold, minutes"
+     },
+     {
+      "value": "Covelong",
+      "label": "Home water, Tamil Nadu"
+     }
+    ],
+    "order": 60
+   },
+   "photo": "assets/img/coaches/varghese/varghese-portrait.jpg",
+   "photo_alt": "Varghese, freediving coach, on a boat at sea",
+   "meta": {
+    "first": "Varghese",
+    "sport": "Freediving",
+    "country": "India",
+    "line": "Freediving and spearfishing coach from our very own Covelong. Holds his breath for 3 minutes 35 seconds.",
+    "learn": "",
+    "badge": "Freediving and spearfishing coach, Covelong",
+    "hero": "Freediving and spearfishing coach from our very own Covelong.",
+    "stats": [
+     {
+      "value": "Static breath hold of 3 minutes 35 seconds",
+      "label": "Achievements"
+     },
+     {
+      "value": "Covelong, Tamil Nadu",
+      "label": "Home water"
+     }
+    ],
+    "quals": [],
+    "story_label": "His story",
+    "story_heading": "[TBC: story heading]",
+    "photos": [
+     {
+      "src": "assets/img/coaches/varghese/varghese-coaching.jpg",
+      "alt": "Varghese in the water beside a freediving buoy"
+     },
+     {
+      "src": "assets/img/coaches/varghese/varghese-freediving.jpg",
+      "alt": "Freedivers in long fins below the surface"
+     },
+     {
+      "src": "assets/img/coaches/varghese/varghese-spearfishing.jpg",
+      "alt": "A freediver spearfishing over a reef"
+     }
+    ],
+    "seo_title": "Varghese, Freediving Coach | DRONA",
+    "seo_desc": "Varghese is a freediving and spearfishing coach from Covelong, with a static breath hold of 3 minutes 35 seconds."
+   }
+  },
+  {
    "slug": "levan",
    "title": "Levan Eristavi",
-   "order": 20,
+   "order": 30,
    "content": "Levan started skiing at the age of three and has been coaching for over 10 years across Japan, Switzerland and Georgia.\n\nFrom 2019 to 2022 he coached the Tbilisi Ski Team, which won the 2021–2022 Georgian Championship, and helped team members earn places on the national team.\n\nHe currently works as a part-time coach for Leah McKennell, British U12 champion. At Project Caucasus he manages the ski school and leads the pre-exam training programme for BASI courses.",
-   "photo": "assets/img/coaches/levan/levan-portrait.jpg",
-   "photo_alt": "Levan Eristavi in his ski jacket and goggles, smiling",
-   "meta": {
-    "first": "Levan",
-    "sport": "Ski",
-    "country": "Georgia",
-    "line": "On skis since the age of three. BASI Level 4, the highest there is. Coached the Tbilisi Ski Team to the Georgian Championship.",
-    "learn": "",
-    "badge": "Co-founder, Project Caucasus",
-    "hero": "On skis since the age of three. Over 10 years coaching across Japan, Switzerland and Georgia.",
+   "was": {
     "stats": [
      {
       "value": "BASI 4",
@@ -112,6 +184,39 @@
      "USSA Level 2",
      "UKSS Level 2"
     ],
+    "order": 20
+   },
+   "photo": "assets/img/coaches/levan/levan-portrait.jpg",
+   "photo_alt": "Levan Eristavi in his ski jacket and goggles, smiling",
+   "meta": {
+    "first": "Levan",
+    "sport": "Ski",
+    "country": "Georgia",
+    "line": "On skis since the age of three. BASI Level 4, the highest there is. Coached the Tbilisi Ski Team to the Georgian Championship.",
+    "learn": "",
+    "badge": "Co-founder, Project Caucasus",
+    "hero": "On skis since the age of three. Over 10 years coaching across Japan, Switzerland and Georgia.",
+    "stats": [
+     {
+      "value": "10+ years in Japan, Switzerland and Georgia",
+      "label": "Experience"
+     },
+     {
+      "value": "Georgian Championship 2021–22, as Tbilisi Ski Team coach",
+      "label": "Achievements"
+     },
+     {
+      "value": "Tbilisi Ski Team, 2019 to 2022",
+      "label": "Has coached"
+     }
+    ],
+    "quals": [
+     "BASI Level 4 Teach & Technical",
+     "CSIA Level 2",
+     "CSCF Level 1",
+     "USSA Level 2",
+     "UKSS Level 2"
+    ],
     "story_label": "His story",
     "story_heading": "Ten years of coaching, three countries.",
     "photos": [
@@ -127,18 +232,9 @@
   {
    "slug": "mariam",
    "title": "Mariam Tatrishvili",
-   "order": 30,
+   "order": 40,
    "content": "Mariam has worked full seasons as a coach in South Korea and Japan.\n\nShe has been coaching at Project Caucasus for three years, where she teaches skiers of all levels and runs the pre-exam training for BASI Level 1 courses.",
-   "photo": "assets/img/coaches/mariam/mariam-portrait.jpg",
-   "photo_alt": "Mariam Tatrishvili on the snow",
-   "meta": {
-    "first": "Mariam",
-    "sport": "Ski",
-    "country": "Georgia",
-    "line": "Full coaching seasons in South Korea and Japan. Runs pre-exam training for BASI Level 1 courses.",
-    "learn": "",
-    "badge": "Ski coach, Project Caucasus",
-    "hero": "Full coaching seasons in South Korea and Japan, and three years teaching skiers of every level.",
+   "was": {
     "stats": [
      {
       "value": "BASI 2",
@@ -151,6 +247,33 @@
      {
       "value": "2",
       "label": "Full seasons abroad: South Korea and Japan"
+     }
+    ],
+    "quals": [
+     "BASI Level 2",
+     "BASI Coaching Module",
+     "Adaptive Level 1"
+    ],
+    "order": 30
+   },
+   "photo": "assets/img/coaches/mariam/mariam-portrait.jpg",
+   "photo_alt": "Mariam Tatrishvili on the snow",
+   "meta": {
+    "first": "Mariam",
+    "sport": "Ski",
+    "country": "Georgia",
+    "line": "Full coaching seasons in South Korea and Japan. Runs pre-exam training for BASI Level 1 courses.",
+    "learn": "",
+    "badge": "Ski coach, Project Caucasus",
+    "hero": "Full coaching seasons in South Korea and Japan, and three years teaching skiers of every level.",
+    "stats": [
+     {
+      "value": "3 years at Project Caucasus, plus full seasons in South Korea and Japan",
+      "label": "Experience"
+     },
+     {
+      "value": "Skiers of all levels, and BASI Level 1 candidates",
+      "label": "Has coached"
      }
     ],
     "quals": [
@@ -173,18 +296,9 @@
   {
    "slug": "toma",
    "title": "Toma Imedashvili",
-   "order": 40,
+   "order": 50,
    "content": "Toma comes from an alpine racing background, competing for the Tbilisi Ski Team at the Georgian National Championships from 2018 to 2021.\n\nToday he has taken his skiing off-piste and competes in Freeride World Tour qualifiers.\n\nWith over five years of coaching experience, Toma works with skiers of every level at Project Caucasus, from beginners to advanced, and runs the pre-exam training for BASI courses, preparing candidates for their assessments.",
-   "photo": "assets/img/coaches/toma/toma-portrait.jpg",
-   "photo_alt": "Toma Imedashvili in his goggles",
-   "meta": {
-    "first": "Toma",
-    "sport": "Ski",
-    "country": "Georgia",
-    "line": "Raced for the Tbilisi Ski Team at the Georgian nationals. Now competes in Freeride World Tour qualifiers.",
-    "learn": "",
-    "badge": "Ski coach, Project Caucasus",
-    "hero": "An alpine racer who took his skiing off-piste, and coaches skiers from beginner to advanced.",
+   "was": {
     "stats": [
      {
       "value": "BASI 2",
@@ -197,6 +311,36 @@
      {
       "value": "FWT",
       "label": "Freeride World Tour qualifiers"
+     }
+    ],
+    "quals": [
+     "BASI Level 2",
+     "UKSS Level 1"
+    ],
+    "order": 40
+   },
+   "photo": "assets/img/coaches/toma/toma-portrait.jpg",
+   "photo_alt": "Toma Imedashvili in his goggles",
+   "meta": {
+    "first": "Toma",
+    "sport": "Ski",
+    "country": "Georgia",
+    "line": "Raced for the Tbilisi Ski Team at the Georgian nationals. Now competes in Freeride World Tour qualifiers.",
+    "learn": "",
+    "badge": "Ski coach, Project Caucasus",
+    "hero": "An alpine racer who took his skiing off-piste, and coaches skiers from beginner to advanced.",
+    "stats": [
+     {
+      "value": "5+ years of coaching",
+      "label": "Experience"
+     },
+     {
+      "value": "Competes in Freeride World Tour qualifiers",
+      "label": "Achievements"
+     },
+     {
+      "value": "Beginner to advanced skiers, and BASI candidates",
+      "label": "Has coached"
      }
     ],
     "quals": [
@@ -218,18 +362,9 @@
   {
    "slug": "luka",
    "title": "Luka Dulati",
-   "order": 50,
+   "order": 60,
    "content": "Luka comes from an alpine racing background. He was a member of the U16 Georgian National Team and won the Georgian Cup at both U14 and U16 level.\n\nToday he has taken his skiing off-piste and competes in Freeride World Tour qualifiers.\n\nHe has been coaching for over five years. Alongside his work at Project Caucasus, he currently coaches the Tbilisi Ski Team's U14 and U16 teams.",
-   "photo": "assets/img/coaches/luka/luka-portrait.jpg",
-   "photo_alt": "Luka Dulati on the mountain",
-   "meta": {
-    "first": "Luka",
-    "sport": "Ski",
-    "country": "Georgia",
-    "line": "Former U16 Georgian national team racer. Coaches the Tbilisi Ski Team's U14 and U16 squads.",
-    "learn": "",
-    "badge": "Ski coach, Project Caucasus",
-    "hero": "A Georgian Cup winner at U14 and U16 who now coaches the next generation of racers.",
+   "was": {
     "stats": [
      {
       "value": "U16",
@@ -248,6 +383,36 @@
      "BASI Level 1",
      "UKSS Level 1"
     ],
+    "order": 50
+   },
+   "photo": "assets/img/coaches/luka/luka-portrait.jpg",
+   "photo_alt": "Luka Dulati on the mountain",
+   "meta": {
+    "first": "Luka",
+    "sport": "Ski",
+    "country": "Georgia",
+    "line": "Former U16 Georgian national team racer. Coaches the Tbilisi Ski Team's U14 and U16 squads.",
+    "learn": "",
+    "badge": "Ski coach, Project Caucasus",
+    "hero": "A Georgian Cup winner at U14 and U16 who now coaches the next generation of racers.",
+    "stats": [
+     {
+      "value": "5+ years of coaching",
+      "label": "Experience"
+     },
+     {
+      "value": "Georgian Cup winner at U14 and U16; U16 Georgian National Team",
+      "label": "Achievements"
+     },
+     {
+      "value": "Tbilisi Ski Team, U14 and U16",
+      "label": "Has coached"
+     }
+    ],
+    "quals": [
+     "BASI Level 1",
+     "UKSS Level 1"
+    ],
     "story_label": "His story",
     "story_heading": "A racer who now coaches racers.",
     "photos": [
@@ -259,39 +424,6 @@
     "seo_title": "Luka Dulati, BASI Level 1 Ski Coach | DRONA",
     "seo_desc": "Luka Dulati is a BASI Level 1 ski coach, former U16 Georgian National Team racer and coach of the Tbilisi Ski Team's U14 and U16 squads. He coaches on DRONA's Gudauri Ski Camp."
    }
-  },
-  {
-   "slug": "varghese",
-   "title": "Varghese",
-   "order": 60,
-   "content": "[TBC: Varghese's story, from Devanshi.]",
-   "photo": "",
-   "photo_alt": "Portrait: Varghese in the water",
-   "meta": {
-    "first": "Varghese",
-    "sport": "Freediving",
-    "country": "India",
-    "line": "Freediving and spearfishing coach from our very own Covelong. Holds his breath for 3 minutes 35 seconds.",
-    "learn": "",
-    "badge": "Freediving and spearfishing coach, Covelong",
-    "hero": "Freediving and spearfishing coach from our very own Covelong.",
-    "stats": [
-     {
-      "value": "3:35",
-      "label": "Static breath hold, minutes"
-     },
-     {
-      "value": "Covelong",
-      "label": "Home water, Tamil Nadu"
-     }
-    ],
-    "quals": [],
-    "story_label": "His story",
-    "story_heading": "[TBC: story heading]",
-    "photos": [],
-    "seo_title": "Varghese, Freediving Coach | DRONA",
-    "seo_desc": "Varghese is a freediving and spearfishing coach from Covelong, with a static breath hold of 3 minutes 35 seconds."
-   }
   }
  ],
  "camps": [
@@ -299,8 +431,25 @@
    "slug": "ski-camp-gudauri-georgia",
    "title": "Gudauri Ski Camp",
    "order": 10,
-   "image": "assets/img/home/camp-ski.jpg",
-   "image_alt": "A coach leading two skiers down a groomed run",
+   "image": "assets/img/camps/ski/gudauri-red-jacket.jpg",
+   "image_alt": "A skier in a red jacket carving a turn below the Gudauri lifts",
+   "was": {
+    "image": "assets/img/home/camp-ski.jpg",
+    "gallery": [
+     "assets/img/home/camp-ski.jpg",
+     "assets/img/coaches/levan/levan-skiing.jpg",
+     "assets/img/camps/ski/gudauri-slopes.jpg",
+     "assets/img/coaches/levan/levan-skiing-tall.jpg",
+     "assets/img/camps/ski/ski-instructor.jpg"
+    ],
+    "excluded": [
+     "International flights",
+     "Lunches and dinners, except the farewell dinner",
+     "Travel insurance",
+     "Personal expenses",
+     "Optional evening activities"
+    ]
+   },
    "meta": {
     "status": "open",
     "sport": "Ski",
@@ -347,24 +496,36 @@
     ],
     "gallery": [
      {
-      "src": "assets/img/home/camp-ski.jpg",
-      "alt": "Coach leading two skiers down a groomed run"
+      "src": "assets/img/camps/ski/gudauri-red-jacket.jpg",
+      "alt": "A skier in a red jacket carving a turn below the Gudauri lifts"
      },
      {
-      "src": "assets/img/coaches/levan/levan-skiing.jpg",
-      "alt": "Levan Eristavi carving through powder"
+      "src": "assets/img/camps/ski/gudauri-two-skiers.jpg",
+      "alt": "Two skiers matching their turns side by side in Gudauri"
      },
      {
-      "src": "assets/img/camps/ski/gudauri-slopes.jpg",
-      "alt": "The wide open slopes and lifts of Gudauri, Georgia"
+      "src": "assets/img/camps/ski/gudauri-view.jpg",
+      "alt": "Gudauri's wide open slopes, lifts and village under the Caucasus mountains"
+     },
+     {
+      "src": "assets/img/camps/ski/gudauri-carve-close.jpg",
+      "alt": "Close-up of a skier leaning low into a carved turn"
      },
      {
       "src": "assets/img/coaches/levan/levan-skiing-tall.jpg",
       "alt": "Levan Eristavi carving through fresh snow"
      },
      {
-      "src": "assets/img/camps/ski/ski-instructor.jpg",
-      "alt": "A ski coach working one-to-one with a beginner"
+      "src": "assets/img/camps/ski/gudauri-gondola.jpg",
+      "alt": "Gondola cabins climbing past snowy peaks in Gudauri"
+     },
+     {
+      "src": "assets/img/camps/ski/gudauri-carve-lift.jpg",
+      "alt": "A skier carving hard beside a chairlift"
+     },
+     {
+      "src": "assets/img/camps/ski/gudauri-ridge.jpg",
+      "alt": "Snow-covered mountain ridges above Gudauri"
      }
     ],
     "highlights_h": "Nine days on snow, properly coached.",
@@ -559,12 +720,28 @@
         "alt": "Marco Polo Hotel from above, surrounded by snow next to the slopes"
        },
        {
+        "src": "assets/img/camps/ski/hotels/marco-polo-twin-room.jpg",
+        "alt": "Twin bedroom at Marco Polo Hotel with an armchair by the window"
+       },
+       {
         "src": "assets/img/camps/ski/hotels/marco-polo-pool.jpg",
         "alt": "Marco Polo Hotel's indoor pool with mountain views"
        },
        {
         "src": "assets/img/camps/ski/hotels/marco-polo-lounge.jpg",
         "alt": "Marco Polo Hotel's lobby lounge and staircase"
+       },
+       {
+        "src": "assets/img/camps/ski/hotels/marco-polo-double-room.jpg",
+        "alt": "Double bedroom at Marco Polo Hotel"
+       },
+       {
+        "src": "assets/img/camps/ski/hotels/marco-polo-restaurant.jpg",
+        "alt": "Marco Polo Hotel restaurant with tables laid for dinner"
+       },
+       {
+        "src": "assets/img/camps/ski/hotels/marco-polo-sauna.jpg",
+        "alt": "Wooden sauna at Marco Polo Hotel"
        }
       ]
      }
@@ -587,9 +764,7 @@
     "excluded": [
      "International flights",
      "Lunches and dinners, except the farewell dinner",
-     "Travel insurance",
-     "Personal expenses",
-     "Optional evening activities"
+     "Travel insurance"
     ],
     "faq_h": "Fair questions.",
     "faq": [
@@ -631,6 +806,7 @@
    "title": "Surf & Introduction to Freediving",
    "order": 20,
    "image": "assets/img/camps/surf/surf-puducherry-dawn.jpg",
+   "was": {},
    "image_alt": "A surfer in the water at dawn",
    "meta": {
     "status": "soon",
@@ -643,6 +819,7 @@
    "title": "Equestrian",
    "order": 30,
    "image": "assets/img/home/sport-equestrian.jpg",
+   "was": {},
    "image_alt": "A rider and horse clearing a fence",
    "meta": {
     "status": "soon",
@@ -655,6 +832,7 @@
    "title": "Sailing",
    "order": 40,
    "image": "assets/img/edu/sailing-school.jpg",
+   "was": {},
    "image_alt": "Young sailors learning to handle dinghies on the water",
    "meta": {
     "status": "soon",
@@ -666,8 +844,11 @@
    "slug": "freediving-lakshadweep",
    "title": "Freediving",
    "order": 50,
-   "image": "assets/img/home/sport-freediving.jpg",
-   "image_alt": "A freediver in long fins descending through blue water",
+   "image": "assets/img/coaches/varghese/varghese-freediving.jpg",
+   "was": {
+    "image": "assets/img/home/sport-freediving.jpg"
+   },
+   "image_alt": "Freedivers in long fins just below the surface in clear blue water",
    "meta": {
     "status": "soon",
     "where": "Lakshadweep, India",

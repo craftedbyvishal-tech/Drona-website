@@ -49,7 +49,7 @@ drona_render( '/camps/' . $camp->post_name . '/', array(
 	$g        = function ( $k ) use ( $camp ) { return drona_get( $k, $camp ); };
 	$l        = function ( $k ) use ( $camp ) { return drona_get_list( $k, $camp ); };
 	$book     = sprintf( 'href="https://wa.me/%s" data-whatsapp="%s" data-wa-intent="book"', esc_attr( DRONA_WA ), esc_attr( $wa ) );
-	$tel      = 'href="tel:' . esc_attr( DRONA_TEL ) . '"';
+	$mail     = 'href="mailto:' . esc_attr( DRONA_EMAIL ) . '?subject=' . rawurlencode( $title ) . '"';
 	$facts    = $l( 'facts' );
 	$gallery  = $l( 'gallery' );
 	$hotels   = $l( 'hotels' );
@@ -104,8 +104,8 @@ drona_render( '/camps/' . $camp->post_name . '/', array(
       <div class="stack page-head__aside">
         <?php if ( $g( 'intro' ) ) : ?><p class="lead" data-reveal style="--i:2"><?php echo esc_html( $g( 'intro' ) ); ?></p><?php endif; ?>
         <div class="cta-duo cta-duo--lg" data-camp-cta data-reveal style="--i:3">
-          <a class="btn btn--lg" <?php echo $book; // phpcs:ignore ?>>Book on WhatsApp</a>
-          <a class="btn btn--lg btn--outline" <?php echo $tel; // phpcs:ignore ?>>Call us</a>
+          <a class="btn btn--lg" <?php echo $book; // phpcs:ignore ?>>Join the waitlist</a>
+          <a class="btn btn--lg btn--outline" <?php echo $mail; // phpcs:ignore ?>>Email us</a>
         </div>
       </div>
     </div>
@@ -170,7 +170,11 @@ drona_render( '/camps/' . $camp->post_name . '/', array(
   <section id="days">
     <?php $head( 'Your training plan', $g( 'days_h' ) ); ?>
     <div class="accordion days" data-accordion>
-      <?php foreach ( $l( 'days' ) as $i => $d ) : ?><details class="accordion__item"<?php echo 0 === $i ? ' open' : ''; ?>><summary class="accordion__summary"><span><small><?php echo esc_html( $d['label'] ?? '' ); ?></small><?php echo esc_html( $d['title'] ?? '' ); ?></span><span class="accordion__icon" aria-hidden="true"></span></summary><div class="accordion__content"><div><?php $paras( $d['text'] ?? '' ); ?></div></div></details>
+      <?php foreach ( array_chunk( $l( 'days' ), (int) ceil( count( $l( 'days' ) ) / 2 ) ) as $col ) : // two independent columns ?>
+      <div class="days__col">
+        <?php foreach ( $col as $d ) : ?><details class="accordion__item"><summary class="accordion__summary"><span><small><?php echo esc_html( $d['label'] ?? '' ); ?></small><?php echo esc_html( $d['title'] ?? '' ); ?></span><span class="accordion__icon" aria-hidden="true"></span></summary><div class="accordion__content"><div><?php $paras( $d['text'] ?? '' ); ?></div></div></details>
+        <?php endforeach; ?>
+      </div>
       <?php endforeach; ?>
     </div>
   </section>
@@ -252,7 +256,7 @@ drona_render( '/camps/' . $camp->post_name . '/', array(
     <div class="stay-summary" aria-live="polite">
       <div class="stay-summary__pick"><small>Your selection</small><b data-pick-name><?php echo esc_html( $pick_name ); ?></b></div>
       <span class="stay-summary__price"><b data-pick-price><?php echo esc_html( $pick_price ); ?></b> <small>per person</small></span>
-      <a class="btn btn--lg" <?php echo $book; // phpcs:ignore ?>>Book on WhatsApp</a>
+      <a class="btn btn--lg" <?php echo $book; // phpcs:ignore ?>>Join the waitlist</a>
     </div>
     <?php endif; ?>
     <?php if ( $g( 'stay_note' ) ) : ?><p class="refunds"><?php echo esc_html( $g( 'stay_note' ) ); ?></p><?php endif; ?>
@@ -278,8 +282,8 @@ drona_render( '/camps/' . $camp->post_name . '/', array(
       <?php endif; ?>
     </div>
     <div class="cta-duo cta-duo--lg" style="margin-top:var(--space-8)">
-      <a class="btn btn--lg" <?php echo $book; // phpcs:ignore ?>>Book on WhatsApp</a>
-      <a class="btn btn--lg btn--outline" <?php echo $tel; // phpcs:ignore ?>>Call us</a>
+      <a class="btn btn--lg" <?php echo $book; // phpcs:ignore ?>>Join the waitlist</a>
+      <a class="btn btn--lg btn--outline" <?php echo $mail; // phpcs:ignore ?>>Email us</a>
     </div>
   </section>
   <?php endif; ?>
@@ -307,8 +311,8 @@ drona_render( '/camps/' . $camp->post_name . '/', array(
       <?php if ( $pick_name ) : ?><span data-pick-name><?php echo esc_html( $pick_name ); ?></span><?php endif; ?>
     </div>
     <div class="cta-duo book-card__actions">
-      <a class="btn" <?php echo $book; // phpcs:ignore ?>>Book on WhatsApp</a>
-      <a class="btn btn--outline" <?php echo $tel; // phpcs:ignore ?>>Call us</a>
+      <a class="btn" <?php echo $book; // phpcs:ignore ?>>Join the waitlist</a>
+      <a class="btn btn--outline" <?php echo $mail; // phpcs:ignore ?>>Email us</a>
     </div>
   </div>
   <?php if ( $sections ) : ?>

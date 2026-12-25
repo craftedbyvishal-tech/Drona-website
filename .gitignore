@@ -19,7 +19,14 @@ __pycache__/
 
 # Full-size photo originals (the site uses the web versions beside them)
 assets/img/coaches/*/originals/
+assets/img/home/originals/
 
 # WordPress build output (python3 _src/wp_export.py)
 wordpress/dist/
 wordpress/local/
+
+# Client's full-size ski photos and videos (~900 MB; web versions are in assets/img/camps/ski)
+Ski Camp/
+
+# Client proposals and pricing (private)
+Client Docs/

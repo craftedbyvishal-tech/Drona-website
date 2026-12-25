@@ -62,7 +62,7 @@ def bar(meta):
 <div class="sticky-cta" data-sticky-cta aria-hidden="true">
   <div class="book-bar">
     <span class="book-bar__price"><small data-pick-label="Selected">From</small><span data-pick-price>{meta["price"]}</span></span>
-    <a class="btn btn--sm" href="https://wa.me/919870046288" data-whatsapp="{meta["book_wa"]}" data-wa-intent="book" tabindex="-1">Book on WhatsApp</a>
+    <a class="btn btn--sm" href="https://wa.me/919870046288" data-whatsapp="{meta["book_wa"]}" data-wa-intent="book" tabindex="-1">Join the waitlist</a>
   </div>
 </div>
 '''
@@ -150,13 +150,19 @@ def fragments():
         route = "/" + "/".join(parts) + ("/" if parts else "")
         yield route, meta, body
 
+HOME_COACHES = 4  # how many coaches Home shows
+
 def expand(body):
     """Shared blocks inside one-off pages, built from _src/data.py:
        {{camp_cards}}   the DRONA Camp cards (same card on Home and the Camps listing)
+       {{sport_tiles}}  the sports in the Home hero (_src/data.py SPORTS)
+       {{home_coach_cards}}  the first HOME_COACHES coaches (Home)
        {{coach_cards}}  every published coach, one card each (same card on Home, Coaches, profiles)"""
     import gen
     from data import COACHES
     body = body.replace("{{camp_cards}}", read("partials/camp-cards.html"))
+    body = body.replace("{{sport_tiles}}", gen.sport_tiles())
+    body = body.replace("{{home_coach_cards}}", "\n      ".join(gen.coach_card(c) for c in COACHES[:HOME_COACHES]))
     return body.replace("{{coach_cards}}", "\n      ".join(gen.coach_card(c) for c in COACHES))
 
 if __name__ == "__main__":

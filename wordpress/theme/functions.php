@@ -59,6 +59,25 @@ remove_action( 'wp_head', 'wp_generator' );
 remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 
 
+/* Coach pages are hidden for now: they only feed the coach popup (js/pages.js asks for
+   ?popup=1). A visit goes to /coaches/ with that coach's popup open. To bring the pages
+   back, delete this block. */
+add_action( 'template_redirect', function () {
+	if ( ! is_singular( 'drona_coach' ) || is_preview() ) {
+		return;
+	}
+	if ( isset( $_GET['popup'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		header( 'X-Robots-Tag: noindex, nofollow' );
+		return;
+	}
+	wp_safe_redirect( add_query_arg( 'coach', get_queried_object()->post_name, home_url( '/coaches/' ) ), 302 );
+	exit;
+}, 5 );
+add_filter( 'wp_sitemaps_post_types', function ( $types ) {
+	unset( $types['drona_coach'] );
+	return $types;
+} );
+
 /* Without the plugin the site can't show coaches or camps: say so to admins. */
 add_action( 'admin_notices', function () {
 	if ( ! function_exists( 'drona_coaches' ) ) {

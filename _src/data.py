@@ -15,10 +15,10 @@ CAMPS = {
         "name": "Gudauri Ski Camp",
         "title": "Gudauri Ski Camp",
         "sport": "Ski", "icon": "ski",
-        "img": "/assets/img/home/camp-ski.jpg",
-        "kicker": "DRONA Camp · Ski · Booking open",
+        "img": "/assets/img/camps/ski/gudauri-red-jacket.jpg",
+        "kicker": "DRONA Camp · Ski · Waitlist open",
         "meta": "Gudauri, Georgia · February 2027 · 12 days · Beginner &amp; Beginner Advanced",
-        "img_alt": "Coach leading two skiers down a groomed green run",
+        "img_alt": "A skier in a red jacket carving a turn below the Gudauri lifts",
         "where": "Gudauri, Georgia", "dates": "February 2027", "length": "12 days, 11 nights",
         "coach": "Levan Eristavi and coaching team", "group": "Up to 1 coach to 4 skiers",
         "from": "₹ 3,85,000",
@@ -36,7 +36,24 @@ CAMPS = {
 }
 
 # ---------------------------------------------------------------------------
+# Sports in the Home hero, in this order. "key" matches the "sport" of a camp or
+# coach. A tile opens the sport's open camp; else its coach; else WhatsApp.
+# ---------------------------------------------------------------------------
+SPORTS = [
+    {"key": "Ski", "name": "Skiing", "img": "/assets/img/sports/ski.jpg"},
+    {"key": "Surf", "name": "Surfing", "img": "/assets/img/sports/surf.jpg"},
+    {"key": "Freediving", "name": "Freediving", "img": "/assets/img/sports/freediving.jpg"},
+    {"key": "Sailing", "name": "Sailing", "img": "/assets/img/sports/sailing.jpg"},
+    {"key": "Kitesurf", "name": "Kitesurfing", "img": "/assets/img/sports/kitesurf.jpg"},
+    {"key": "Snowboard", "name": "Snowboarding", "img": "/assets/img/sports/snowboard.jpg"},
+    {"key": "Bouldering", "name": "Bouldering", "img": "/assets/img/sports/bouldering.jpg"},
+    {"key": "Equestrian", "name": "Equestrian", "img": "/assets/img/sports/equestrian.jpg"},
+]
+
+# ---------------------------------------------------------------------------
 # Coaches
+# "quals" and "stats" show as one list of facts. Keep the same labels for every coach:
+# Qualifications (from "quals"), Experience, Achievements, Has coached.
 # Profile template (round 5, 9 Dec 2026): hero, big numbers + qualifications
 # line, story with three photos, Train with [coach], Meet the other coaches.
 # "photo"/"photos" are image paths once the real photos land; until then the
@@ -46,14 +63,14 @@ CAMPS = {
 COACHES = [
     {
         "slug": "appu", "country": "India", "name": "Appu", "first": "Appu", "sport": "Surf", "role": "Surf coach",
-        "photo": "/assets/img/coaches/appu/appu-portrait.jpg", "photo_cap": "Appu walking out of the surf with his board",
+        "photo": "/assets/img/coaches/appu/appu-portrait-bw.jpg", "photo_cap": "Appu walking out of the surf with his board",
         "line": "Fisherman's son who learnt to read the ocean before he learnt to write. 14-time national champion himself. He trains India's top surfers.",
         "badge": "Founder, Appu Surf Academy",
         "hero": "A fisherman's son who learnt to read waves before he could read words.",
         "seo_title": "Appu, 14-Time National Surf Champion and Coach | DRONA",
         "desc": "Appu is a 14-time national surf champion and ISA certified coach and judge who has coached India's top female surfers. Read his story.",
-        "stats": [("14x", "National surf champion"), ("ISA", "Level 1 & 2 coach and judge"), ("#3 #8", "India's top female surfers coached"), ("20", "Years of surfing")],
-        "quals": ["ISA Certified Level 1 &amp; 2 Coach", "ISA Judge", "14-time national surf champion"],
+        "stats": [("20 years of surfing", "Experience"), ("14-time national surf champion", "Achievements"), ("India's #3 and #8 ranked female surfers", "Has coached")],
+        "quals": ["ISA Certified Level 1 &amp; 2 Coach", "ISA Judge"],
         "story_h": "A life spent in the water.",
         "story": ["Growing up in a fisherman's family, the ocean was always part of Appu's life. But it took one German surfer to introduce him to a whole new way of experiencing it and quite literally change his life.",
                   "What began as curiosity soon became a lifelong pursuit. He travelled wherever the waves took him, spending long stretches on beaches, pitching tents and following the surf across the world.",
@@ -66,6 +83,22 @@ COACHES = [
         "learn": "",  # [TBC: client] what participants can learn or work towards with Appu
     },
     {
+        "slug": "varghese", "country": "India", "name": "Varghese", "first": "Varghese", "sport": "Freediving", "role": "Freediving coach",
+        "photo": "/assets/img/coaches/varghese/varghese-portrait.jpg", "photo_cap": "Varghese, freediving coach, on a boat at sea",
+        "line": "Freediving and spearfishing coach from our very own Covelong. Holds his breath for 3 minutes 35 seconds.",
+        "badge": "Freediving and spearfishing coach, Covelong",
+        "hero": "Freediving and spearfishing coach from our very own Covelong.",
+        "seo_title": "Varghese, Freediving Coach | DRONA",
+        "desc": "Varghese is a freediving and spearfishing coach from Covelong, with a static breath hold of 3 minutes 35 seconds.",
+        "stats": [("Static breath hold of 3 minutes 35 seconds", "Achievements"), ("Covelong, Tamil Nadu", "Home water")],
+        "quals": [],  # [TBC: certifications]
+        "story_h": "[TBC: story heading]",
+        "story": ["[TBC: Varghese's story, from Devanshi.]"],
+        "photos": [("/assets/img/coaches/varghese/varghese-coaching.jpg", "Varghese in the water beside a freediving buoy"), ("/assets/img/coaches/varghese/varghese-freediving.jpg", "Freedivers in long fins below the surface"), ("/assets/img/coaches/varghese/varghese-spearfishing.jpg", "A freediver spearfishing over a reef")],
+        "camps": [],  # placeholder until the client confirms
+        "learn": "",  # [TBC: client] what participants can learn or work towards with Varghese
+    },
+    {
         # Levan: client's Gudauri camp copy + his Project Caucasus profile PDF (Dec 2026)
         "slug": "levan", "country": "Georgia", "name": "Levan Eristavi", "first": "Levan", "sport": "Ski", "role": "Ski coach",
         "photo": "/assets/img/coaches/levan/levan-portrait.jpg", "photo_cap": "Levan Eristavi in his ski jacket and goggles, smiling",
@@ -74,7 +107,7 @@ COACHES = [
         "hero": "On skis since the age of three. Over 10 years coaching across Japan, Switzerland and Georgia.",
         "seo_title": "Levan Eristavi, BASI Level 4 Ski Coach | DRONA",
         "desc": "Levan Eristavi is a BASI Level 4 ski coach who coached the Tbilisi Ski Team to the 2021–22 Georgian Championship. He leads the coaching team on DRONA's Gudauri Ski Camp.",
-        "stats": [("BASI 4", "Teach &amp; Technical"), ("10+", "Years coaching"), ("3", "Countries coached in"), ("1st", "Georgian Championship 2021–22, as Tbilisi Ski Team coach")],
+        "stats": [("10+ years in Japan, Switzerland and Georgia", "Experience"), ("Georgian Championship 2021–22, as Tbilisi Ski Team coach", "Achievements"), ("Tbilisi Ski Team, 2019 to 2022", "Has coached")],
         "quals": ["BASI Level 4 Teach &amp; Technical", "CSIA Level 2", "CSCF Level 1", "USSA Level 2", "UKSS Level 2"],
         "story_h": "Ten years of coaching, three countries.",
         "story": ["Levan started skiing at the age of three and has been coaching for over 10 years across Japan, Switzerland and Georgia.",
@@ -92,7 +125,7 @@ COACHES = [
         "hero": "Full coaching seasons in South Korea and Japan, and three years teaching skiers of every level.",
         "seo_title": "Mariam Tatrishvili, BASI Level 2 Ski Coach | DRONA",
         "desc": "Mariam Tatrishvili is a BASI Level 2 ski coach who has coached full seasons in South Korea and Japan. She coaches on DRONA's Gudauri Ski Camp.",
-        "stats": [("BASI 2", "Ski coach"), ("3", "Years at Project Caucasus"), ("2", "Full seasons abroad: South Korea and Japan")],
+        "stats": [("3 years at Project Caucasus, plus full seasons in South Korea and Japan", "Experience"), ("Skiers of all levels, and BASI Level 1 candidates", "Has coached")],
         "quals": ["BASI Level 2", "BASI Coaching Module", "Adaptive Level 1"],
         "story_label": "Her story",
         "story_h": "Seasons in Korea and Japan.",
@@ -110,7 +143,7 @@ COACHES = [
         "hero": "An alpine racer who took his skiing off-piste, and coaches skiers from beginner to advanced.",
         "seo_title": "Toma Imedashvili, BASI Level 2 Ski Coach | DRONA",
         "desc": "Toma Imedashvili is a BASI Level 2 ski coach and former Tbilisi Ski Team racer who competes in Freeride World Tour qualifiers. He coaches on DRONA's Gudauri Ski Camp.",
-        "stats": [("BASI 2", "Ski coach"), ("5+", "Years coaching"), ("FWT", "Freeride World Tour qualifiers")],
+        "stats": [("5+ years of coaching", "Experience"), ("Competes in Freeride World Tour qualifiers", "Achievements"), ("Beginner to advanced skiers, and BASI candidates", "Has coached")],
         "quals": ["BASI Level 2", "UKSS Level 1"],
         "story_h": "From racing gates to freeride.",
         "story": ["Toma comes from an alpine racing background, competing for the Tbilisi Ski Team at the Georgian National Championships from 2018 to 2021.",
@@ -128,7 +161,7 @@ COACHES = [
         "hero": "A Georgian Cup winner at U14 and U16 who now coaches the next generation of racers.",
         "seo_title": "Luka Dulati, BASI Level 1 Ski Coach | DRONA",
         "desc": "Luka Dulati is a BASI Level 1 ski coach, former U16 Georgian National Team racer and coach of the Tbilisi Ski Team's U14 and U16 squads. He coaches on DRONA's Gudauri Ski Camp.",
-        "stats": [("U16", "Georgian National Team"), ("2x", "Georgian Cup winner, U14 and U16"), ("5+", "Years coaching")],
+        "stats": [("5+ years of coaching", "Experience"), ("Georgian Cup winner at U14 and U16; U16 Georgian National Team", "Achievements"), ("Tbilisi Ski Team, U14 and U16", "Has coached")],
         "quals": ["BASI Level 1", "UKSS Level 1"],
         "story_h": "A racer who now coaches racers.",
         "story": ["Luka comes from an alpine racing background. He was a member of the U16 Georgian National Team and won the Georgian Cup at both U14 and U16 level.",
@@ -137,22 +170,6 @@ COACHES = [
         "photos": [("/assets/img/coaches/luka/luka-skiing.jpg", "Luka racing through the gates")],
         "camps": ["ski-camp-gudauri-georgia"],
         "learn": "",
-    },
-    {
-        "slug": "varghese", "country": "India", "name": "Varghese", "first": "Varghese", "sport": "Freediving", "role": "Freediving coach",
-        "photo": None, "photo_cap": "Portrait: Varghese in the water",
-        "line": "Freediving and spearfishing coach from our very own Covelong. Holds his breath for 3 minutes 35 seconds.",
-        "badge": "Freediving and spearfishing coach, Covelong",
-        "hero": "Freediving and spearfishing coach from our very own Covelong.",
-        "seo_title": "Varghese, Freediving Coach | DRONA",
-        "desc": "Varghese is a freediving and spearfishing coach from Covelong, with a static breath hold of 3 minutes 35 seconds.",
-        "stats": [("3:35", "Static breath hold, minutes"), ("Covelong", "Home water, Tamil Nadu")],
-        "quals": [],  # [TBC: certifications]
-        "story_h": "[TBC: story heading]",
-        "story": ["[TBC: Varghese's story, from Devanshi.]"],
-        "photos": [(None, "Varghese coaching a breath-hold in the pool"), (None, "Varghese freediving"), (None, "Varghese spearfishing off Covelong")],
-        "camps": [],  # placeholder until the client confirms
-        "learn": "",  # [TBC: client] what participants can learn or work towards with Varghese
     },
 ]
 # Snowboard and equestrian coaches go here once Devanshi sends name, photo and line.
@@ -203,7 +220,7 @@ CRC_BY = {c["slug"]: c for c in CRC}
 POSTS = [
     {"slug": "gulmarg-or-gudauri-where-to-learn-to-ski", "cat": "Ski", "title": "Gulmarg or Gudauri: where should you learn to ski?",
      "dek": "Two mountains, one honest comparison. Snow, slopes, coaching and getting there from India.",
-     "img": "/assets/img/home/journal-gulmarg.jpg", "img_alt": "Gondola cabins above a snowy ski area", "author": "DRONA", "date": "28 Nov 2026", "mins": 6, "featured": True,
+     "img": "/assets/img/camps/ski/gudauri-gondola.jpg", "img_alt": "Gondola cabins climbing past snowy peaks in Gudauri", "author": "DRONA", "date": "28 Nov 2026", "mins": 6, "featured": True,
      "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Ski · Gudauri, Georgia · 12 days · BASI coaches")},
     {"slug": "why-a-one-hour-lesson-wont-teach-you-to-surf", "cat": "Surf", "title": "Why a one-hour lesson won't teach you to surf",
      "dek": "You've been pushed onto a wave. You stood up. There's a photo. So why can't you surf?",
@@ -215,7 +232,7 @@ POSTS = [
      "link": ("/camps/", "See the DRONA Camps", "Surf &amp; freediving, Sri Lanka · Coming soon")},
     {"slug": "what-basi-certification-means", "cat": "Ski", "title": "What BASI certification means, and why your coach should have it",
      "dek": "Four levels, hundreds of hours, and one teaching system. Here's what the letters after a ski coach's name tell you.",
-     "img": "/assets/img/home/sport-ski.jpg", "img_alt": "Skier in the air over a snowy slope", "author": "Levan Eristavi", "date": "10 Nov 2026", "mins": 5,
+     "img": "/assets/img/camps/ski/gudauri-powder.jpg", "img_alt": "A skier carving down a steep snowy slope", "author": "Levan Eristavi", "date": "10 Nov 2026", "mins": 5,
      "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Ski · Gudauri, Georgia · 12 days · BASI coaches")},
     {"slug": "apnea-training-for-beginners", "cat": "Breath and apnea", "title": "Apnea training for beginners: your first four days",
      "dek": "Calm under water, calmer on a wave. What happens in the pool, and why surfers bother.",
@@ -227,7 +244,7 @@ POSTS = [
      "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Put the plan to work: 8 training days in Gudauri")},
     {"slug": "first-ski-camp-kit-list", "cat": "Ski", "title": "The only kit list you need for your first ski camp",
      "dek": "What to buy, what to borrow, and what to leave at home.",
-     "img": "/assets/img/home/camp-ski.jpg", "img_alt": "Coach leading two skiers down a groomed run", "author": "Toma Imedashvili", "date": "20 Oct 2026", "mins": 4,
+     "img": "/assets/img/camps/ski/gudauri-quiet-slope.jpg", "img_alt": "A skier crossing a quiet, snow-covered slope in Gudauri", "author": "Toma Imedashvili", "date": "20 Oct 2026", "mins": 4,
      "link": ("/camps/ski-camp-gudauri-georgia/", "See the Gudauri ski camp", "Skis, boots, poles and lift pass are included")},
 ]
 POST = {p["slug"]: p for p in POSTS}

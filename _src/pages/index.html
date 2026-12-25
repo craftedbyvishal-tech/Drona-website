@@ -1,37 +1,43 @@
-<!--@ {"title": "Sports Coaching, Camps & Education with Elite Coaches | DRONA", "desc": "DRONA is an India-based global sports coaching platform. Train with specialist coaches through Drona Camps, Drona EDU for schools and universities, and Drona Private.", "head": "<link rel=\"preload\" href=\"/assets/img/home/hero-1-kitesurf.jpg?v=3\" as=\"image\" fetchpriority=\"high\">"} -->
+<!--@ {"title": "Sports Coaching, Camps & Education with Elite Coaches | DRONA", "desc": "DRONA is an India-based global sports coaching platform. Train with specialist coaches through Drona Camps, Drona EDU for schools and universities, and Drona Private.", "head": "<link rel=\"preload\" href=\"/assets/img/home/hero-surf.jpg\" media=\"(min-width: 1024px)\" as=\"image\" fetchpriority=\"high\"><link rel=\"preload\" href=\"/assets/img/home/hero-surf-small.jpg\" media=\"(max-width: 1023px)\" as=\"image\" fetchpriority=\"high\">"} -->
 <!-- Homepage copy: client's Homepage developer handoff (Dec 2026). Use the supplied copy as written;
-     keep paragraphs together. Sections: hero, coaches, what we do, featured camps, sports,
-     the Drona approach, safety, about, final call to action. -->
+     keep paragraphs together. Sections: hero, coaches, featured camps, what we do,
+     the Drona approach. (The sports moved into the hero; About and the closing call to action were removed after the 21 Dec 2026 call;
+     Safety was removed and camps moved up after the 22 Dec 2026 voice notes.) -->
 
 <!-- PART: home/hero
      Film: coaching, not place. Poster loads first; the film is never the mobile LCP.
      Add the film as <source> inside the <video>; js/home.js plays it only on wide screens with motion allowed. -->
 <section class="hero home-hero theme-dark" id="top">
-  <div class="hero__media" data-speed="0.12" data-hero-slides>
-    <!-- Hero slider (Image Direction, Dec 2026): three different sports. Slide 1 is the LCP and loads first;
-         js/home.js crossfades every 5s and pauses off-screen.
-         Bump ?v= when an image is replaced: Vercel caches /assets for 7 days.
+  <div class="hero__media" data-speed="0.12">
+    <!-- One hero photo (client call, 21 Dec 2026). Photo: Venkat Balaji. His watermark stays in the file and he is credited on the page: keep both.
          --x-m / --x-d: horizontal focus on mobile / desktop, so the athlete stays in frame.
-         All three are AI images (Gemini, Dec 2026); prompts in _src/IMAGE-PROMPTS.md. -->
-    <img class="hero__slide is-active" src="/assets/img/home/hero-1-kitesurf.jpg?v=3" alt="" fetchpriority="high" style="--x-m:62%;--x-d:58%">
-    <img class="hero__slide" src="/assets/img/home/hero-2-sailing.jpg?v=3" alt="" decoding="async" fetchpriority="low" style="--x-m:82%;--x-d:60%">
-    <img class="hero__slide" src="/assets/img/home/hero-3-climbing.jpg?v=3" alt="" decoding="async" fetchpriority="low" style="--x-m:76%;--x-d:62%">
+         Bump ?v= when the image is replaced: Vercel caches /assets for 7 days. -->
+    <picture>
+      <source media="(max-width: 1023px)" srcset="/assets/img/home/hero-surf-small.jpg">
+      <img class="hero__slide is-active" src="/assets/img/home/hero-surf.jpg" alt="" fetchpriority="high" style="--x-m:77%;--x-d:70%">
+    </picture>
     <video data-hero-film muted loop playsinline preload="none" aria-hidden="true">
       <!-- <source src="/assets/video/hero.webm" type="video/webm"> -->
       <!-- <source src="/assets/video/hero.mp4" type="video/mp4"> -->
     </video>
   </div>
+  <p class="hero__credit">Photo: Venkat Balaji</p>
   <div class="container stack home-hero__content">
     <h1 class="display-hero" data-split style="--split-delay:900ms">Train with <span class="text-yellow">elite coaches.</span></h1>
     <p class="lead" data-reveal style="--i:8">From your first time trying a sport to chasing your next big goal, discover the right coaching, structured training and a community that shares your passion for sport.</p>
-    <p class="home-hero__sports" data-reveal style="--i:9">Surf. Snow. Mountain. Air.</p>
-    <div class="cta-duo" data-reveal style="--i:10">
+    <div class="cta-duo" data-reveal style="--i:9">
       <a class="btn btn--lg" href="/camps/">Explore Camps <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn--lg btn--outline" href="/coaches/">Meet the Coaches</a>
     </div>
+    <!-- Every sport, one tap away. Each goes to its open camp; if none is open, to the coach who
+         teaches it; otherwise to WhatsApp with that sport in the message. List: _src/data.py SPORTS. -->
+    <nav class="hero-sports" aria-labelledby="hero-sports-title" data-reveal style="--i:10">
+      <p class="hero-sports__title" id="hero-sports-title">Pick your sport</p>
+      <ul class="hero-sports__row" role="list">
+      {{sport_tiles}}
+      </ul>
+    </nav>
   </div>
-
-  <span class="hero__scroll" aria-hidden="true">Scroll <i></i></span>
 </section>
 
 <!-- PART: home/coaches  (cards come from _src/data.py so Home, Coaches and profiles always match) -->
@@ -47,50 +53,11 @@
         <a class="btn btn--outline" href="/coaches/" data-reveal style="--i:3">Meet the Coaches</a>
       </div>
     </div>
-    <!-- one row that scrolls sideways, however many coaches there are -->
+    <!-- the first four coaches in _src/data.py; everyone is on /coaches/ -->
     <div class="card-rail card-rail--coaches" id="home-coach-rail" data-stagger>
-      {{coach_cards}}
+      {{home_coach_cards}}
     </div>
     <div class="card-rail__controls"><div class="rail-progress" data-rail-progress="#home-coach-rail"><i></i></div><div class="rail-nav" data-rail-nav="#home-coach-rail"><button class="btn btn--icon btn--outline" type="button" aria-label="Previous coaches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="btn btn--icon btn--outline" type="button" aria-label="Next coaches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-  </div>
-</section>
-
-<!-- PART: home/what-we-do  (three programmes: Camps, EDU, Private. Private has no nav item yet.) -->
-<section class="section theme-light ground-white" id="what-we-do">
-  <div class="container">
-    <div class="home-head">
-      <div class="stack home-head__text">
-        <span class="eyebrow eyebrow--accent" data-reveal>What we do</span>
-        <h2 data-split>Different ways to train. One standard of coaching.</h2>
-      </div>
-    </div>
-    <!-- Each description is clamped to 3 lines with "Read more" (js/pages.js [data-read-more]); full copy stays in the page. -->
-    <div class="do-grid programmes" data-stagger>
-      <div class="stack do do--photo">
-        <a class="shot-link" href="/camps/" tabindex="-1" aria-hidden="true"><figure class="shot"><img src="/assets/img/home/home-camps.jpg?v=1" alt="" loading="lazy"></figure></a>
-        <span class="programme__name">DRONA Camps</span>
-        <h3><a href="/camps/">Train with the best.</a></h3>
-        <p class="clamp" id="wwd-1">Drona Camps bring together elite coaches and people who love sport. Whether you're trying something for the first time or looking to take your skills further, every camp has a clear curriculum, a structured training plan, expert coaching and regular feedback, with video analysis where applicable. You'll know what you're learning, how you're progressing and what's next.</p>
-        <button class="read-more" type="button" data-read-more aria-expanded="false" aria-controls="wwd-1">Read more</button>
-        <a class="link-arrow" href="/camps/">Explore Camps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="stack do do--photo">
-        <a class="shot-link" href="/edu/" tabindex="-1" aria-hidden="true"><figure class="shot"><img src="/assets/img/home/home-edu.jpg?v=2" alt="" loading="lazy"></figure></a>
-        <span class="programme__name">DRONA EDU</span>
-        <h3><a href="/edu/">Take learning beyond the classroom. The world is your playground.</a></h3>
-        <p class="clamp" id="wwd-2">We partner with schools, colleges and universities to take students beyond the familiar and into the world of adventure sports. Through structured programmes, specialist coaching and experiences in real sporting environments, students learn new skills, take on challenges and discover what they're capable of.</p>
-        <button class="read-more" type="button" data-read-more aria-expanded="false" aria-controls="wwd-2">Read more</button>
-        <a class="link-arrow" href="/edu/">Explore Drona EDU <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="stack do do--photo">
-        <a class="shot-link" href="/contact/?topic=private#message" tabindex="-1" aria-hidden="true"><figure class="shot"><img src="/assets/img/home/home-private.jpg?v=1" alt="" loading="lazy"></figure></a>
-        <span class="programme__name">DRONA Private</span>
-        <h3><a href="/contact/?topic=private#message">Coaching built around you.</a></h3>
-        <p class="clamp" id="wwd-3">Your sport, your goals, your pace. Drona Private offers personalised and residential coaching programmes designed around your experience, ambitions and availability. Whether you're just getting started or looking to take your performance to the next level, your training is built around you.</p>
-        <button class="read-more" type="button" data-read-more aria-expanded="false" aria-controls="wwd-3">Read more</button>
-        <a class="link-arrow" href="/contact/?topic=private#message">Enquire About Private Coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -116,64 +83,41 @@
   </div>
 </section>
 
-<!-- PART: home/sports  (eight sports from the handoff. Only the open camp carries a tag and links to
-     its camp; a sport with a coach links to the coach; the rest open Contact with the sport pre-filled.
-     The one-line descriptions are carried over from the earlier approved copy; Freediving's is new [TBC: client to approve]. -->
-<section class="section theme-light" id="sports">
+<!-- PART: home/what-we-do  (three programmes: Camps, EDU, Private. Private has no nav item yet.) -->
+<section class="section theme-light ground-white" id="what-we-do">
   <div class="container">
-    <div class="home-head home-head--split">
+    <div class="home-head">
       <div class="stack home-head__text">
-        <span class="eyebrow eyebrow--accent" data-reveal>Sports</span>
-        <h2 data-split>Find your sport. Find your coach.</h2>
-      </div>
-      <div class="stack home-head__body">
-        <p class="lead" data-reveal style="--i:2">Drona brings together specialist coaches across a range of adventure sports, from water and snow to mountains and air. Whether you're trying something completely new or looking to take your skills further, there's a programme to get you started.</p>
-        <!-- No Sports page yet: "Explore Sports" opens the sports list on About Us -->
-        <a class="btn btn--outline" href="/about/#sports" data-reveal style="--i:3">Explore Sports <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="eyebrow eyebrow--accent" data-reveal>What we do</span>
+        <h2 data-split>Different ways to train. One standard of coaching.</h2>
       </div>
     </div>
-
-    <div class="sport-grid sport-grid--compact" data-stagger>
-      <a class="sport" href="/coaches/appu/">
-        <span class="sport__media"><img src="/assets/img/camps/surf/surf-varkala-run.jpg" alt="A surfer running into the sea with his board" loading="lazy"><span class="tag sport__tag sport__tag--soon">Camp coming soon</span></span>
-        <h3 class="sport__name">Surfing</h3>
-        <p class="sport__line">Read the ocean. Find your wave.</p>
-      </a>
-      <a class="sport" href="/camps/ski-camp-gudauri-georgia/">
-        <span class="sport__media"><img src="/assets/img/home/sport-ski.jpg" alt="Skier in the air over a snowy slope" loading="lazy"><span class="tag tag--yellow sport__tag"><span class="tag__dot" aria-hidden="true"></span>DRONA Camp · Feb 2027</span></span>
-        <h3 class="sport__name">Skiing</h3>
-        <p class="sport__line">From first turns to mountain freedom.</p>
-      </a>
-      <a class="sport" href="/contact/?sport=Snowboard">
-        <span class="sport__media"><img src="/assets/img/home/sport-snowboard.jpg" alt="Snowboarder grabbing mid-air against a blue sky" loading="lazy"></span>
-        <h3 class="sport__name">Snowboarding</h3>
-        <p class="sport__line">Find your edge on the mountain.</p>
-      </a>
-      <a class="sport" href="/contact/?sport=Kitesurf">
-        <span class="sport__media"><img src="/assets/img/home/sport-kitesurf.jpg" alt="Kitesurfer riding across turquoise water" loading="lazy"></span>
-        <h3 class="sport__name">Kitesurfing</h3>
-        <p class="sport__line">Harness the wind. Find your flow.</p>
-      </a>
-      <a class="sport" href="/coaches/varghese/">
-        <span class="sport__media"><img src="/assets/img/home/sport-freediving.jpg" alt="A freediver in long fins descending through deep blue water" loading="lazy"></span>
-        <h3 class="sport__name">Freediving</h3>
-        <p class="sport__line">Learn to work with your breath.</p>
-      </a>
-      <a class="sport" href="/contact/?sport=Bouldering">
-        <span class="sport__media"><img src="/assets/img/home/sport-bouldering.jpg" alt="Climber working a problem on an indoor bouldering wall" loading="lazy"></span>
-        <h3 class="sport__name">Bouldering</h3>
-        <p class="sport__line">Solve the wall, one move at a time.</p>
-      </a>
-      <a class="sport" href="/contact/?sport=Sailing">
-        <span class="sport__media"><img src="/assets/img/home/sport-sailing.jpg" alt="Sailors hiking out on a dinghy through spray" loading="lazy"></span>
-        <h3 class="sport__name">Sailing</h3>
-        <p class="sport__line">Understand the wind. Learn to navigate.</p>
-      </a>
-      <a class="sport" href="/contact/?sport=Equestrian">
-        <span class="sport__media"><img src="/assets/img/home/sport-equestrian.jpg" alt="Rider and horse clearing a show-jumping fence" loading="lazy"></span>
-        <h3 class="sport__name">Equestrian</h3>
-        <p class="sport__line">Two athletes. One of them is a horse.</p>
-      </a>
+    <!-- Each description is clamped to 3 lines with "Read more" (js/pages.js [data-read-more]); full copy stays in the page. -->
+    <div class="do-grid programmes" data-stagger>
+      <div class="stack do do--photo">
+        <a class="shot-link" href="/camps/" tabindex="-1" aria-hidden="true"><figure class="shot"><img src="/assets/img/coaches/levan/levan-skiing.jpg" alt="" style="object-position:58% 50%" loading="lazy"></figure></a>
+        <span class="programme__name">DRONA Camps</span>
+        <h3><a href="/camps/">Train with the best.</a></h3>
+        <p class="clamp" id="wwd-1">Drona Camps bring together elite coaches and people who love sport. Whether you're trying something for the first time or looking to take your skills further, every camp has a clear curriculum, a structured training plan, expert coaching and regular feedback, with video analysis where applicable. You'll know what you're learning, how you're progressing and what's next.</p>
+        <button class="read-more" type="button" data-read-more aria-expanded="false" aria-controls="wwd-1">Read more</button>
+        <a class="link-arrow" href="/camps/">Explore Camps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="stack do do--photo">
+        <a class="shot-link" href="/edu/" tabindex="-1" aria-hidden="true"><figure class="shot"><img src="/assets/img/edu/edu-bouldering-outdoor.jpg" alt="" loading="lazy"></figure></a>
+        <span class="programme__name">DRONA EDU</span>
+        <h3><a href="/edu/">Take learning beyond the classroom. The world is your playground.</a></h3>
+        <p class="clamp" id="wwd-2">We partner with schools, colleges and universities to take students beyond the familiar and into the world of adventure sports. Through structured programmes, specialist coaching and experiences in real sporting environments, students learn new skills, take on challenges and discover what they're capable of.</p>
+        <button class="read-more" type="button" data-read-more aria-expanded="false" aria-controls="wwd-2">Read more</button>
+        <a class="link-arrow" href="/edu/">Explore Drona EDU <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="stack do do--photo">
+        <a class="shot-link" href="/contact/?topic=private#message" tabindex="-1" aria-hidden="true"><figure class="shot"><img src="/assets/img/home/private-surf.jpg" alt="" loading="lazy"></figure></a>
+        <span class="programme__name">DRONA Private</span>
+        <h3><a href="/contact/?topic=private#message">Coaching built around you.</a></h3>
+        <p class="clamp" id="wwd-3">Your sport, your goals, your pace. Drona Private offers personalised and residential coaching programmes designed around your experience, ambitions and availability. Whether you're just getting started or looking to take your performance to the next level, your training is built around you.</p>
+        <button class="read-more" type="button" data-read-more aria-expanded="false" aria-controls="wwd-3">Read more</button>
+        <a class="link-arrow" href="/contact/?topic=private#message">Enquire About Private Coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -193,54 +137,6 @@
       <div class="deal"><span class="deal__num" aria-hidden="true">02</span><h3 class="deal__title">A Clear Curriculum</h3><p>Every programme follows a structured curriculum and training plan suited to the sport and the participant's level.</p></div>
       <div class="deal"><span class="deal__num" aria-hidden="true">03</span><h3 class="deal__title">Feedback That Matters</h3><p>Get guidance from your coach throughout the programme. Understand what's working, what needs practice and where you can improve.</p></div>
       <div class="deal"><span class="deal__num" aria-hidden="true">04</span><h3 class="deal__title">See Your Progress</h3><p>Video analysis, where applicable, gives you a chance to look back at your technique, understand your movement and see how far you've come.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PART: home/safety -->
-<section class="section theme-light" id="safety">
-  <div class="container split split--photo">
-    <div class="stack" style="--stack-gap:var(--space-6)">
-      <div class="stack" style="--stack-gap:var(--space-4)">
-        <span class="eyebrow eyebrow--accent" data-reveal>Safety</span>
-        <h2 data-split>Confidence comes from knowing your sport.</h2>
-      </div>
-      <div class="stack prose" data-reveal style="--i:2">
-        <p>Every Drona programme puts safety at the heart of the experience. From quality equipment and well-established protocols to understanding weather, water, wind and terrain conditions, every detail matters. Coaches guide participants through the practices of their sport, so they know their equipment, learn to assess the conditions and approach every session with confidence.</p>
-      </div>
-    </div>
-    <figure class="shot split__photo"><img src="/assets/img/edu/edu-safety-surf.jpg" alt="A surf coach with his arm around a young surfer on the beach after a session, other surfers looking on" loading="lazy" style="object-position:55% 72%"></figure>
-  </div>
-</section>
-
-<!-- PART: home/about -->
-<section class="section theme-yellow" id="about">
-  <div class="container split split--photo">
-    <figure class="shot split__photo"><img src="/assets/img/coach.jpg" alt="A DRONA coach and a student fist-bumping on a hilltop" loading="lazy"></figure>
-    <div class="stack" style="--stack-gap:var(--space-6)">
-      <div class="stack" style="--stack-gap:var(--space-4)">
-        <span class="eyebrow" data-reveal>About Drona</span>
-        <h2 data-split>A great coach brings out your best.</h2>
-      </div>
-      <div class="stack prose" data-reveal style="--i:2">
-        <p>Inspired by Dronacharya, one of the most revered gurus in Indian mythology, Drona believes in the power of great teachers to shape great athletes. Our ethos draws from his legacy of discipline, focus, mastery and the pursuit of excellence. We bring that spirit to adventure sports by connecting people with elite coaches from India and around the world through programmes designed for everyone from first-time learners to high-performance athletes.</p>
-        <p>We believe great coaches don't mollycoddle or hand you all the answers. They challenge you, push your limits and bring out a version of you that you may not have thought possible. Drona exists to connect you with these coaches and give you the opportunity to discover just how limitless you can be.</p>
-      </div>
-      <a class="btn btn--lg" href="/about/" data-reveal style="--i:3">About Us</a>
-    </div>
-  </div>
-</section>
-
-<!-- PART: home/final-cta -->
-<section class="section theme-plum band">
-  <div class="container band__inner">
-    <div class="stack band__text">
-      <h2 data-split>Your next sporting experience starts here.</h2>
-      <p data-reveal style="--i:2">Thinking about trying a new sport, joining a camp or bringing adventure sports to your institution? Explore what Drona has to offer.</p>
-    </div>
-    <div class="cta-duo cta-duo--lg" data-reveal style="--i:3">
-      <a class="btn btn--lg" href="/#what-we-do">Explore Programmes</a>
-      <a class="btn btn--lg btn--outline" href="/contact/">Get in Touch</a>
     </div>
   </div>
 </section>

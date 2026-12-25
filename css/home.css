@@ -291,20 +291,31 @@ body.menu-open .site-header { top: 0; }
 .camp--next .link-arrow { color: var(--drona-yellow); }
 
 
-/* 06 — SPORTS (square photo, name, one line) ============================== */
-.sport-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--grid-gap); }
-@media (max-width: 1024px) { .sport-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px)  { .sport-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-3); } }
-.sport { display: grid; align-content: start; gap: var(--space-2); color: var(--fg); text-decoration: none; }
-.sport__media { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--drona-black-700); margin-bottom: var(--space-2); }
-.sport__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-xslow) var(--ease-out); }
-.sport:hover .sport__media img { transform: scale(1.05); }
-.sport__tag { position: absolute; left: var(--space-3); top: var(--space-3); max-width: calc(100% - 2 * var(--space-3)); white-space: normal; line-height: 1.3; }
-.sport__tag .tag__dot { background: var(--drona-black); box-shadow: none; animation: none; }
-.sport__name { font-size: var(--text-h4); line-height: 0.95; }
-.sport__line { font-size: var(--text-sm); line-height: 1.45; color: var(--fg-muted, rgb(21 21 21 / 0.72)); max-width: 30ch; }
-.sport:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-@media (max-width: 480px) { .sport__name { font-size: var(--text-h5); } .sport__line { font-size: var(--text-xs); } .sport__tag { left: var(--space-2); top: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); } }
+/* 06 — SPORTS, in the hero ================================================
+   Every sport is one tap from the top of Home (client, 22 Dec 2026). */
+.home-hero { grid-template-columns: minmax(0, 1fr); align-items: end; padding-bottom: var(--space-6); }
+.home-hero h1 { font-size: clamp(2.5rem, 1.2rem + 5vw, 5.75rem); }
+.home-hero__content { --stack-gap: var(--space-5); }
+.hero-sports { align-self: stretch; min-width: 0; margin-top: var(--space-3); }
+.hero-sports__title { margin-bottom: var(--space-3); font-size: var(--text-sm); font-weight: 700; }
+.hero-sports__row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-3); }
+.hero-sport { position: relative; display: grid; align-content: end; gap: 4px; aspect-ratio: 4 / 5; padding: var(--space-3); overflow: hidden; isolation: isolate; background: var(--drona-black-700); color: var(--drona-ivory); text-decoration: none; }
+.hero-sport img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-xslow) var(--ease-out); }
+.hero-sport::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(21 21 21 / 0.88) 0%, rgb(21 21 21 / 0.5) 34%, rgb(21 21 21 / 0) 66%); }
+.hero-sport::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--drona-yellow); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+.hero-sport:hover img { transform: scale(1.06); }
+.hero-sport:hover::after, .hero-sport:focus-visible::after { transform: scaleX(1); }
+.hero-sport:focus-visible { outline: 2px solid var(--drona-yellow); outline-offset: -2px; }
+.hero-sport__name { font-size: 0.8125rem; font-weight: 700; line-height: 1.15; }
+.hero-sport__go { font-size: 0.6875rem; line-height: 1.3; color: rgb(239 239 239 / 0.86); }
+.hero-sport--open .hero-sport__go { color: var(--drona-yellow); font-weight: 600; }
+/* narrower than a laptop: one row that swipes sideways, running off the screen edge */
+@media (max-width: 1100px) {
+  .hero-sports .hero-sports__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .hero-sports__row::-webkit-scrollbar { display: none; }
+  .hero-sports__row > li { scroll-snap-align: start; }
+}
 
 
 /* 07 — COACH-RUN CAMPS (outlined cards) =================================== */
@@ -429,7 +440,7 @@ body.menu-open .site-header { top: 0; }
 
 
 /* 13 — FOOTER ADDITIONS =================================================== */
-.footer-cols { display: grid; grid-template-columns: 2.2fr repeat(3, minmax(0, 1fr)) 1.5fr; gap: var(--space-8) var(--space-6); }
+.footer-cols { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr); gap: var(--space-8) var(--space-6); }
 @media (max-width: 1100px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-cols > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 560px)  { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .footer-about { --stack-gap: var(--space-4); max-width: 36ch; }
@@ -477,15 +488,10 @@ body.menu-open .site-header { top: 0; }
 @media (max-width: 520px) { .camp-list--five { grid-template-columns: 1fr; } }
 
 /* ---- Homepage, Dec 2026 copy ---- */
-.home-hero__sports { font-family: var(--font-display); font-size: var(--text-h5); letter-spacing: 0.04em; text-transform: uppercase; color: var(--drona-yellow); }
 .home-hero .lead { max-width: 52ch; }
 .programmes .do h3 { font-size: var(--text-h5); line-height: 1.1; padding-top: 0; border-top: 0; }
 .programme__name { width: 100%; padding-top: var(--space-4); border-top: var(--border-thick) solid var(--fg); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-text); }
 .programmes .do p { font-size: var(--text-sm); line-height: 1.5; }
-.sport-grid--compact { gap: var(--space-6) var(--grid-gap); }
-.sport-grid--compact .sport__media { aspect-ratio: 4 / 3; }
-.sport-grid--compact .sport__name { font-size: var(--text-h5); }
-.sport__tag--soon { background: var(--drona-black); color: var(--drona-ivory); border-color: var(--drona-black); }
 
 /* Home "What we do": descriptions clamped to 3 lines, "Read more" opens them in place */
 .programmes .shot-link { display: block; width: 100%; }
@@ -511,7 +517,7 @@ body.menu-open .site-header { top: 0; }
 }
 .card-rail::-webkit-scrollbar { display: none; }
 .card-rail > * { scroll-snap-align: start; min-width: 0; }
-.card-rail--coaches { --per: 5; }
+.card-rail--coaches { --per: 4; }  /* Home shows four coaches: they fill the row */
 .card-rail--coaches .coach .shot { aspect-ratio: 4 / 5; margin-bottom: var(--space-3); }
 .card-rail--coaches .coach .shot > img { object-position: 50% 25%; }
 .card-rail--coaches .coach__name { font-size: var(--text-h5); }
@@ -557,3 +563,27 @@ body.menu-open .site-header { top: 0; }
 /* text area on coming-soon cards: near-solid behind the text so bright photo
    detail (surf foam, snow) never speckles through under the link */
 .camp--soon .camp__media::after { background: linear-gradient(0deg, rgb(21 21 21 / 0.97) 0%, rgb(21 21 21 / 0.94) 30%, rgb(21 21 21 / 0.6) 52%, rgb(21 21 21 / 0) 75%); }
+
+/* Footer on phones (client call, 21 Dec 2026): contact links sit two by two, so there is
+   no empty half beside them above the WhatsApp button; less air overall. */
+@media (max-width: 560px) {
+  .site-footer { padding-top: var(--space-8); }
+  .footer-cols { gap: var(--space-6); }
+  .footer-contact { grid-column: 1 / -1; }
+}
+@media (min-width: 360px) and (max-width: 560px) {
+  .footer-contact .stack { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: var(--space-3) var(--space-4); }
+}
+/* room for the sticky bar, so it and the WhatsApp button never cover the last footer lines */
+@media (max-width: 860px) { body.has-sticky-cta .site-footer { padding-bottom: calc(var(--space-6) + 64px); } }
+
+/* photographer's credit on the hero photo */
+.hero__credit { position: absolute; z-index: 1; right: var(--gutter); top: calc(var(--topbar-h) + var(--header-h) + var(--space-4)); margin: 0; font-size: var(--text-xs); line-height: 1.2; color: rgb(239 239 239 / 0.86); }
+
+/* phones and tablets: the surfer rides above the headline, and the photo fades to black behind the text */
+@media (max-width: 1023px) {
+  .home-hero .hero__media { inset: -20px 0 0; }
+  .home-hero .hero__media img { bottom: auto; height: 520px; object-position: 76% 0; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .home-hero { padding-top: 248px; }
+  .hero__credit { left: var(--gutter); right: auto; top: calc(var(--topbar-h) + var(--header-h) + var(--space-2)); }
+}

@@ -24,10 +24,12 @@ That writes `wordpress/dist/drona-theme.zip` and `wordpress/dist/drona-core.zip`
 5. **Settings → Permalinks** should be "Post name". The import sets it if it's empty.
 6. While the site is in progress: **Settings → Reading → Discourage search engines**.
 
+**Updating a site that already has DRONA:** upload both zips again (choose *Replace current with uploaded*), then run **Tools → DRONA import** once. It updates coach facts and photos that nobody has edited since the first import, and leaves everything else as it is.
+
 ## What the admin can edit
 
 - **Coaches** (wp-admin → Coaches): add, edit, reorder (the *Order* box), unpublish or delete. The cards on Home, the Coaches page and the other profiles update on their own.
-- **Camps** (wp-admin → Camps): *Booking open* camps get a full page built from the fields. Leave a section empty and it's left off the page. *Coming soon* camps show as a card only. A camp is hidden the day after its end date, and *Draft* hides it straight away. Coaches added under "Coaches on this camp" get the camp listed on their profile.
+- **Camps** (wp-admin → Camps): *Waitlist open* camps get a full page built from the fields. Leave a section empty and it's left off the page. *Coming soon* camps show as a card only. A camp is hidden the day after its end date, and *Draft* hides it straight away. Coaches added under "Coaches on this camp" get the camp listed on their profile.
 - **Leads** (wp-admin → Leads): every contact-form message, also emailed. *Download all as CSV* exports them.
 
 The About, DRONA EDU and Contact pages, and the fixed parts of Home, Coaches and Camps, are the designed pages. To change their wording, edit `_src/pages/` and re-run the export.

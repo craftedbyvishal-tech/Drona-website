@@ -20,7 +20,7 @@
   $$("[data-whatsapp]").forEach((a) => {
     const sport = a.dataset.whatsapp;
     const intent = a.dataset.waIntent;
-    const verb = intent === "book" ? "book" : "ask about";
+    const verb = intent === "book" ? "join the waitlist for" : "ask about";
     /* data-wa-intent="notify": an upcoming camp. "Notify me when it opens". */
     const text = !sport ? ""
       : intent === "notify" ? `Hi DRONA, please let me know when the ${sport} camp opens for booking.`
@@ -99,6 +99,9 @@
       const max = rail.scrollWidth - rail.clientWidth;
       prev.disabled = rail.scrollLeft <= 2;
       next.disabled = rail.scrollLeft >= max - 2;
+      // every card already fits (Home coaches on desktop): no arrows or progress bar
+      const controls = nav.closest(".card-rail__controls");
+      if (controls) controls.style.display = max <= 2 ? "none" : "";
     };
     prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
     next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));

@@ -9,7 +9,8 @@
      • gallery lightbox                          [data-lightbox]
      • article share                             [data-share]
      • checkout (prototype) + confirmation       [data-book-form] [data-confirmed]
-     • value tabs (About, EDU)                    [data-value-tabs]
+     • coach popup (any coach card)               a.coach, a.crew__card
+     • hotel photo gallery (camp pages)           .stay-media
      • read more on clamped text (Home)           [data-read-more]
    ========================================================================== */
 (() => {
@@ -232,36 +233,6 @@
     set("[data-room]", params.get("room"));
     set("[data-paid]", params.get("paid"));
   }
-  /* ---------- Value tabs: one word, photo and line at a time on desktop.
-     Hover, focus or click picks one; it also steps on by itself while in view
-     until someone interacts. On mobile (cards in a row) nothing switches. ---------- */
-  const wide = matchMedia("(min-width: 861px)");
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  $$("[data-value-tabs]").forEach((vt) => {
-    const items = $$(".vt__item", vt);
-    let timer = null, touched = false, at = 0;
-    const show = (i) => {
-      at = i;
-      items.forEach((it, n) => {
-        it.classList.toggle("is-active", n === i);
-        $(".vt__word", it).setAttribute("aria-expanded", String(n === i));
-      });
-    };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => {
-      if (touched || timer || calm.matches || !wide.matches) return;
-      timer = setInterval(() => show((at + 1) % items.length), 4500);
-    };
-    items.forEach((it, i) => {
-      const w = $(".vt__word", it);
-      const pick = () => { touched = true; stop(); if (wide.matches) show(i); };
-      w.addEventListener("mouseenter", pick);
-      w.addEventListener("focus", pick);
-      w.addEventListener("click", pick);
-    });
-    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.4 }).observe(vt);
-  });
-
   /* ---------- Read more: text clamped to a few lines, opened in place ---------- */
   $$("[data-read-more]").forEach((btn) => {
     const text = document.getElementById(btn.getAttribute("aria-controls"));
@@ -279,7 +250,7 @@
 
 /* ---------- Camp package picker (Gudauri: hotel x coaching) ----------
    The chosen package shows in the summary under the picker, the booking card,
-   the phone booking bar, and goes into every "Book on WhatsApp" message on the page. */
+   the phone booking bar, and goes into every "Join the waitlist" message on the page. */
 (() => {
   "use strict";
   const pick = document.querySelector("[data-stay-pick]");
@@ -295,7 +266,7 @@
     document.querySelectorAll("[data-pick-name]").forEach((el) => { el.textContent = name; });
     document.querySelectorAll("[data-pick-price]").forEach((el) => { el.textContent = price; });
     if (touched) document.querySelectorAll("[data-pick-label]").forEach((el) => { el.textContent = el.dataset.pickLabel || "Your selection, per person"; });
-    const text = `Hi DRONA, I'd like to book ${pick.dataset.camp || "the Gudauri Ski Camp"}: ${tier} (${hotel}), ${coaching.toLowerCase()}, ${price.replace(/\s/g, "")} per person.`;
+    const text = `Hi DRONA, I'd like to join the waitlist for ${pick.dataset.camp || "the Gudauri Ski Camp"}: ${tier} (${hotel}), ${coaching.toLowerCase()}, ${price.replace(/\s/g, "")} per person.`;
     document.querySelectorAll('a[data-wa-intent="book"]').forEach((a) => {
       const base = (a.getAttribute("href") || "https://wa.me/919870046288").split("?")[0];
       a.href = `${base}?text=${encodeURIComponent(text)}`;
@@ -314,4 +285,221 @@
   }));
   // run after home.js has set the default WhatsApp links
   if (document.readyState === "complete") update(); else addEventListener("load", update);
+})();
+
+/* ---------- Coach popup ----------
+   A click on any coach card opens the coach in a popup instead of leaving the page:
+   photo, facts and calendar together, no scrolling on desktop. The content is read from
+   the coach's own page, so it is the same on the static site and on WordPress. That page
+   is hidden: visiting it leads to /coaches/?coach=name, which opens the popup here. */
+(() => {
+  "use strict";
+  const CARDS = "a.coach, a.crew__card";
+  const OPENERS = `${CARDS}, a.hero-sport--coach`;   // the Home hero's "Meet …" tiles open it too
+  if (!document.querySelector(CARDS) || !window.HTMLDialogElement) return;
+  const cache = new Map();
+  const load = (url) => {
+    if (!cache.has(url)) cache.set(url, fetch(`${url}?popup=1`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => new DOMParser().parseFromString(t, "text/html"))
+      .catch((e) => { cache.delete(url); throw e; }));
+    return cache.get(url);
+  };
+  const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
+
+  const dlg = make("dialog", "coach-pop theme-light");
+  dlg.setAttribute("data-lenis-prevent", "");
+  dlg.setAttribute("aria-labelledby", "coach-pop-name");
+  document.body.append(dlg);
+
+  // previous / next / close: stays put while the coach below it changes
+  const button = (label, d, fn) => {
+    const b = make("button", "coach-pop__btn");
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
+    b.addEventListener("click", fn);
+    return b;
+  };
+  const prev = button("Previous coach", "M19 12H5M11 6l-6 6 6 6", () => go(-1));
+  const next = button("Next coach", "M5 12h14M13 6l6 6-6 6", () => go(1));
+  const bar = make("div", "coach-pop__bar");
+  bar.append(prev, next, button("Close", "M5 5l14 14M19 5L5 19", () => dlg.close()));
+  const said = make("p", "sr-only");   // tells screen readers who is showing now
+  said.setAttribute("aria-live", "polite");
+
+  // the coaches to move through: the cards on this page, in order, minus any a filter has hidden
+  let current = "", request = 0;
+  const roster = () => [...new Set([...document.querySelectorAll(CARDS)].filter((a) => a.getClientRects().length).map((a) => a.href))];
+  const near = (step) => { const all = roster(); return all[(all.indexOf(current) + step + all.length) % all.length]; };
+  const show = (doc, url) => {
+    build(doc, url);
+    current = url;
+    dlg.scrollTop = 0;
+    prev.hidden = next.hidden = roster().length < 2;
+    [near(1), near(-1)].forEach((u) => u && load(u).catch(() => {}));   // ready before they're asked for
+  };
+  const go = async (step) => {
+    const url = near(step), mine = ++request;
+    if (!url || url === current) return;
+    let doc;
+    try { doc = await load(url); } catch { if (mine === request) location.href = url; return; }
+    if (mine !== request || !dlg.open) return;
+    show(doc, url);
+    said.textContent = dlg.querySelector(".coach-pop__name").textContent;
+  };
+  dlg.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  });
+  let touch = null;
+  dlg.addEventListener("touchstart", (e) => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  dlg.addEventListener("touchend", (e) => {
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  const build = (doc, url) => {
+    // copy a block of the profile without its scroll-in effects
+    const take = (sel) => {
+      const src = doc.querySelector(`main ${sel}`);
+      if (!src) return null;
+      const el = document.importNode(src, true);
+      [el, ...el.querySelectorAll("*")].forEach((n) => ["data-reveal", "data-split", "data-stagger", "id"].forEach((a) => n.removeAttribute(a)));
+      return el;
+    };
+    const name = doc.querySelector("main .pf2-hero__name")?.textContent.trim();
+    if (!name) throw new Error("no profile");
+    const h = make("h2", "coach-pop__name", name);
+    h.id = "coach-pop-name";
+    const info = make("div", "coach-pop__info");
+    info.append(...[take(".pf2-hero__kicker"), h, take(".pf2-hero__role"), take(".pf2-hero__line"), take(".coach-facts")].filter(Boolean));
+
+    const cal = make("div", "coach-pop__cal");
+    cal.append(make("h3", "coach-pop__label", "On the calendar"));
+    const camps = take(".pf-train__camps");
+    if (camps) cal.append(camps);
+
+    const story = take(".pf2-story .prose");
+    if (story && !story.textContent.includes("[TBC")) {
+      const more = make("details", "coach-pop__story");
+      more.open = true; // the story shows straight away; it can still be folded
+      more.append(make("summary", "", doc.querySelector("main .pf2-story .eyebrow")?.textContent.trim() || "Story"), story);
+      cal.append(more);
+    }
+    const foot = make("div", "coach-pop__foot");
+    const priv = make("a", "btn btn--outline", "Private coaching");
+    priv.href = doc.querySelector("main .alt-route a")?.getAttribute("href") || "/contact/?topic=private#message";
+    foot.append(priv);
+    cal.append(foot);
+
+    const body = make("div", "coach-pop__body");
+    const photo = take(".pf2-hero__photo");
+    if (photo) { photo.className = "shot coach-pop__photo"; body.append(photo); }
+    body.append(info, cal);
+    const old = dlg.querySelector(".coach-pop__body");
+    if (old) old.replaceWith(body); else dlg.append(bar, body, said);
+  };
+
+  // the phone's Back button closes the popup instead of leaving the page
+  if (history.state?.coachPop) history.replaceState(null, "");
+  // closing it steps back one entry; "goingBack" lets the next popup wait for that step to land
+  let goingBack = null, landed = null;
+  addEventListener("popstate", () => { if (landed) { landed(); return; } if (dlg.open) dlg.close(); });
+  dlg.addEventListener("close", () => {
+    window.Drona?.pauseScroll?.(false);
+    document.documentElement.classList.remove("has-coach-pop");
+    if (!history.state?.coachPop) return;
+    goingBack = new Promise((done) => { landed = done; setTimeout(done, 1500); }).then(() => { goingBack = landed = null; });
+    history.back();
+  });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  document.addEventListener("pointerover", (e) => { const a = e.target.closest?.(OPENERS); if (a) load(a.href).catch(() => {}); });
+  const open = async (url) => {
+    const doc = await load(url);
+    await goingBack;
+    if (dlg.open) return;
+    request++;
+    show(doc, url);
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    window.Drona?.pauseScroll?.(true);
+    document.documentElement.classList.add("has-coach-pop");
+    history.pushState({ coachPop: true }, "");
+  };
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest?.(OPENERS);
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    try { await open(a.href); } catch { location.href = a.href; }
+  });
+
+  // /coaches/?coach=appu (where a coach's hidden page leads): open that coach straight away
+  const asked = new URLSearchParams(location.search).get("coach");
+  if (asked) {
+    history.replaceState(null, "", location.pathname);
+    const card = [...document.querySelectorAll(CARDS)].find((a) => new URL(a.href).pathname.split("/").filter(Boolean).pop() === asked);
+    if (card) open(card.href).catch(() => {});
+  }
+})();
+
+/* ---------- Hotel photos: click to see them large, with next / previous ---------- */
+(() => {
+  "use strict";
+  const sets = [...document.querySelectorAll(".stay-media")];
+  if (!sets.length || !window.HTMLDialogElement) return;
+  const arrow = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
+  const dlg = document.createElement("dialog");
+  dlg.className = "photo-pop";
+  dlg.setAttribute("aria-label", "Hotel photos");
+  dlg.innerHTML = `<img alt=""><div class="photo-pop__bar"><p aria-live="polite"></p>
+    <button type="button" data-go="-1" aria-label="Previous photo">${arrow("M19 12H5M11 6l-6 6 6 6")}</button>
+    <button type="button" data-go="1" aria-label="Next photo">${arrow("M5 12h14M13 6l6 6-6 6")}</button>
+    <button type="button" data-close aria-label="Close">${arrow("M5 5l14 14M19 5L5 19")}</button></div>`;
+  document.body.append(dlg);
+  const big = dlg.querySelector("img"), cap = dlg.querySelector("p");
+  let imgs = [], at = 0;
+  // the largest file in srcset (WordPress), else the src
+  const full = (i) => (i.getAttribute("srcset") || "").split(",").map((s) => s.trim().split(/\s+/))
+    .filter((s) => s[1]).sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0]?.[0] || i.src;
+  const show = (n) => {
+    at = (n + imgs.length) % imgs.length;
+    big.src = full(imgs[at]); big.alt = imgs[at].alt;
+    cap.textContent = `${at + 1} / ${imgs.length} · ${imgs[at].alt}`;
+  };
+  dlg.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b?.dataset.go) show(at + +b.dataset.go);
+    else if (b || e.target === dlg) dlg.close();
+  });
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(at + 1);
+    if (e.key === "ArrowLeft") show(at - 1);
+  });
+  let x0 = null;
+  big.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  big.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+  });
+  dlg.addEventListener("close", () => window.Drona?.pauseScroll?.(false));
+  sets.forEach((set) => {
+    const list = [...set.querySelectorAll("img")];
+    list.forEach((img, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "stay-media__btn";
+      b.setAttribute("aria-label", `Open photo: ${img.alt}`);
+      img.replaceWith(b);
+      b.append(img);
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();               // opening a photo doesn't pick the hotel
+        imgs = list; show(i); dlg.showModal(); window.Drona?.pauseScroll?.(true);
+      });
+    });
+    set.insertAdjacentHTML("beforeend", `<span class="stay-media__count" aria-hidden="true">${list.length} photos</span>`);
+  });
 })();

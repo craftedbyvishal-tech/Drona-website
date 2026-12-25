@@ -128,7 +128,7 @@ function drona_coach_boxes() {
 			'intro'  => 'Set the <b>Portrait</b> in the right-hand column. Its "Alternative text" (in the Media Library) is used as the photo description. The <b>Order</b> box on the right sets the order coaches appear in (lower numbers first).',
 			'fields' => array(
 				array( 'key' => 'first', 'label' => 'First name', 'help' => 'Used in "Train with …". E.g. Levan.' ),
-				array( 'key' => 'sport', 'label' => 'Sport', 'placeholder' => 'Ski' ),
+				array( 'key' => 'sport', 'label' => 'Sport', 'placeholder' => 'Ski', 'help' => 'The sport tile on Home opens this coach when no camp is open. Use: Ski, Surf, Freediving, Sailing, Kitesurf, Snowboard, Bouldering or Equestrian.' ),
 				array( 'key' => 'country', 'label' => 'Country', 'placeholder' => 'Georgia' ),
 				array( 'key' => 'line', 'label' => 'Card line', 'type' => 'textarea', 'rows' => 2, 'help' => 'One or two sentences under the name on the card.' ),
 				array( 'key' => 'learn', 'label' => 'What you can learn with them (optional)', 'type' => 'textarea', 'rows' => 2 ),
@@ -141,9 +141,9 @@ function drona_coach_boxes() {
 			'fields' => array(
 				array( 'key' => 'badge', 'label' => 'Role line', 'placeholder' => 'Co-founder, Project Caucasus', 'wide' => true ),
 				array( 'key' => 'hero', 'label' => 'Intro line', 'type' => 'textarea', 'rows' => 2, 'help' => 'The sentence beside the portrait at the top of the profile.' ),
-				array( 'key' => 'stats', 'label' => 'Big numbers', 'type' => 'repeater', 'add' => 'Add a number', 'fields' => array(
-					array( 'key' => 'value', 'label' => 'Number or short value', 'placeholder' => 'BASI 4' ),
-					array( 'key' => 'label', 'label' => 'What it means', 'placeholder' => 'Teach & Technical' ),
+				array( 'key' => 'stats', 'label' => 'Facts', 'type' => 'repeater', 'add' => 'Add a fact', 'help' => 'Shown in one list with the Qualifications. Use the same labels for every coach: Experience, Achievements, Has coached.', 'fields' => array(
+					array( 'key' => 'value', 'label' => 'Fact', 'placeholder' => '10+ years in Japan, Switzerland and Georgia' ),
+					array( 'key' => 'label', 'label' => 'Label', 'placeholder' => 'Experience' ),
 				) ),
 				array( 'key' => 'quals', 'label' => 'Qualifications', 'type' => 'lines', 'rows' => 4, 'help' => 'One per line.' ),
 				array( 'key' => 'story_label', 'label' => 'Story label', 'type' => 'select', 'options' => array( 'His story' => 'His story', 'Her story' => 'Her story', 'Their story' => 'Their story', 'The story' => 'The story' ) ),
@@ -162,8 +162,8 @@ function drona_camp_boxes() {
 			'title'  => 'Camp card and status',
 			'intro'  => 'Set the <b>Card photo</b> in the right-hand column. A <b>Coming soon</b> camp shows only photo, place and name, with a "Notify me" WhatsApp link; it has no page of its own. Save as <b>Draft</b> to hide a camp completely.',
 			'fields' => array(
-				array( 'key' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => array( 'open' => 'Booking open', 'soon' => 'Coming soon' ) ),
-				array( 'key' => 'sport', 'label' => 'Sport', 'placeholder' => 'Ski' ),
+				array( 'key' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => array( 'open' => 'Waitlist open', 'soon' => 'Coming soon' ) ),
+				array( 'key' => 'sport', 'label' => 'Sport', 'placeholder' => 'Ski', 'help' => 'While this camp is open, the sport tile on Home opens it. Use: Ski, Surf, Freediving, Sailing, Kitesurf, Snowboard, Bouldering or Equestrian.' ),
 				array( 'key' => 'where', 'label' => 'Where', 'placeholder' => 'Gudauri, Georgia' ),
 				array( 'key' => 'when', 'label' => 'When (as shown)', 'placeholder' => 'February 2027' ),
 				array( 'key' => 'start_date', 'label' => 'Start date (for sorting)', 'type' => 'date' ),
@@ -177,7 +177,7 @@ function drona_camp_boxes() {
 		array(
 			'id'     => 'camp_head',
 			'title'  => 'Camp page — top',
-			'intro'  => 'Everything from here down is for <b>Booking open</b> camps. Any section left empty is left off the page.',
+			'intro'  => 'Everything from here down is for <b>Waitlist open</b> camps. Any section left empty is left off the page.',
 			'fields' => array(
 				array( 'key' => 'headline', 'label' => 'Headline', 'placeholder' => 'From first turns to parallel skiing.', 'wide' => true ),
 				array( 'key' => 'intro', 'label' => 'Intro', 'type' => 'textarea', 'rows' => 3 ),
@@ -338,7 +338,7 @@ add_filter( 'manage_drona_camp_posts_columns', function ( $cols ) {
 add_action( 'manage_drona_camp_posts_custom_column', function ( $col, $id ) {
 	$map = array( 'drona_where' => 'where', 'drona_when' => 'when', 'drona_price' => 'price_from' );
 	if ( 'drona_status' === $col ) {
-		echo 'open' === drona_camp_status( $id ) ? '<b>Booking open</b>' : 'Coming soon';
+		echo 'open' === drona_camp_status( $id ) ? '<b>Waitlist open</b>' : 'Coming soon';
 		$end = drona_get( 'end_date', $id );
 		if ( $end && $end < current_time( 'Y-m-d' ) ) {
 			echo '<br><span style="color:#b32d2e">Ended: hidden</span>';

@@ -807,5 +807,5 @@
   });
 
   /* ---------- Public API ---------- */
-  window.Drona = { toast, closeModal, lenis, validate, validateField, scrollTo: (target, opts) => lenis ? lenis.scrollTo(target, opts) : (typeof target === "number" ? scrollTo({ top: target }) : $(target)?.scrollIntoView()) };
+  window.Drona = { toast, closeModal, pauseScroll, lenis, validate, validateField, scrollTo: (target, opts) => lenis ? lenis.scrollTo(target, opts) : (typeof target === "number" ? scrollTo({ top: target }) : $(target)?.scrollIntoView()) };
 })();
